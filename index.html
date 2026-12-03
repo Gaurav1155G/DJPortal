@@ -7,7 +7,7 @@
 <title>DJ SHOP | Secure Order Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --navy: #0b2c59;
@@ -20,6 +20,19 @@
   --green: #16834a;
   --red: #dc2626;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   ADMIN PRIME GOLD THEME VARIABLES
+   ========================================= */
+body.admin-prime {
+  --navy: #1c1608;
+  --navy2: #33270c;
+  --orange: #d4af37;
+  --ink: #1f190c;
+  --muted: #6b5c3e;
+  --line: #e5d29c;
+  --bg: #fbf7ec;
 }
 
 * {
@@ -40,11 +53,17 @@ body {
   font-family: Inter, Arial, sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  transition: background .3s var(--ease), color .3s var(--ease);
 }
 
 .topline {
   height: 5px;
   background: linear-gradient(90deg, #f28c28 0 33%, #fff 33% 66%, #16834a 66%);
+  flex-shrink: 0;
+}
+
+body.admin-prime .topline {
+  background: linear-gradient(90deg, #8a6414, #f5d061, #d4af37, #f5d061, #8a6414);
 }
 
 .utility {
@@ -57,29 +76,91 @@ body {
   padding: 9px 16px;
 }
 
+body.admin-prime .utility {
+  background: #f5ebd0;
+  color: #5c4308;
+}
+
 .utility-inner, .head-inner {
   max-width: 1050px;
   margin: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 header {
   background: var(--navy);
   color: #fff;
-  padding: 17px 16px;
+  padding: 13px 12px;
   box-shadow: 0 4px 16px #0b2c5920;
   position: sticky;
   top: 0;
   z-index: 50;
+  transition: background .3s var(--ease);
+}
+
+body.admin-prime header {
+  background: linear-gradient(135deg, #171207 0%, #2e2209 55%, #171207 100%);
+  border-bottom: 2px solid #d4af37;
+  box-shadow: 0 6px 24px #78580e40;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Header AI Icon Button */
+.ai-header-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #ffffff55;
+  background: linear-gradient(135deg, #16488a, #0e356b);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px #00000024;
+  transition: transform .18s var(--ease), background .2s var(--ease), border-color .2s;
+}
+
+body.admin-prime .ai-header-btn {
+  background: linear-gradient(135deg, #d4af37, #9e7818);
+  border-color: #fde68a;
+  color: #171207;
+}
+
+.ai-header-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.ai-header-btn:active {
+  transform: scale(0.95);
+}
+
+.ai-header-btn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.ai-live-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid var(--navy);
 }
 
 .logout-btn {
@@ -87,11 +168,13 @@ header {
   background: #ffffff12;
   color: #fff;
   border-radius: 4px;
-  padding: 8px 11px;
+  padding: 7px 8px;
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .5px;
+  letter-spacing: .4px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background .2s var(--ease), transform .15s var(--ease);
 }
 
@@ -106,12 +189,20 @@ header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+
+.brand-text {
+  min-width: 0;
+  flex: 1;
 }
 
 .brand-mark {
-  width: 46px;
-  height: 46px;
+  position: relative;
+  width: 42px;
+  height: 42px;
   border: 1px solid #ffffff66;
   border-radius: 8px;
   overflow: hidden;
@@ -120,6 +211,11 @@ header {
   justify-content: center;
   background: #ffffff12;
   flex-shrink: 0;
+}
+
+body.admin-prime .brand-mark {
+  border: 2px solid #f5d061;
+  box-shadow: 0 0 14px #d4af3788;
 }
 
 .brand-mark img {
@@ -131,25 +227,78 @@ header {
 
 .brand small {
   display: block;
-  font-size: 9px;
-  letter-spacing: 1.2px;
+  font-size: 8.5px;
+  letter-spacing: .9px;
   color: #cbd8e8;
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.admin-prime .brand small {
+  color: #f5d061;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  min-width: 0;
 }
 
 .brand h1 {
-  font-size: 19px;
-  margin: 3px 0 0;
+  font-size: 16px;
+  margin: 0;
   letter-spacing: .2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.admin-prime .brand h1 {
+  background: linear-gradient(90deg, #fff3c4, #f5d061, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Admin Prime Crown Badge */
+.prime-crown-badge {
+  display: none;
+  align-items: center;
+  gap: 3px;
+  background: linear-gradient(135deg, #f5d061, #c7981e);
+  color: #1a1304;
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: .4px;
+  padding: 2.5px 5px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px #d4af3755;
+  white-space: nowrap;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.admin-prime .prime-crown-badge {
+  display: inline-flex;
 }
 
 .head-tag {
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
   border: 1px solid #ffffff55;
-  padding: 8px 10px;
+  padding: 7px 8px;
   border-radius: 4px;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.admin-prime .head-tag {
+  border-color: #d4af37;
+  color: #f5d061;
+  background: #d4af371a;
 }
 
 .container {
@@ -173,6 +322,13 @@ header {
   margin-bottom: 17px;
 }
 
+body.admin-prime .notice {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border-color: #f59e0b;
+  border-left: 4px solid #b45309;
+  color: #5c3a06;
+}
+
 .notice b {
   font-size: 10px;
   background: #ffedd5;
@@ -180,6 +336,11 @@ header {
   padding: 4px 6px;
   border-radius: 3px;
   white-space: nowrap;
+}
+
+body.admin-prime .notice b {
+  background: #1c1608;
+  color: #f5d061;
 }
 
 .card {
@@ -190,6 +351,11 @@ header {
   box-shadow: 0 6px 24px #102b4a0a;
   margin-bottom: 17px;
   animation: cardFadeIn .32s var(--ease) both;
+}
+
+body.admin-prime .card {
+  border: 1.5px solid #e2c675;
+  box-shadow: 0 10px 28px #926d1414;
 }
 
 @keyframes cardFadeIn {
@@ -214,19 +380,63 @@ header {
 }
 
 .card-head {
-  padding: 14px 17px;
+  padding: 13px 15px;
   background: #f8fafc;
   border-bottom: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+body.admin-prime .card-head {
+  background: linear-gradient(90deg, #fcf6e3, #f7ecc8);
+  border-bottom-color: #e2c675;
 }
 
 .card-head h2 {
   margin: 0;
   color: var(--navy);
   font-size: 14px;
+}
+
+.card-head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* How to Get Code Icon Button in Login Card Header */
+.how-code-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #eef4fb;
+  color: var(--navy);
+  border: 1px solid #b6cae3;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font: 800 9.5px Inter, sans-serif;
+  letter-spacing: .2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s var(--ease), transform .15s var(--ease), border-color .18s;
+}
+
+.how-code-btn:hover {
+  background: #dce8f7;
+  border-color: var(--navy);
+}
+
+.how-code-btn:active {
+  transform: scale(0.96);
+}
+
+.how-code-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 .tag {
@@ -237,6 +447,127 @@ header {
   background: #fff;
   padding: 5px 7px;
   border-radius: 3px;
+  white-space: nowrap;
+}
+
+body.admin-prime .tag {
+  border-color: #d4af37;
+  background: #1c1608;
+  color: #f5d061;
+}
+
+/* =========================================
+   HOW TO GET CODE POPUP MODAL
+   ========================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 24, 44, 0.62);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 250;
+  animation: fadeInBg .18s ease;
+}
+
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-box {
+  width: min(100%, 420px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px #0b2c5940;
+  animation: cardFadeIn .22s var(--ease);
+}
+
+.modal-head {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--orange);
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.modal-close {
+  background: #ffffff1f;
+  border: 0;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.modal-close:hover {
+  background: #ffffff35;
+}
+
+.modal-body {
+  padding: 16px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.modal-highlight {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-left: 4px solid var(--orange);
+  padding: 11px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  color: #7c2d12;
+  font-weight: 600;
+}
+
+.modal-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 11.5px;
+}
+
+.modal-steps li strong {
+  color: var(--navy);
+}
+
+.modal-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 8px;
+}
+
+.modal-actions .btn {
+  margin-top: 0;
+  min-height: 42px;
+  padding: 10px 14px;
+  font-size: 11px;
 }
 
 .card-body {
@@ -261,11 +592,47 @@ header {
   margin: 0;
 }
 
+/* Section Divider Label inside Package Grid */
+.pack-section-label {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .7px;
+  color: var(--navy);
+  background: #f1f5f9;
+  border: 1px solid var(--line);
+  padding: 7px 11px;
+  border-radius: 6px;
+  margin-top: 2px;
+}
+
+.pack-section-label.rp-label {
+  background: linear-gradient(90deg, #fff8eb, #fef3c7);
+  border-color: #f59e0b;
+  color: #78350f;
+}
+
+.pack-section-label.sub-label {
+  background: linear-gradient(90deg, #eef2ff, #e0e7ff);
+  border-color: #818cf8;
+  color: #1e1b4b;
+}
+
+body.admin-prime .pack-section-label {
+  background: #f7ecc8;
+  border-color: #e2c675;
+}
+
 /* Grid & Packages */
 .packages {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 15px 12px;
+  padding-top: 4px;
 }
 
 .package {
@@ -277,7 +644,7 @@ header {
   cursor: pointer;
   text-align: center;
   transition: transform .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease), box-shadow .2s var(--ease);
-  min-height: 150px;
+  min-height: 152px;
   color: inherit;
   user-select: none;
   display: flex;
@@ -300,6 +667,258 @@ header {
   border-color: var(--navy);
   background: #f3f7fc;
   box-shadow: inset 0 0 0 1px var(--navy), 0 4px 12px #0b2c5912;
+}
+
+/* =========================================
+   PREMIUM ROYALE PASS CARDS (LUXURY LOOK)
+   ========================================= */
+.package.rp-card {
+  border: 1.5px solid #d97706;
+  background: linear-gradient(180deg, #fffdf8 0%, #fef6e4 55%, #fdecc8 100%);
+  box-shadow: 0 6px 18px #b453091a;
+  min-height: 174px;
+  padding-top: 22px;
+}
+
+.package.rp-card.rp-plus {
+  border: 1.5px solid #991b1b;
+  background: linear-gradient(180deg, #fffaf9 0%, #fef2f2 48%, #fde68a 100%);
+  box-shadow: 0 8px 22px #991b1b20;
+}
+
+.package.rp-card:hover {
+  border-color: #b45309;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #b453092b;
+}
+
+.package.rp-card.selected {
+  border-color: #78350f;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+  box-shadow: inset 0 0 0 1.5px #78350f, 0 8px 20px #92400e30;
+}
+
+.package.rp-card.rp-plus.selected {
+  border-color: #7f1d1d;
+  background: linear-gradient(180deg, #fee2e2 0%, #fcd34d 100%);
+  box-shadow: inset 0 0 0 1.5px #7f1d1d, 0 8px 22px #7f1d1d33;
+}
+
+.package .rp-ribbon {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #92400e, #d97706, #b45309);
+  color: #fffbeb;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px #92400e45;
+}
+
+.package.rp-plus .rp-ribbon {
+  background: linear-gradient(135deg, #7f1d1d, #dc2626, #b45309);
+  color: #fef3c7;
+  box-shadow: 0 3px 8px #7f1d1d50;
+}
+
+.package.rp-card .uc {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #451a03;
+  margin-bottom: 3px;
+  line-height: 1.25;
+}
+
+.package.rp-plus .uc {
+  color: #7f1d1d;
+}
+
+.package .rp-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.package.rp-plus .rp-sub {
+  color: #991b1b;
+}
+
+.package.rp-card .price {
+  background: linear-gradient(135deg, #451a03, #78350f);
+  color: #fde68a;
+  font-size: 15px;
+  padding: 5px 12px;
+}
+
+.package.rp-plus .price {
+  background: linear-gradient(135deg, #7f1d1d, #991b1b);
+  color: #fef08a;
+}
+
+.package.rp-card.selected .price {
+  background: #1c1608;
+  color: #f5d061;
+}
+
+/* =========================================
+   BGMI PRIME & PRIME PLUS SUBSCRIPTION CARDS
+   ========================================= */
+.package.sub-card {
+  border: 1.5px solid #4f46e5;
+  background: linear-gradient(180deg, #fafbff 0%, #eef2ff 60%, #e0e7ff 100%);
+  box-shadow: 0 6px 18px #4338ca18;
+  min-height: 176px;
+  padding-top: 22px;
+}
+
+.package.sub-card.sub-plus {
+  border: 1.5px solid #0f766e;
+  background: linear-gradient(180deg, #f8fffd 0%, #ecfdf5 52%, #fef3c7 100%);
+  box-shadow: 0 8px 20px #0f766e20;
+}
+
+.package.sub-card:hover {
+  border-color: #3730a3;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #3730a326;
+}
+
+.package.sub-card.selected {
+  border-color: #312e81;
+  background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%);
+  box-shadow: inset 0 0 0 1.5px #312e81, 0 8px 20px #312e812b;
+}
+
+.package.sub-card.sub-plus.selected {
+  border-color: #115e59;
+  background: linear-gradient(180deg, #d1fae5 0%, #fde68a 100%);
+  box-shadow: inset 0 0 0 1.5px #115e59, 0 8px 20px #115e592b;
+}
+
+.package .sub-ribbon {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #312e81, #4f46e5);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px #312e8145;
+}
+
+.package.sub-plus .sub-ribbon {
+  background: linear-gradient(135deg, #0f766e, #059669, #b45309);
+  color: #fffbeb;
+}
+
+.package.sub-card .uc {
+  font-size: 16px;
+  font-weight: 900;
+  color: #1e1b4b;
+  margin-bottom: 3px;
+  line-height: 1.25;
+}
+
+.package.sub-plus .uc {
+  color: #134e4a;
+}
+
+.package .sub-desc {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #4338ca;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.package.sub-plus .sub-desc {
+  color: #0f766e;
+}
+
+.package .price-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.package .old-mrp {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.package.sub-card .price {
+  background: #312e81;
+  color: #fff;
+  font-size: 15px;
+  padding: 4px 11px;
+}
+
+.package.sub-plus .price {
+  background: linear-gradient(135deg, #0f766e, #047857);
+  color: #fff;
+}
+
+/* Special Gold VIP Offer Cards (Only visible in Admin Prime Mode) */
+.package.gold-offer {
+  display: none;
+  border: 1.5px solid #d4af37;
+  background: linear-gradient(180deg, #fffdf5 0%, #fdf4d7 100%);
+  box-shadow: 0 4px 14px #b8891718;
+}
+
+body.admin-prime .package.gold-offer {
+  display: flex;
+}
+
+body.admin-prime .package.gold-offer:hover {
+  border-color: #9e7412;
+  box-shadow: 0 8px 20px #b889172b;
+}
+
+body.admin-prime .package.gold-offer.selected {
+  border-color: #8a6008;
+  background: linear-gradient(180deg, #fef5d4 0%, #fae6a8 100%);
+  box-shadow: inset 0 0 0 1.5px #8a6008, 0 6px 16px #b8891730;
+}
+
+.package .gold-ribbon {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #b8860b, #f5d061, #b8860b);
+  color: #1c1404;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px #9e741245;
+}
+
+.package.gold-offer .price {
+  background: #1c1608;
+  color: #f5d061;
+}
+
+.package.gold-offer.selected .price {
+  background: linear-gradient(135deg, #a67610, #d4af37);
+  color: #171207;
 }
 
 .package .check-badge {
@@ -521,6 +1140,12 @@ input[type=text].input-valid {
   transition: background .2s var(--ease), transform .15s var(--ease), opacity .2s;
 }
 
+body.admin-prime .btn:not(.btn-secondary) {
+  background: linear-gradient(135deg, #241b08, #42310e);
+  border: 1px solid #d4af37;
+  color: #f5d061;
+}
+
 .btn:hover:not(:disabled) {
   background: var(--navy2);
 }
@@ -619,6 +1244,11 @@ input[type=text].input-valid {
   justify-content: space-between;
   align-items: center;
   font-size: 12px;
+}
+
+body.admin-prime .payment-total {
+  background: #fcf4dc;
+  border-color: #e2c675;
 }
 
 .payment-total strong {
@@ -757,20 +1387,398 @@ footer {
   margin-top: auto;
 }
 
+body.admin-prime footer {
+  background: #171207;
+  border-top: 1.5px solid #d4af37;
+  color: #e6d5a3;
+}
+
 footer strong {
   color: #fff;
 }
 
+/* =========================================
+   FULL-SCREEN AI ASSISTANT VIEW (EXECUTIVE UI)
+   ========================================= */
+.ai-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  animation: aiScreenIn .22s var(--ease);
+}
+
+@keyframes aiScreenIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 13px 16px;
+  border-bottom: 2px solid var(--orange);
+  flex-shrink: 0;
+}
+
+body.admin-prime .ai-header {
+  background: linear-gradient(135deg, #171207, #2e2209);
+  border-bottom-color: #d4af37;
+}
+
+.ai-header-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #1b529c, #0f366d);
+  border: 1px solid #ffffff45;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+body.admin-prime .ai-avatar {
+  background: linear-gradient(135deg, #d4af37, #9e7818);
+  color: #171207;
+  border-color: #fde68a;
+}
+
+.ai-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-verified-pill {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #22c55e24;
+  border: 1px solid #22c55e66;
+  color: #86efac;
+}
+
+.ai-header small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #cbd8e8;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.ai-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  display: inline-block;
+}
+
+.ai-header-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-clear-btn {
+  background: #ffffff14;
+  border: 1px solid #ffffff40;
+  color: #e2e8f0;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font: 700 10px Inter, sans-serif;
+  letter-spacing: .3px;
+  cursor: pointer;
+}
+
+.ai-clear-btn:hover {
+  background: #ffffff26;
+}
+
+.ai-close {
+  background: #fff;
+  border: 0;
+  color: var(--navy);
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font: 800 10.5px Inter, sans-serif;
+  letter-spacing: .3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ai-close:hover {
+  background: #f1f5f9;
+}
+
+/* Live Context Bar inside AI Screen */
+.ai-context-bar {
+  background: #eef4fb;
+  border-bottom: 1px solid #d6e2f0;
+  padding: 8px 16px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+body.admin-prime .ai-context-bar {
+  background: #f7ecc8;
+  border-bottom-color: #e2c675;
+}
+
+.ai-context-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ai-context-badge {
+  background: #fff;
+  border: 1px solid #c8d5e5;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.ai-messages-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.ai-messages {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ai-msg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 86%;
+}
+
+.ai-msg-group.bot {
+  align-self: flex-start;
+}
+
+.ai-msg-group.user {
+  align-self: flex-end;
+}
+
+.ai-sender-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  color: var(--muted);
+  padding: 0 3px;
+}
+
+.ai-msg-group.user .ai-sender-label {
+  text-align: right;
+}
+
+.ai-msg {
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.ai-msg.bot {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--navy);
+  color: var(--ink);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 3px 10px #00000008;
+}
+
+body.admin-prime .ai-msg.bot {
+  border-left-color: #b45309;
+}
+
+.ai-msg.user {
+  background: var(--navy);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 3px 10px #0b2c591f;
+}
+
+/* Action Buttons generated by AI */
+.ai-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-action-pill {
+  background: #fff7ed;
+  border: 1.5px solid #fdba74;
+  color: #9a3412;
+  border-radius: 6px;
+  padding: 7px 11px;
+  font: 800 10.5px Inter, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background .15s, transform .12s;
+}
+
+.ai-action-pill:hover {
+  background: #ffedd5;
+}
+
+.ai-action-pill:active {
+  transform: scale(0.97);
+}
+
+.ai-bottom-dock {
+  background: #fff;
+  border-top: 1px solid var(--line);
+  flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.ai-bottom-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.ai-chips {
+  padding: 10px 14px 6px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ai-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-chip {
+  flex-shrink: 0;
+  background: #eef4fb;
+  color: var(--navy);
+  border: 1px solid #d1e0f0;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font: 700 11px Inter, sans-serif;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.ai-chip:hover {
+  background: #dce8f7;
+}
+
+.ai-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px 12px;
+}
+
+.ai-input-bar input {
+  flex: 1;
+  height: 44px;
+  font-size: 13px;
+  padding: 0 13px;
+}
+
+.ai-send {
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 18px;
+  font: 800 11.5px Inter, sans-serif;
+  letter-spacing: .4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.ai-send:hover {
+  background: var(--navy2);
+}
+
 @media (max-width: 430px) {
-  .head-tag { font-size: 8px; padding: 7px; }
-  .brand h1 { font-size: 16px; }
-  .packages { gap: 9px; }
-  .package { min-height: 140px; padding: 15px 7px; }
+  header { padding: 11px 10px; }
+  .head-inner { gap: 6px; }
+  .brand { gap: 7px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 7px; }
+  .brand small { font-size: 7.5px; letter-spacing: .6px; }
+  .brand h1 { font-size: 14px; }
+  .prime-crown-badge { font-size: 7px; padding: 2px 4px; letter-spacing: .2px; }
+  .header-actions { gap: 5px; }
+  .ai-header-btn { width: 32px; height: 32px; border-radius: 7px; }
+  .ai-header-btn svg { width: 17px; height: 17px; }
+  .head-tag { font-size: 7.5px; padding: 6px 6px; }
+  .logout-btn { font-size: 7.5px; padding: 6px 6px; }
+  .card-head { padding: 12px 12px; }
+  .card-head h2 { font-size: 13px; }
+  .how-code-btn { font-size: 8.5px; padding: 4px 6px; }
+  .tag { font-size: 8px; padding: 4px 6px; }
+  .packages { gap: 13px 9px; }
+  .package { min-height: 142px; padding: 16px 7px; }
+  .package.rp-card, .package.sub-card { min-height: 166px; padding-top: 20px; }
+  .package.rp-card .uc, .package.sub-card .uc { font-size: 14.5px; }
   .package .uc-icon { width: 38px; height: 38px; }
   .package .uc { font-size: 17px; }
   .package .price { font-size: 14px; }
   .container { width: calc(100% - 20px); margin-top: 14px; }
   .declaration-box { padding: 12px; gap: 10px; }
+  .ai-msg-group { max-width: 92%; }
+  .ai-msg { font-size: 12px; }
 }
 </style>
 </head>
@@ -778,8 +1786,8 @@ footer strong {
 <div class="topline"></div>
 <div class="utility">
   <div class="utility-inner">
-    <span>BGMI UC ORDER PORTAL</span>
-    <span>ONLINE ORDER REQUEST</span>
+    <span id="utilityLeft">BGMI UC ORDER PORTAL</span>
+    <span id="utilityRight">ONLINE ORDER REQUEST</span>
   </div>
 </div>
 
@@ -789,45 +1797,159 @@ footer strong {
       <div class="brand-mark">
         <img src="https://pvtbro.carrd.co/assets/images/image03.jpg?v=0b6d7040" alt="DJ SHOP Logo">
       </div>
-      <div>
-        <small>DIGITAL GAME CURRENCY</small>
-        <h1>DJ SHOP</h1>
+      <div class="brand-text">
+        <small id="brandSub">DIGITAL GAME CURRENCY</small>
+        <div class="brand-title-row">
+          <h1>DJ SHOP</h1>
+          <span class="prime-crown-badge" id="primeBadge">👑 PRIME</span>
+        </div>
       </div>
     </div>
     <div class="header-actions">
-      <div class="head-tag">ORDER PORTAL</div>
+      <!-- DJ AI HELPER ICON BUTTON IN HEADER -->
+      <button class="ai-header-btn" id="aiFab" type="button" title="Open DJ AI Support" aria-label="Open DJ AI Assistant">
+        <span class="ai-live-dot"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 8V4H8"/>
+          <rect width="16" height="12" x="4" y="8" rx="2"/>
+          <path d="M2 14h2"/>
+          <path d="M20 14h2"/>
+          <path d="M15 13v2"/>
+          <path d="M9 13v2"/>
+        </svg>
+      </button>
+      <div class="head-tag" id="headTag">ORDER PORTAL</div>
       <button class="logout-btn hidden" id="logoutBtn" type="button">LOGOUT ↗</button>
     </div>
   </div>
 </header>
 
+<!-- HOW TO GET CODE POPUP MODAL -->
+<div class="modal-backdrop hidden" id="howCodeModal" role="dialog" aria-modal="true" aria-labelledby="howCodeTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="howCodeTitle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Access Code Kaise Milega?
+      </h3>
+      <button class="modal-close" id="closeHowCodeModal" type="button" aria-label="Close popup">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-highlight">
+        Yeh portal restricted hai. Access Code sirf Store Admin ya Authorized Dealer ke paas hi hota hai — kisi bhi random code se portal nahi khulega.
+      </div>
+      <ol class="modal-steps">
+        <li><strong>Dealer ya Admin se Contact Karein:</strong> Apna valid Access Code lene ke liye seedha apne <strong>Authorized Dealer</strong> ya <strong>DJ SHOP Store Admin</strong> se baat karein.</li>
+        <li><strong>Exact Code Dalein:</strong> Admin / Dealer jo exact code aapko issue karein (number ke saath, jaise sheet par registered hota hai), wahi yahan enter karein.</li>
+        <li><strong>Instant Verification:</strong> Code dalte hi portal live Google Sheet se verify hokar aapke liye unlock ho jayega.</li>
+      </ol>
+      <div class="modal-actions">
+        <button class="btn" id="howCodeGotItBtn" type="button">SAMAJH GAYA • ENTER CODE</button>
+        <button class="btn btn-secondary" id="howCodeAskAiBtn" type="button" style="margin-top:0">ASK DJ AI</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL-SCREEN AI ASSISTANT VIEW -->
+<div class="ai-fullscreen hidden" id="aiDrawer" role="dialog" aria-modal="true" aria-label="DJ SHOP AI Support">
+  <div class="topline"></div>
+  <div class="ai-header">
+    <div class="ai-header-inner">
+      <div class="ai-header-info">
+        <div class="ai-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 8V4H8"/>
+            <rect width="16" height="12" x="4" y="8" rx="2"/>
+            <path d="M15 13v2"/>
+            <path d="M9 13v2"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="aiTitleText">DJ AI Concierge <span class="ai-verified-pill">OFFICIAL</span></h3>
+          <small><span class="ai-status-dot"></span> Live Portal Sync • Orders, Royale Pass &amp; Verification Desk</small>
+        </div>
+      </div>
+      <div class="ai-header-btns">
+        <button class="ai-clear-btn" id="aiClear" type="button">RESET</button>
+        <button class="ai-close" id="aiClose" type="button">← BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Website State Strip -->
+  <div class="ai-context-bar">
+    <div class="ai-context-inner">
+      <span id="aiLiveStatusText">Portal Status: Checking...</span>
+      <span class="ai-context-badge" id="aiLiveStepBadge">STEP: LOGIN</span>
+    </div>
+  </div>
+
+  <div class="ai-messages-wrap" id="aiMessagesWrap">
+    <div class="ai-messages" id="aiMessages"></div>
+  </div>
+
+  <div class="ai-bottom-dock">
+    <div class="ai-bottom-inner">
+      <div class="ai-chips" id="aiChips">
+        <button class="ai-chip" type="button" data-q="Access code kaise aur kahan se milega?">How to Get Code?</button>
+        <button class="ai-chip" type="button" data-q="Mera current portal status aur next step kya hai?">Mera Next Step</button>
+        <button class="ai-chip" type="button" data-q="Prime aur Prime Plus membership details batao">Prime Membership</button>
+        <button class="ai-chip" type="button" data-q="Royale Pass 1-100 aur Elite Pass Plus ke prices kya hain?">Royale Pass Info</button>
+        <button class="ai-chip" type="button" data-q="All UC packages aur prices dikhao">UC Price List</button>
+        <button class="ai-chip" type="button" data-q="12-digit UTR number kahan aur kaise milega?">UTR Payment Guide</button>
+      </div>
+
+      <form class="ai-input-bar" id="aiForm">
+        <input type="text" id="aiInput" placeholder="Apna sawal poochhein ya official access code enter karein..." autocomplete="off">
+        <button class="ai-send" type="submit">SEND</button>
+      </form>
+    </div>
+  </div>
+</div>
+
 <main class="container">
-  <div class="notice">
+  <div class="notice" id="portalNotice">
     <b>NOTICE</b>
-    <span>Select your UC package and enter your BGMI Player ID carefully. Orders remain pending until payment is manually checked.</span>
+    <span>Select your UC, BGMI Royale Pass, or Prime Membership package and enter your Player ID carefully. Orders remain pending until payment is manually checked.</span>
   </div>
 
   <!-- LOGIN CARD -->
   <section class="card" id="loginCard">
     <div class="card-head">
       <h2>Access Code Verification</h2>
-      <span class="tag">SECURE LOGIN</span>
+      <div class="card-head-right">
+        <!-- HOW TO GET CODE ICON BUTTON (PLACED AT MARKED SPOT) -->
+        <button class="how-code-btn" id="openHowCodeBtn" type="button" title="How to get access code" aria-label="How to get access code">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>How to Get Code</span>
+        </button>
+        <span class="tag">SECURE LOGIN</span>
+      </div>
     </div>
     <div class="card-body">
       <div class="intro">
         <h2>Restricted Portal Access</h2>
-        <p>Enter the English word access code issued by the store admin to open the BGMI UC order portal.</p>
+        <p>Enter the exact access code issued by your dealer or store admin to unlock the BGMI order portal.</p>
       </div>
       <form id="loginForm" novalidate>
         <div class="field" style="margin-top:0">
           <label for="bookingCodeInput">ACCESS / BOOKING CODE <span class="required">*</span></label>
-          <input id="bookingCodeInput" type="text" pattern="[A-Za-z]+" autocomplete="off" spellcheck="false" placeholder="Enter English word access code (e.g. DJSHOP)" required>
-          <div class="hint">Only English alphabet words (A–Z) are allowed. Numbers are not accepted.</div>
+          <input id="bookingCodeInput" type="text" autocomplete="off" spellcheck="false" placeholder="Enter exact code issued by Admin / Dealer" required>
+          <div class="hint">Verified live from the store admin's official Google Sheet.</div>
         </div>
         <div id="loginAlert" class="alert-msg" role="status" aria-live="polite"></div>
         <button class="btn" id="verifyLoginBtn" type="submit">VERIFY CODE &amp; OPEN PORTAL →</button>
       </form>
-      <p class="small-note">Access codes are verified live from the store admin's official Google Sheet.</p>
+      <p class="small-note">Code nahi hai? Upar <strong>"How to Get Code"</strong> par click karein ya DJ AI Assistant se poochhein.</p>
     </div>
   </section>
 
@@ -842,18 +1964,122 @@ footer strong {
     <!-- STEP 1: SELECT PACKAGE -->
     <section class="card" id="selectCard">
       <div class="card-head">
-        <h2>Select UC Package</h2>
-        <span class="tag">6 PACKAGES</span>
+        <h2 id="selectCardTitle">Select UC, Royale Pass or Prime</h2>
+        <span class="tag" id="packageCountTag">10 PACKAGES</span>
       </div>
       <div class="card-body">
         <div class="intro">
-          <h2>Choose UC Package</h2>
-          <p>Select one package and enter your numeric BGMI Character ID below.</p>
+          <h2 id="selectIntroTitle">Choose Package</h2>
+          <p id="selectIntroDesc">Select a BGMI Royale Pass, Prime Membership, or UC top-up and enter your numeric Player ID below.</p>
         </div>
 
         <div class="packages" id="packages">
+          <!-- VIP ADMIN PRIME GOLD OFFERS (Shown only when Sheet-verified ADMIN+number or OFF+number is used) -->
+          <label class="package gold-offer">
+            <input type="radio" name="package" value="300|75|300 UC (Prime Offer)">
+            <span class="gold-ribbon">👑 ₹75 PRIME OFFER</span>
+            <span class="check-badge">✓</span>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
+            <div class="uc">300 UC</div>
+            <div class="price">INR 75</div>
+          </label>
+          <label class="package gold-offer">
+            <input type="radio" name="package" value="565|100|565 UC (Prime Offer)">
+            <span class="gold-ribbon">🪙 PRIME ₹100 OFFER</span>
+            <span class="check-badge">✓</span>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
+            <div class="uc">565 UC</div>
+            <div class="price">INR 100</div>
+          </label>
+          <label class="package gold-offer">
+            <input type="radio" name="package" value="3000|650|3,000 UC (Trust Offer)">
+            <span class="gold-ribbon">🛡️ TRUST OFFER 3K</span>
+            <span class="check-badge">✓</span>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
+            <div class="uc">3,000 UC</div>
+            <div class="price">INR 650</div>
+          </label>
+
+          <!-- PREMIUM BGMI ROYALE PASS SECTION -->
+          <div class="pack-section-label rp-label">
+            <span>👑 BGMI ROYALE PASS SPECIAL</span>
+            <span>ELITE &amp; PLUS</span>
+          </div>
+
+          <label class="package rp-card">
+            <input type="radio" name="package" value="RP720|550|Royale Pass (1–100 Elite Pass • 720 UC)">
+            <span class="rp-ribbon">👑 ROYAL PASS 1–100</span>
+            <span class="check-badge">✓</span>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="Royale Pass Icon">
+            </div>
+            <div class="uc">Royale Pass 1–100</div>
+            <div class="rp-sub">720 UC Full Elite Pass</div>
+            <div class="price">INR 550</div>
+          </label>
+
+          <label class="package rp-card rp-plus">
+            <input type="radio" name="package" value="RP1920|1000|Elite Pass Plus Full (1,920 UC)">
+            <span class="rp-ribbon">💎 ELITE PASS PLUS</span>
+            <span class="check-badge">✓</span>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="Elite Pass Plus Icon">
+            </div>
+            <div class="uc">Elite Pass Plus Full</div>
+            <div class="rp-sub">1,920 UC Tier Edition</div>
+            <div class="price">INR 1,000</div>
+          </label>
+
+          <!-- BGMI PRIME & PRIME PLUS MONTHLY SUBSCRIPTIONS -->
+          <div class="pack-section-label sub-label">
+            <span>🎟️ BGMI PRIME SUBSCRIPTIONS</span>
+            <span>SAVE UP TO 40%</span>
+          </div>
+
+          <label class="package sub-card">
+            <input type="radio" name="package" value="PRIME1M|59|BGMI Prime Membership (1 Month)">
+            <span class="sub-ribbon">⭐ PRIME • SAVE ₹30</span>
+            <span class="check-badge">✓</span>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="BGMI Prime Icon">
+            </div>
+            <div class="uc">BGMI Prime (1M)</div>
+            <div class="sub-desc">Daily UC + RP Vouchers</div>
+            <div class="price-row">
+              <span class="old-mrp">₹89</span>
+              <div class="price">INR 59</div>
+            </div>
+          </label>
+
+          <label class="package sub-card sub-plus">
+            <input type="radio" name="package" value="PRIMEPLUS1M|299|BGMI Prime Plus Membership (1 Month)">
+            <span class="sub-ribbon">🔥 PRIME PLUS • BEST DEAL</span>
+            <span class="check-badge">✓</span>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="BGMI Prime Plus Icon">
+            </div>
+            <div class="uc">Prime Plus (1M)</div>
+            <div class="sub-desc">Instant UC, RP &amp; Crates</div>
+            <div class="price-row">
+              <span class="old-mrp">₹499</span>
+              <div class="price">INR 299</div>
+            </div>
+          </label>
+
+          <!-- REGULAR UC PACKAGES -->
+          <div class="pack-section-label">
+            <span>⚡ DIRECT UC TOP-UP PACKAGES</span>
+            <span>INSTANT DELIVERY</span>
+          </div>
+
           <label class="package">
-            <input type="radio" name="package" value="750|350">
+            <input type="radio" name="package" value="750|350|750 UC Package">
             <span class="check-badge">✓</span>
             <div class="uc-icon">
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
@@ -862,7 +2088,7 @@ footer strong {
             <div class="price">INR 350</div>
           </label>
           <label class="package">
-            <input type="radio" name="package" value="1500|525">
+            <input type="radio" name="package" value="1500|525|1,500 UC Package">
             <span class="popular">POPULAR</span>
             <span class="check-badge">✓</span>
             <div class="uc-icon">
@@ -872,7 +2098,7 @@ footer strong {
             <div class="price">INR 525</div>
           </label>
           <label class="package">
-            <input type="radio" name="package" value="3500|999">
+            <input type="radio" name="package" value="3500|999|3,500 UC Package">
             <span class="check-badge">✓</span>
             <div class="uc-icon">
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
@@ -881,7 +2107,7 @@ footer strong {
             <div class="price">INR 999</div>
           </label>
           <label class="package">
-            <input type="radio" name="package" value="6000|2500">
+            <input type="radio" name="package" value="6000|2500|6,000 UC Package">
             <span class="check-badge">✓</span>
             <div class="uc-icon">
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
@@ -890,7 +2116,7 @@ footer strong {
             <div class="price">INR 2,500</div>
           </label>
           <label class="package">
-            <input type="radio" name="package" value="15000|4500">
+            <input type="radio" name="package" value="15000|4500|15,000 UC Package">
             <span class="check-badge">✓</span>
             <div class="uc-icon">
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
@@ -899,7 +2125,7 @@ footer strong {
             <div class="price">INR 4,500</div>
           </label>
           <label class="package">
-            <input type="radio" name="package" value="28000|7500">
+            <input type="radio" name="package" value="28000|7500|28,000 UC Package">
             <span class="check-badge">✓</span>
             <div class="uc-icon">
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
@@ -981,13 +2207,13 @@ footer strong {
         <div class="receipt-box" id="receiptBox">
           <div class="receipt-row"><span>Order Reference</span><strong id="recOrderId">-</strong></div>
           <div class="receipt-row"><span>BGMI Player ID</span><strong id="recPlayerId">-</strong></div>
-          <div class="receipt-row"><span>UC Package</span><strong id="recPackage">-</strong></div>
+          <div class="receipt-row"><span>Selected Package</span><strong id="recPackage">-</strong></div>
           <div class="receipt-row"><span>Amount Paid</span><strong id="recAmount">-</strong></div>
           <div class="receipt-row"><span>12-Digit UTR / Ref No.</span><strong id="recUtr">-</strong></div>
           <div class="receipt-row"><span>Verification Status</span><strong style="color:var(--orange)">PENDING VERIFICATION</strong></div>
         </div>
 
-        <p class="small-note">Take a screenshot of this receipt for reference. UC delivery is processed once the store admin verifies the UTR payment.</p>
+        <p class="small-note">Take a screenshot of this receipt for reference. UC / Royale Pass / Prime delivery is processed once the store admin verifies the UTR payment.</p>
         <button class="btn" id="newOrder" type="button">CREATE ANOTHER ORDER</button>
       </div>
     </section>
@@ -1004,11 +2230,40 @@ footer strong {
 const LOGIN_CODES_API_URL = "https://docs.google.com/spreadsheets/d/1kLeQRiNJh1mOtOEUwmZpTzst-7o4OTqmITFf5GtEsVg/export?format=csv";
 /* Paste your deployed Google Apps Script Web App URL below to save orders to Google Sheets */
 const SHEETS_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+/* Optional: Paste a Gemini API key to enable live LLM replies; works offline with built-in AI if left blank */
+const GEMINI_API_KEY = "";
 
 const $ = id => document.getElementById(id);
 const cards = ["selectCard", "paymentCard", "statusCard"];
-const ENGLISH_WORD_ONLY = /^[A-Za-z]+$/;
+const VALID_CODE_PATTERN = /^[A-Za-z0-9%]+$/;
+
+/* Strict Prime Gold Pattern:
+   - Must start with ADMIN or OFF followed by digits (and optional % for OFF, e.g., ADMIN1, ADMIN468, OFF100%, OFF75)
+   - Plain "ADMIN" or plain "OFF" WITHOUT numbers is strictly blocked!
+   - Must ALSO exist verbatim (case-insensitive) in the live Google Sheet! */
+const PRIME_GOLD_CODE_PATTERN = /^(?:admin\d+|off\d+%?)$/i;
+const BARE_BLOCKED_PREFIX = /^(?:admin|off%?)$/i;
+
 let selected = null;
+let lastSubmittedOrder = null;
+
+function isPrimeGoldCode(code) {
+  return PRIME_GOLD_CODE_PATTERN.test(code.trim());
+}
+
+/* Utility: Format INR amount cleanly */
+function formatINR(val) {
+  const num = Number(val);
+  if (Number.isInteger(num)) return "₹" + num.toLocaleString("en-IN");
+  return "₹" + num.toFixed(2);
+}
+
+/* Helper to read human-readable package title from selected radio parts */
+function getSelectedPackageDisplay(sel) {
+  if (!sel) return null;
+  if (sel[2]) return sel[2];
+  return Number(sel[0]).toLocaleString("en-IN") + " UC Package";
+}
 
 /* Utility: Show formatted inline alerts */
 function setAlert(el, message, type = "info") {
@@ -1021,12 +2276,74 @@ function setAlert(el, message, type = "info") {
   el.textContent = message;
 }
 
-/* CSV Parser supporting quoted values and all rows (including Row 1) */
+/* =========================================================
+   HOW TO GET CODE POPUP MODAL CONTROLS
+   ========================================================= */
+function openHowCodeModal() {
+  $("howCodeModal").classList.remove("hidden");
+}
+
+function closeHowCodeModal() {
+  $("howCodeModal").classList.add("hidden");
+}
+
+$("openHowCodeBtn").addEventListener("click", openHowCodeModal);
+$("closeHowCodeModal").addEventListener("click", closeHowCodeModal);
+$("howCodeGotItBtn").addEventListener("click", () => {
+  closeHowCodeModal();
+  $("bookingCodeInput").focus();
+});
+$("howCodeAskAiBtn").addEventListener("click", () => {
+  closeHowCodeModal();
+  openAiFullScreen();
+  handleAiQuestion("Access code kaise aur kahan se milega?");
+});
+$("howCodeModal").addEventListener("click", (e) => {
+  if (e.target === $("howCodeModal")) closeHowCodeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("howCodeModal").classList.contains("hidden")) {
+    closeHowCodeModal();
+  }
+});
+
+/* CSV Parser supporting quoted values and all rows */
 function parseLoginCSV(text) {
   return text
     .split(/\r?\n/)
     .filter(line => line.trim())
     .map(line => line.split(",").map(cell => cell.trim().replace(/^"|"$/g, "")));
+}
+
+/* Apply or Remove Admin Prime Gold Theme */
+function setAdminPrimeMode(enable) {
+  document.body.classList.toggle("admin-prime", enable);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", enable ? "#1c1608" : "#0b2c59");
+
+  if (enable) {
+    $("utilityLeft").textContent = "👑 ADMIN PRIME VIP PORTAL";
+    $("utilityRight").textContent = "GOLD OFFERS UNLOCKED";
+    $("brandSub").textContent = "ADMIN PRIME EDITION";
+    $("headTag").textContent = "PRIME GOLD";
+    $("aiTitleText").innerHTML = 'DJ AI • Admin Prime <span class="ai-verified-pill">VIP</span>';
+    $("selectCardTitle").textContent = "Select VIP Gold, Royale Pass, Prime or UC";
+    $("packageCountTag").textContent = "13 VIP + RP + PRIME + UC";
+    $("selectIntroTitle").textContent = "👑 Admin Prime Gold & Subscriptions";
+    $("selectIntroDesc").textContent = "VIP ₹75 (300 UC), ₹100 (565 UC), ₹650 Trust Offer, Royale Pass & Prime Memberships unlocked!";
+    $("portalNotice").innerHTML = '<b>👑 PRIME VIP</b><span>Admin Prime Gold Mode active! ₹75 (300 UC), ₹100 (565 UC), ₹650 Trust Offer, Royale Pass &amp; Prime Memberships unlocked.</span>';
+  } else {
+    $("utilityLeft").textContent = "BGMI UC ORDER PORTAL";
+    $("utilityRight").textContent = "ONLINE ORDER REQUEST";
+    $("brandSub").textContent = "DIGITAL GAME CURRENCY";
+    $("headTag").textContent = "ORDER PORTAL";
+    $("aiTitleText").innerHTML = 'DJ AI Concierge <span class="ai-verified-pill">OFFICIAL</span>';
+    $("selectCardTitle").textContent = "Select UC, Royale Pass or Prime";
+    $("packageCountTag").textContent = "10 PACKAGES";
+    $("selectIntroTitle").textContent = "Choose Package";
+    $("selectIntroDesc").textContent = "Select a BGMI Royale Pass, Prime Membership, or UC top-up and enter your numeric Player ID below.";
+    $("portalNotice").innerHTML = '<b>NOTICE</b><span>Select your UC, BGMI Royale Pass, or Prime Membership package and enter your Player ID carefully. Orders remain pending until payment is manually checked.</span>';
+  }
 }
 
 /* Reset Payment Step Controls */
@@ -1058,14 +2375,20 @@ function resetOrderFlow() {
 }
 
 function unlockPortal(code) {
-  sessionStorage.setItem("bgmi_uc_verified_code", code);
+  const clean = code.trim();
+  const isPrime = isPrimeGoldCode(clean);
+  sessionStorage.setItem("bgmi_uc_verified_code", clean);
+  setAdminPrimeMode(isPrime);
   $("loginCard").classList.add("hidden");
   $("portalWrapper").classList.remove("hidden");
   $("logoutBtn").classList.remove("hidden");
+  return isPrime;
 }
 
 function lockPortal() {
   sessionStorage.removeItem("bgmi_uc_verified_code");
+  lastSubmittedOrder = null;
+  setAdminPrimeMode(false);
   resetOrderFlow();
   $("portalWrapper").classList.add("hidden");
   $("loginCard").classList.remove("hidden");
@@ -1073,6 +2396,79 @@ function lockPortal() {
   $("bookingCodeInput").value = "";
   $("bookingCodeInput").classList.remove("input-error");
   setAlert($("loginAlert"), "");
+}
+
+/* Strict Live Google Sheet Code Verifier */
+async function verifyAccessCodeFromSheet(rawCode) {
+  const enteredCode = rawCode.trim();
+  if (!enteredCode || !VALID_CODE_PATTERN.test(enteredCode)) {
+    return { valid: false, isPrime: false, reason: "Invalid code format. Please enter the exact code provided by your dealer or admin." };
+  }
+
+  const lower = enteredCode.toLowerCase();
+
+  // Strictly block bare "ADMIN" or "OFF" without a number
+  if (BARE_BLOCKED_PREFIX.test(lower)) {
+    return {
+      valid: false,
+      isPrime: false,
+      barePrefix: true,
+      reason: "Sirf ADMIN ya OFF dalne se login nahi hoga. Dealer ya Admin dwara diya gaya number ke saath exact code enter karein."
+    };
+  }
+
+  // If someone types ADMIN<something> or OFF<something>, it MUST match ADMIN<digits> or OFF<digits>%?
+  if (/^(?:admin|off)/i.test(lower) && !PRIME_GOLD_CODE_PATTERN.test(lower)) {
+    return {
+      valid: false,
+      isPrime: false,
+      reason: "ADMIN ya OFF ke saath valid registered number hona zaroori hai. Apne dealer ya admin se sahi code lein."
+    };
+  }
+
+  try {
+    const response = await fetch(LOGIN_CODES_API_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error("Sheet request failed");
+
+    const rows = parseLoginCSV(await response.text());
+    const validSheetCodes = new Set();
+
+    for (let i = 0; i < rows.length; i++) {
+      for (let j = 0; j < rows[i].length; j++) {
+        const rawCell = (rows[i][j] || "").trim();
+        const cellVal = rawCell.toLowerCase();
+        if (
+          rawCell &&
+          VALID_CODE_PATTERN.test(rawCell) &&
+          !BARE_BLOCKED_PREFIX.test(cellVal) &&
+          cellVal !== "code" &&
+          cellVal !== "access code" &&
+          cellVal !== "booking code"
+        ) {
+          validSheetCodes.add(cellVal);
+        }
+      }
+    }
+
+    // Must exist in the live Google Sheet
+    if (validSheetCodes.has(lower)) {
+      const isPrime = isPrimeGoldCode(enteredCode);
+      return { valid: true, isPrime, code: enteredCode };
+    }
+
+    return {
+      valid: false,
+      isPrime: false,
+      reason: "Yeh code active list mein match nahi hua. Valid code ke liye apne Dealer ya Store Admin se contact karein."
+    };
+  } catch (error) {
+    return {
+      valid: false,
+      isPrime: false,
+      networkError: true,
+      reason: "Verification server se connection nahi ho paaya. Internet check karein ya thodi der baad try karein."
+    };
+  }
 }
 
 /* Switch active card & update step progress bar */
@@ -1091,14 +2487,14 @@ function showStep(which, scroll = true) {
   }
 }
 
-/* Block numbers and non-English characters in Access/Booking Code input */
+/* Filter invalid characters in Access/Booking Code input */
 $("bookingCodeInput").addEventListener("input", (e) => {
   const raw = e.target.value;
-  const cleaned = raw.replace(/[^A-Za-z]/g, "");
+  const cleaned = raw.replace(/[^A-Za-z0-9%]/g, "");
   if (raw !== cleaned) {
     e.target.value = cleaned;
     $("bookingCodeInput").classList.add("input-error");
-    setAlert($("loginAlert"), "Numbers are not allowed. Enter only English letters (A-Z).", "error");
+    setAlert($("loginAlert"), "Spaces or special symbols (except %) are not allowed.", "error");
   } else {
     $("bookingCodeInput").classList.remove("input-error");
     setAlert($("loginAlert"), "");
@@ -1112,79 +2508,71 @@ $("loginForm").addEventListener("submit", async (event) => {
 
   if (!enteredCode) {
     $("bookingCodeInput").classList.add("input-error");
-    setAlert($("loginAlert"), "Please enter your English word access code first.", "error");
-    $("bookingCodeInput").focus();
-    return;
-  }
-
-  if (!ENGLISH_WORD_ONLY.test(enteredCode)) {
-    $("bookingCodeInput").classList.add("input-error");
-    setAlert($("loginAlert"), "Numbers or symbols are not accepted. Use only English alphabet words (A-Z).", "error");
+    setAlert($("loginAlert"), "Please enter the access code provided by your dealer or admin.", "error");
     $("bookingCodeInput").focus();
     return;
   }
 
   const btn = $("verifyLoginBtn");
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span> VERIFYING CODE...';
-  setAlert($("loginAlert"), "Checking access code with Google Sheets...", "info");
+  btn.innerHTML = '<span class="spinner"></span> VERIFYING ACCESS CODE...';
+  setAlert($("loginAlert"), "Verifying access code with official portal records...", "info");
 
-  try {
-    const response = await fetch(LOGIN_CODES_API_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error("Sheet request failed");
+  const result = await verifyAccessCodeFromSheet(enteredCode);
 
-    const rows = parseLoginCSV(await response.text());
-    const validCodes = new Set();
-
-    for (let i = 0; i < rows.length; i++) {
-      for (let j = 0; j < rows[i].length; j++) {
-        const rawCell = (rows[i][j] || "").trim();
-        const cellVal = rawCell.toLowerCase();
-        if (
-          rawCell &&
-          ENGLISH_WORD_ONLY.test(rawCell) &&
-          cellVal !== "code" &&
-          cellVal !== "access code" &&
-          cellVal !== "booking code"
-        ) {
-          validCodes.add(cellVal);
-        }
-      }
-    }
-
-    if (validCodes.has(enteredCode.toLowerCase())) {
-      $("bookingCodeInput").classList.remove("input-error");
-      setAlert($("loginAlert"), "Access code verified! Opening portal...", "ok");
-      setTimeout(() => unlockPortal(enteredCode), 250);
-    } else {
-      $("bookingCodeInput").classList.add("input-error");
-      setAlert($("loginAlert"), "Invalid access code. Only valid English word codes are accepted.", "error");
-      $("loginCard").classList.remove("shake");
-      void $("loginCard").offsetWidth;
-      $("loginCard").classList.add("shake");
-    }
-  } catch (error) {
-    setAlert($("loginAlert"), "Unable to connect to Google Sheets. Ensure the sheet is shared as 'Anyone with the link — Viewer'.", "error");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "VERIFY CODE & OPEN PORTAL →";
+  if (result.valid) {
+    $("bookingCodeInput").classList.remove("input-error");
+    setAlert(
+      $("loginAlert"),
+      result.isPrime ? "👑 Admin Prime Code Verified! Unlocking Gold VIP Offers..." : "Access Code Verified! Opening order portal...",
+      "ok"
+    );
+    setTimeout(() => unlockPortal(result.code), 260);
+  } else {
+    $("bookingCodeInput").classList.add("input-error");
+    setAlert($("loginAlert"), result.reason, "error");
+    $("loginCard").classList.remove("shake");
+    void $("loginCard").offsetWidth;
+    $("loginCard").classList.add("shake");
   }
+
+  btn.disabled = false;
+  btn.textContent = "VERIFY CODE & OPEN PORTAL →";
 });
 
 $("logoutBtn").addEventListener("click", lockPortal);
 
-/* Auto-unlock only if remembered code is a valid English word (no numbers) */
-const rememberedCode = sessionStorage.getItem("bgmi_uc_verified_code");
-if (rememberedCode && ENGLISH_WORD_ONLY.test(rememberedCode)) {
-  unlockPortal(rememberedCode);
-} else {
+/* Re-verify remembered session code against Google Sheet on page reload */
+(async function restoreSessionFromSheet() {
+  const rememberedCode = sessionStorage.getItem("bgmi_uc_verified_code");
+  if (rememberedCode && VALID_CODE_PATTERN.test(rememberedCode) && !BARE_BLOCKED_PREFIX.test(rememberedCode)) {
+    const check = await verifyAccessCodeFromSheet(rememberedCode);
+    if (check.valid) {
+      unlockPortal(check.code);
+      return;
+    }
+  }
   sessionStorage.removeItem("bgmi_uc_verified_code");
-}
+})();
 
 /* Step 1: Package Selection & Player ID Live Input Filtering */
 function updateContinueButtonState() {
   const pid = $("playerId").value.trim();
   $("continueBtn").disabled = !(selected && pid.length >= 5);
+}
+
+function selectPackageByKey(packKey) {
+  const targetRadio = Array.from(document.querySelectorAll('input[name="package"]')).find(r => r.value.startsWith(packKey + "|"));
+  if (!targetRadio) return false;
+  targetRadio.checked = true;
+  selected = targetRadio.value.split("|");
+  document.querySelectorAll(".package").forEach(p => {
+    p.classList.toggle("selected", p.querySelector("input").checked);
+  });
+  resetPaymentControls(false);
+  setAlert($("step1Alert"), "");
+  updateContinueButtonState();
+  return true;
 }
 
 document.querySelectorAll('input[name="package"]').forEach(radio => {
@@ -1214,7 +2602,7 @@ $("continueBtn").addEventListener("click", () => {
   const pid = $("playerId").value.trim();
 
   if (!selected) {
-    setAlert($("step1Alert"), "Please select a UC package above.", "error");
+    setAlert($("step1Alert"), "Please select a package above.", "error");
     return;
   }
 
@@ -1225,9 +2613,9 @@ $("continueBtn").addEventListener("click", () => {
     return;
   }
 
-  $("chosenPackage").textContent = Number(selected[0]).toLocaleString("en-IN") + " UC Package";
+  $("chosenPackage").textContent = getSelectedPackageDisplay(selected);
   $("chosenPlayerId").textContent = "BGMI Player ID: " + pid;
-  $("chosenPrice").textContent = "₹" + Number(selected[1]).toLocaleString("en-IN");
+  $("chosenPrice").textContent = formatINR(selected[1]);
 
   resetPaymentControls(false);
   updateSubmitButtonState();
@@ -1285,20 +2673,22 @@ $("submitOrder").addEventListener("click", async () => {
   if (!selected || !$("paidCheck").checked) return;
 
   const orderId = "UC-" + Date.now().toString().slice(-6);
-  const formattedUC = Number(selected[0]).toLocaleString("en-IN") + " UC";
-  const formattedAmount = "₹" + Number(selected[1]).toLocaleString("en-IN");
+  const formattedPack = getSelectedPackageDisplay(selected);
+  const formattedAmount = formatINR(selected[1]);
 
   const order = {
     orderId: orderId,
     accessCode: sessionStorage.getItem("bgmi_uc_verified_code") || "UNKNOWN",
     playerId: pid,
-    package: selected[0] + " UC",
+    package: formattedPack,
     amount: selected[1],
     utrNumber: utr,
     paymentDeclaration: "Customer self-declared paid with 12-digit UTR",
     status: "PENDING VERIFICATION",
     createdAt: new Date().toISOString()
   };
+
+  lastSubmittedOrder = order;
 
   const btn = $("submitOrder");
   btn.disabled = true;
@@ -1315,20 +2705,20 @@ $("submitOrder").addEventListener("click", async () => {
         body: JSON.stringify(order)
       });
       statusBox.className = "status-banner success";
-      statusBox.textContent = "Your order request has been sent! Status: PENDING VERIFICATION. The store admin will verify your UTR payment before processing UC delivery.";
+      statusBox.textContent = "Your order request has been sent! Status: PENDING VERIFICATION. The store admin will verify your UTR payment before processing delivery.";
     } catch (e) {
       statusBox.className = "status-banner error";
       statusBox.textContent = "Network error: The order could not be sent to Google Sheets. Please share a screenshot of the receipt below with the store admin.";
     }
   } else {
     statusBox.className = "status-banner warning";
-    statusBox.textContent = "Your order has been successfully placed!  Your UC will be delivered to your BGMI account within 10 minutes.  Thank you for choosing our services. We truly appreciate your trust and support!  DJ Official UC Store";
+    statusBox.textContent = "Your order has been successfully placed!  Your UC / Royale Pass / Prime Membership will be activated on your BGMI account within 10 minutes.  Thank you for choosing our services. We truly appreciate your trust and support!  DJ Official UC Store";
   }
 
   // Populate Receipt Details
   $("recOrderId").textContent = orderId;
   $("recPlayerId").textContent = pid;
-  $("recPackage").textContent = formattedUC;
+  $("recPackage").textContent = formattedPack;
   $("recAmount").textContent = formattedAmount;
   $("recUtr").textContent = utr;
 
@@ -1337,6 +2727,612 @@ $("submitOrder").addEventListener("click", async () => {
 });
 
 $("newOrder").addEventListener("click", resetOrderFlow);
+
+/* =========================================================
+   PROFESSIONAL EXECUTIVE DJ AI CONCIERGE
+   ========================================================= */
+const ROYALE_PASS_CATALOG = [
+  { key: "RP720", label: "Royale Pass 1–100 (720 UC)", price: 550, note: "Full 1–100 Elite Pass" },
+  { key: "RP1920", label: "Elite Pass Plus Full (1,920 UC)", price: 1000, note: "Full Elite Pass Plus Tier" }
+];
+
+const SUBSCRIPTION_CATALOG = [
+  { key: "PRIME1M", label: "BGMI Prime Membership (1 Month)", price: 59, note: "In-game ₹89 → ₹59 (Daily UC + RP Vouchers)" },
+  { key: "PRIMEPLUS1M", label: "BGMI Prime Plus Membership (1 Month)", price: 299, note: "In-game ₹499 → ₹299 (Instant UC, RP & Crate Coupons)" }
+];
+
+const REGULAR_CATALOG = [
+  { key: "750", label: "750 UC", price: 350, note: "Starter Pack" },
+  { key: "1500", label: "1,500 UC", price: 525, note: "Most Popular Pack" },
+  { key: "3500", label: "3,500 UC", price: 999, note: "Super Value Pack" },
+  { key: "6000", label: "6,000 UC", price: 2500, note: "Pro Crate Pack" },
+  { key: "15000", label: "15,000 UC", price: 4500, note: "Royal Bundle" },
+  { key: "28000", label: "28,000 UC", price: 7500, note: "Best Bulk Value" }
+];
+
+const PRIME_GOLD_CATALOG = [
+  { key: "300", label: "300 UC", price: 75, note: "₹75 Prime VIP Offer" },
+  { key: "565", label: "565 UC", price: 100, note: "₹100 Prime VIP Offer" },
+  { key: "3000", label: "3,000 UC", price: 650, note: "₹650 Trust Offer" }
+];
+
+let aiChatHistory = [];
+
+/* Read Live Website State in Real-Time */
+function getLivePortalState() {
+  const isLoggedIn = !$("portalWrapper").classList.contains("hidden");
+  const isPrime = document.body.classList.contains("admin-prime");
+  let activeStep = "LOGIN";
+  if (isLoggedIn) {
+    if (!$("selectCard").classList.contains("hidden")) activeStep = "STEP 1 • PACKAGE & ID";
+    else if (!$("paymentCard").classList.contains("hidden")) activeStep = "STEP 2 • QR & UTR PAYMENT";
+    else if (!$("statusCard").classList.contains("hidden")) activeStep = "STEP 3 • ORDER RECEIPT";
+  }
+
+  const pid = $("playerId").value.trim();
+  const utr = $("utrInput").value.trim();
+  const isDeclared = $("paidCheck").checked;
+
+  return {
+    isLoggedIn,
+    isPrime,
+    activeStep,
+    verifiedCode: sessionStorage.getItem("bgmi_uc_verified_code") || null,
+    selectedLabel: getSelectedPackageDisplay(selected),
+    selectedRawKey: selected ? selected[0] : null,
+    selectedPrice: selected ? formatINR(selected[1]) : null,
+    playerId: pid || null,
+    isPlayerIdValid: /^[0-9]{5,15}$/.test(pid),
+    utr: utr || null,
+    utrLength: utr.length,
+    isUtrValid: /^[0-9]{12}$/.test(utr),
+    isDeclared,
+    lastOrder: lastSubmittedOrder
+  };
+}
+
+function updateAiContextBar() {
+  const state = getLivePortalState();
+  $("aiLiveStepBadge").textContent = state.isPrime ? `PRIME • ${state.activeStep}` : state.activeStep;
+
+  if (!state.isLoggedIn) {
+    $("aiLiveStatusText").textContent = "Portal Locked • Awaiting Official Access Code";
+  } else if (state.activeStep.startsWith("STEP 1")) {
+    const pkgTxt = state.selectedLabel ? `${state.selectedLabel} (${state.selectedPrice})` : "No Package Selected";
+    const idTxt = state.playerId ? `ID: ${state.playerId}` : "Player ID Pending";
+    $("aiLiveStatusText").textContent = `${pkgTxt} • ${idTxt}`;
+  } else if (state.activeStep.startsWith("STEP 2")) {
+    $("aiLiveStatusText").textContent = `${state.selectedLabel} (${state.selectedPrice}) • UTR: ${state.utrLength}/12`;
+  } else if (state.lastOrder) {
+    $("aiLiveStatusText").textContent = `Order ${state.lastOrder.orderId} • ${state.lastOrder.status}`;
+  }
+}
+
+function scrollAiToBottom() {
+  const wrap = $("aiMessagesWrap");
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function appendAiMessage(text, sender = "bot", actions = []) {
+  const group = document.createElement("div");
+  group.className = `ai-msg-group ${sender}`;
+
+  const label = document.createElement("div");
+  label.className = "ai-sender-label";
+  label.textContent = sender === "bot" ? "DJ AI CONCIERGE" : "YOU";
+  group.appendChild(label);
+
+  const msg = document.createElement("div");
+  msg.className = `ai-msg ${sender}`;
+  msg.textContent = text;
+  group.appendChild(msg);
+
+  if (sender === "bot" && actions.length > 0) {
+    const row = document.createElement("div");
+    row.className = "ai-actions-row";
+    actions.forEach(act => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ai-action-pill";
+      btn.textContent = act.label;
+      btn.addEventListener("click", () => executeAiAction(act));
+      row.appendChild(btn);
+    });
+    group.appendChild(row);
+  }
+
+  $("aiMessages").appendChild(group);
+  scrollAiToBottom();
+  return msg;
+}
+
+/* Execute Direct Website Actions from AI Chat */
+function executeAiAction(act) {
+  if (act.type === "SELECT_PACK") {
+    const state = getLivePortalState();
+    if (!state.isLoggedIn) {
+      appendAiMessage("Portal abhi locked hai. Pehle apne dealer ya store admin dwara diya gaya exact Access Code enter karke portal unlock karein.", "bot");
+      return;
+    }
+    const allItems = [...PRIME_GOLD_CATALOG, ...ROYALE_PASS_CATALOG, ...SUBSCRIPTION_CATALOG, ...REGULAR_CATALOG];
+    const pkg = allItems.find(p => p.key === act.key);
+    if (!pkg) return;
+
+    if (PRIME_GOLD_CATALOG.some(p => p.key === act.key) && !state.isPrime) {
+      appendAiMessage("Yeh VIP Gold Offer sirf authorized Admin Prime access code par hi unlock hota hai.", "bot");
+      return;
+    }
+
+    showStep("selectCard", false);
+    selectPackageByKey(act.key);
+    updateAiContextBar();
+    const nextHint = $("playerId").value.trim().length >= 5
+      ? "Aapki BGMI Player ID pehle se filled hai — aap seedha Payment step par proceed kar sakte hain."
+      : "Agla step: Apni 5–15 digit numeric BGMI Character ID enter karein.";
+    appendAiMessage(`Selection Confirmed: ${pkg.label} (${formatINR(pkg.price)}) portal par select kar diya gaya hai.\n\n${nextHint}`, "bot", [
+      { type: "CLOSE_TO_PORTAL", label: "Portal par Dekhein →" }
+    ]);
+  } else if (act.type === "FILL_PLAYER_ID") {
+    const state = getLivePortalState();
+    if (!state.isLoggedIn) {
+      appendAiMessage("Pehle official Access Code verify karke portal unlock karein, uske baad Player ID save hogi.", "bot");
+      return;
+    }
+    showStep("selectCard", false);
+    $("playerId").value = act.value;
+    $("playerId").dispatchEvent(new Event("input"));
+    updateAiContextBar();
+    appendAiMessage(`BGMI Player ID (${act.value}) portal form mein update kar di gayi hai.`, "bot", [
+      { type: "CLOSE_TO_PORTAL", label: "Portal par Jaayein →" }
+    ]);
+  } else if (act.type === "FILL_UTR") {
+    const state = getLivePortalState();
+    if (!state.isLoggedIn || !selected) {
+      appendAiMessage("Pehle Step 1 par package aur Player ID select karke Payment screen par jaayein, phir UTR fill hoga.", "bot");
+      return;
+    }
+    showStep("paymentCard", false);
+    $("utrInput").value = act.value;
+    $("utrInput").dispatchEvent(new Event("input"));
+    updateAiContextBar();
+    appendAiMessage(`12-Digit UTR (${act.value}) Payment form mein fill kar diya gaya hai. Ab Self-Declaration box tick karke order submit karein.`, "bot", [
+      { type: "CLOSE_TO_PORTAL", label: "Payment Submit Karein →" }
+    ]);
+  } else if (act.type === "OPEN_HOW_CODE") {
+    closeAiFullScreen();
+    openHowCodeModal();
+  } else if (act.type === "CLOSE_TO_PORTAL") {
+    closeAiFullScreen();
+  }
+}
+
+/* Extract potential Access Code from user message */
+function extractCandidateCode(rawQuery) {
+  const trimmed = rawQuery.trim();
+
+  const explicitMatch = trimmed.match(/(?:code|login|unlock|access)\s*[:=-]?\s*([A-Za-z0-9%]{2,25})/i);
+  if (explicitMatch) return explicitMatch[1];
+
+  if (/^[A-Za-z0-9%]{2,25}$/.test(trimmed) && !/^\d+$/.test(trimmed)) {
+    const commonChatWords = new Set([
+      "hi", "hello", "hey", "hlo", "namaste", "help", "price", "prices", "uc", "rate",
+      "utr", "upi", "status", "next", "step", "best", "value", "offer", "offers", "yes", "no", "ok", "thanks", "royal", "royale", "pass", "prime", "plus", "dealer", "code"
+    ]);
+    if (!commonChatWords.has(trimmed.toLowerCase())) {
+      return trimmed;
+    }
+  }
+  return null;
+}
+
+/* Intelligent Context-Aware Executive Concierge Brain */
+function generateSmartReply(rawQuery) {
+  const q = rawQuery.toLowerCase().trim();
+  const state = getLivePortalState();
+  const availableCatalog = state.isPrime
+    ? [...PRIME_GOLD_CATALOG, ...ROYALE_PASS_CATALOG, ...SUBSCRIPTION_CATALOG, ...REGULAR_CATALOG]
+    : [...ROYALE_PASS_CATALOG, ...SUBSCRIPTION_CATALOG, ...REGULAR_CATALOG];
+
+  // 1. How to get Access Code / Dealer / Admin inquiry
+  if (/(how to get|kaise milega|kahan se|code chahiye|code dedo|code do|dealer|admin se|access code|no code|code nahi)/.test(q)) {
+    return {
+      text: "Access Code Prapt Karne Ki Jankari:\n\n1. Yeh ek restricted order portal hai — Access Code sirf Store Admin ya Authorized Dealer dwara hi issue kiya jaata hai.\n2. Apna valid code lene ke liye seedha apne Dealer ya DJ SHOP Admin se sampark karein.\n3. Code milne ke baad use Login Box mein (ya seedha yahan chat mein) enter karein — system live verify karke portal unlock kar dega.",
+      actions: [
+        { type: "OPEN_HOW_CODE", label: "Code Guide Popup Dekhein" },
+        { type: "CLOSE_TO_PORTAL", label: "Login Box par Jaayein →" }
+      ]
+    };
+  }
+
+  // 2. Detect BGMI Prime / Prime Plus Membership selection request
+  if (/(prime|subscription|membership|59|299|89|499)/.test(q) && /(select|chahiye|lena|order|book|pack|karo|kar do|buy|choose|dilao|plus|59|299)/.test(q) && !/\b300\b/.test(q) && !/\b565\b/.test(q)) {
+    const isPlus = /(plus|299|449|499|500)/.test(q);
+    const pkg = isPlus ? SUBSCRIPTION_CATALOG[1] : SUBSCRIPTION_CATALOG[0];
+    return {
+      text: `${pkg.label} ka special portal price ${formatINR(pkg.price)} (${pkg.note}) hai. Kya main is package ko aapke order form mein select kar doon?`,
+      actions: [{ type: "SELECT_PACK", key: pkg.key, label: `✓ ${pkg.label} (${formatINR(pkg.price)})` }]
+    };
+  }
+
+  // 3. Detect Royale Pass selection request
+  if (/(royal|royale|elite|rp)/.test(q) && /(select|chahiye|lena|order|book|pack|karo|kar do|buy|choose|dilao|plus|550|1000|1k)/.test(q)) {
+    const isPlus = /(plus|1920|1,920|1000|1k)/.test(q);
+    const pkg = isPlus ? ROYALE_PASS_CATALOG[1] : ROYALE_PASS_CATALOG[0];
+    return {
+      text: `${pkg.label} ka price ${formatINR(pkg.price)} (${pkg.note}) hai. Kya main isse aapke order form mein abhi select kar doon?`,
+      actions: [{ type: "SELECT_PACK", key: pkg.key, label: `✓ ${pkg.label} (${formatINR(pkg.price)})` }]
+    };
+  }
+
+  // 4. Detect if user wants to select a specific UC package
+  const ucMatch = q.match(/\b(300|565|750|1500|1,500|3000|3,000|3k|3500|3,500|6000|6,000|15000|15,000|28000|28,000)\b/);
+  if (ucMatch && /(select|chahiye|lena|order|book|pack|karo|kar do|buy|choose|dilao|offer)/.test(q)) {
+    let cleanUc = ucMatch[1].replace(",", "");
+    if (cleanUc === "3k") cleanUc = "3000";
+    const pkg = availableCatalog.find(p => p.key === cleanUc);
+    if (pkg) {
+      return {
+        text: `${pkg.label} ka price ${formatINR(pkg.price)} (${pkg.note}) hai. Kya main is package ko aapke order form mein select kar doon?`,
+        actions: [{ type: "SELECT_PACK", key: pkg.key, label: `✓ ${pkg.label} Select Karein` }]
+      };
+    }
+  }
+
+  // 5. Detect if user typed a 12-digit UTR number in chat
+  const utrMatch = q.match(/\b([0-9]{12})\b/);
+  if (utrMatch) {
+    return {
+      text: `Mujhe 12-digit reference number (${utrMatch[1]}) mila hai. Kya main isse Payment Step ke UTR field mein auto-fill kar doon?`,
+      actions: [{ type: "FILL_UTR", value: utrMatch[1], label: `UTR Auto-Fill Karein (${utrMatch[1]})` }]
+    };
+  }
+
+  // 6. Detect if user typed a 5-15 digit BGMI Player ID in chat
+  const pidMatch = q.match(/\b([0-9]{5,15})\b/);
+  if (pidMatch && !ucMatch) {
+    return {
+      text: `Yeh ${pidMatch[1].length}-digit number (${pidMatch[1]}) aapki BGMI Character ID hai. Kya main isse portal mein fill kar doon?`,
+      actions: [{ type: "FILL_PLAYER_ID", value: pidMatch[1], label: `Player ID Fill Karein (${pidMatch[1]})` }]
+    };
+  }
+
+  // 7. Prime & Prime Plus Membership dedicated inquiry
+  if (/(prime|subscription|membership)/.test(q)) {
+    return {
+      text: "BGMI Monthly Prime Subscriptions:\n\n1. BGMI Prime (1 Month) — ₹59 (In-Game MRP: ₹89)\n   • Daily recurring UC rewards aur Royale Pass vouchers.\n\n2. BGMI Prime Plus (1 Month) — ₹299 (In-Game MRP: ₹449–₹500)\n   • Higher instant UC, RP points, crate coupons, UC discount vouchers aur RP shop BP perks.",
+      actions: state.isLoggedIn ? [
+        { type: "SELECT_PACK", key: "PRIME1M", label: "BGMI Prime (₹59)" },
+        { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" }
+      ] : []
+    };
+  }
+
+  // 8. Royale Pass dedicated inquiry
+  if (/(royal|royale|elite|rp|pass)/.test(q)) {
+    return {
+      text: "BGMI Royale Pass Official Packages:\n\n1. Royale Pass 1–100 (720 UC Full Elite Pass) — ₹550\n   • Season ke poore 1 se 100 RP levels unlock karne ke liye.\n\n2. Elite Pass Plus Full (1,920 UC Tier Edition) — ₹1,000\n   • Instant rank boost, extra RP perks aur exclusive rewards ke saath.",
+      actions: state.isLoggedIn ? [
+        { type: "SELECT_PACK", key: "RP720", label: "Royale Pass 1–100 (₹550)" },
+        { type: "SELECT_PACK", key: "RP1920", label: "Elite Pass Plus (₹1,000)" }
+      ] : []
+    };
+  }
+
+  // 9. Live Status / Next Step Inspection
+  if (/(status|next|kya karu|kya karna|mera order|abhi|progress|help me|guide|step)/.test(q)) {
+    if (!state.isLoggedIn) {
+      return {
+        text: "Current Portal Status: Locked (Verification Pending)\n\nAgla Step:\n• Apne Authorized Dealer ya Store Admin se valid Access Code prapt karein.\n• Code ko Login Screen par ya seedha yahan chat mein enter karke portal unlock karein.",
+        actions: [
+          { type: "OPEN_HOW_CODE", label: "Code Kaise Milega?" },
+          { type: "CLOSE_TO_PORTAL", label: "Login Screen par Jaayein →" }
+        ]
+      };
+    }
+    if (state.activeStep.startsWith("STEP 1")) {
+      const quickBtns = state.isPrime
+        ? [
+            { type: "SELECT_PACK", key: "300", label: "300 UC (₹75)" },
+            { type: "SELECT_PACK", key: "PRIME1M", label: "Prime (₹59)" },
+            { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" }
+          ]
+        : [
+            { type: "SELECT_PACK", key: "PRIME1M", label: "BGMI Prime (₹59)" },
+            { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" },
+            { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" }
+          ];
+
+      if (!state.selectedLabel && !state.isPlayerIdValid) {
+        return {
+          text: `Current Step: Step 1 (Package & Player ID Selection)\n\nProceed karne ke liye:\n1. Apna pasandida UC, Royale Pass, ya Prime Membership package select karein.\n2. Apni 5–15 digit numeric BGMI Character ID enter karein.`,
+          actions: quickBtns
+        };
+      }
+      if (state.selectedLabel && !state.isPlayerIdValid) {
+        return {
+          text: `Selected Package: ${state.selectedLabel} (${state.selectedPrice})\n\nAgla Step: Apni 5 se 15 digit ki numeric BGMI Character ID enter karein aur 'CONTINUE TO PAYMENT' par click karein.`,
+          actions: [{ type: "CLOSE_TO_PORTAL", label: "Player ID Enter Karein →" }]
+        };
+      }
+      if (!state.selectedLabel && state.isPlayerIdValid) {
+        return {
+          text: `Entered BGMI Player ID: ${state.playerId}\n\nAgla Step: Ab apna package select karein:`,
+          actions: quickBtns
+        };
+      }
+      return {
+        text: `Step 1 Complete:\n• Package: ${state.selectedLabel} (${state.selectedPrice})\n• BGMI Player ID: ${state.playerId}\n\nAb portal par jaakar 'CONTINUE TO PAYMENT →' par click karein.`,
+        actions: [{ type: "CLOSE_TO_PORTAL", label: "Payment Step par Jaayein →" }]
+      };
+    }
+    if (state.activeStep.startsWith("STEP 2")) {
+      return {
+        text: `Current Step: Step 2 (Payment & UTR Verification)\n• Package: ${state.selectedLabel} (${state.selectedPrice})\n• Player ID: ${state.playerId}\n• 12-Digit UTR: ${state.isUtrValid ? "Verified Format (12/12) ✓" : `${state.utrLength}/12 digits entered`}\n• Self-Declaration: ${state.isDeclared ? "Confirmed ✓" : "Tick karna baaki hai"}\n\nOfficial QR par exact amount pay karke 12-digit UTR enter karein aur order submit karein.`,
+        actions: [{ type: "CLOSE_TO_PORTAL", label: "Payment Complete Karein →" }]
+      };
+    }
+    if (state.activeStep.startsWith("STEP 3") && state.lastOrder) {
+      return {
+        text: `Order Submitted Successfully:\n• Order Reference: ${state.lastOrder.orderId}\n• BGMI Player ID: ${state.lastOrder.playerId}\n• Package: ${state.lastOrder.package} (${formatINR(state.lastOrder.amount)})\n• UTR Number: ${state.lastOrder.utrNumber}\n• Status: PENDING VERIFICATION (Admin check ke baad ~10 mins mein delivery).`,
+        actions: [{ type: "CLOSE_TO_PORTAL", label: "Receipt Dekhein →" }]
+      };
+    }
+  }
+
+  // 10. All Prices / Catalog
+  if (/(price|package|uc|rate|list|kitne|cost|plan|chart|offer)/.test(q)) {
+    const rpAndSubText = "BGMI Royale Pass:\n• Royale Pass 1–100 (720 UC) — ₹550\n• Elite Pass Plus Full (1,920 UC) — ₹1,000\n\nBGMI Prime Subscriptions:\n• BGMI Prime (1M) — ₹59 (MRP ₹89)\n• BGMI Prime Plus (1M) — ₹299 (MRP ₹499)\n\n";
+    if (state.isPrime) {
+      return {
+        text: `ADMIN PRIME VIP OFFERS:\n• 300 UC — ₹75 | 565 UC — ₹100 | 3,000 UC — ₹650 (Trust Offer)\n\n${rpAndSubText}Direct UC Top-Ups:\n• 750 UC (₹350) | 1,500 UC (₹525) | 3,500 UC (₹999) | 6,000 UC (₹2,500) | 15,000 UC (₹4,500) | 28,000 UC (₹7,500)`,
+        actions: [
+          { type: "SELECT_PACK", key: "PRIME1M", label: "Prime (₹59)" },
+          { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" },
+          { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" }
+        ]
+      };
+    }
+    return {
+      text: `${rpAndSubText}Direct UC Top-Up Catalog:\n• 750 UC — ₹350\n• 1,500 UC — ₹525 (POPULAR)\n• 3,500 UC — ₹999\n• 6,000 UC — ₹2,500\n• 15,000 UC — ₹4,500\n• 28,000 UC — ₹7,500`,
+      actions: state.isLoggedIn ? [
+        { type: "SELECT_PACK", key: "PRIME1M", label: "BGMI Prime (₹59)" },
+        { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" },
+        { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" }
+      ] : []
+    };
+  }
+
+  // 11. UTR & Payment Help
+  if (/(utr|upi|ref|transaction|payment|qr|scan|pay|gpay|phonepe|paytm)/.test(q)) {
+    return {
+      text: "12-Digit UTR / UPI Reference Guide:\n\n1. Step 2 par diye gaye Official QR Code ko scan karke exact order amount pay karein.\n2. Apne UPI App (GPay, PhonePe, Paytm, ya FamPay) ki Transaction History kholein.\n3. Wahan 'UPI Ref No.' ya 'UTR' ke saamne likha 12-digit number copy karein.\n4. Usse Step 2 ke UTR box mein enter karein aur Self-Declaration box tick karke submit karein.",
+      actions: []
+    };
+  }
+
+  // 12. Delivery Time & Safety
+  if (/(time|delivery|kab|delay|late|pending|verify|verification|safe|trust)/.test(q)) {
+    return {
+      text: "Order Verification & Security Policy:\n\n• Har order ka 12-digit UTR Store Admin dwara manually verify kiya jaata hai.\n• Payment confirm hote hi lagbhag 10 minute ke andar UC / Royale Pass / Prime Membership aapki BGMI ID par deliver ho jaati hai.\n• Security Note: Hum kabhi bhi aapka BGMI login password, email, OTP ya UPI PIN nahi maangte.",
+      actions: []
+    };
+  }
+
+  // 13. Greetings
+  if (/(hi|hello|namaste|hey|hlo|bhai|bro)/.test(q)) {
+    return {
+      text: `Namaste! Main DJ AI Concierge hoon — DJ SHOP ka official support assistant.\n\n${state.isLoggedIn ? "Aapka portal active hai. Main package selection, BGMI Player ID, QR payment aur 12-digit UTR verification mein aapki poori madad kar sakta hoon." : "Portal unlock karne ke liye apne Dealer ya Store Admin dwara issue kiya gaya exact Access Code enter karein."}`,
+      actions: state.isLoggedIn ? [] : [{ type: "OPEN_HOW_CODE", label: "Access Code Kaise Milega?" }]
+    };
+  }
+
+  return {
+    text: state.isLoggedIn
+      ? `Main aapki DJ SHOP portal par har step mein madad kar sakta hoon (${state.activeStep}).\n\nAap mujhse pooch sakte hain:\n• BGMI Prime (₹59 / ₹299) aur Royale Pass (₹550 / ₹1,000) details\n• Direct UC Top-Up price list\n• 12-digit UTR payment aur delivery timing`
+      : "Portal access ke liye apne Dealer ya Store Admin dwara diya gaya valid Access Code enter karein. Code ke baare mein jaanne ke liye neeche button par click karein:",
+    actions: state.isLoggedIn ? [] : [{ type: "OPEN_HOW_CODE", label: "How to Get Code?" }]
+  };
+}
+
+async function handleAiQuestion(questionText) {
+  const cleanText = questionText.trim();
+  if (!cleanText) return;
+
+  appendAiMessage(cleanText, "user");
+  $("aiInput").value = "";
+
+  const state = getLivePortalState();
+  const candidateCode = extractCandidateCode(cleanText);
+
+  // STRICT AUTO-LOGIN CHECK: Only unlocks if code + number matches live Google Sheet
+  if (candidateCode && (!state.isLoggedIn || isPrimeGoldCode(candidateCode) || BARE_BLOCKED_PREFIX.test(candidateCode))) {
+    const typingBubble = appendAiMessage("Official portal records se access code verify kiya ja raha hai...", "bot");
+    const check = await verifyAccessCodeFromSheet(candidateCode);
+    const parentGroup = typingBubble.parentElement;
+
+    if (check.valid) {
+      parentGroup.remove();
+      const isPrime = unlockPortal(check.code);
+      updateAiContextBar();
+
+      if (isPrime) {
+        appendAiMessage(
+          `Admin Prime Access Verified (${check.code})\n\nAapka portal Premium Gold Mode mein unlock kar diya gaya hai.\n\nAvailable VIP & Exclusive Packages:\n• 300 UC — ₹75 | 565 UC — ₹100 | 3,000 UC — ₹650\n• Royale Pass 1–100 — ₹550 | Elite Pass Plus — ₹1,000\n• BGMI Prime (1M) — ₹59 | Prime Plus (1M) — ₹299`,
+          "bot",
+          [
+            { type: "SELECT_PACK", key: "PRIME1M", label: "BGMI Prime (₹59)" },
+            { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" },
+            { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" },
+            { type: "CLOSE_TO_PORTAL", label: "Gold Portal Dekhein →" }
+          ]
+        );
+      } else {
+        appendAiMessage(
+          `Access Code Verified (${check.code})\n\nAapka order portal unlock ho gaya hai. Ab aap BGMI Prime Membership (₹59 / ₹299), Royale Pass (₹550 / ₹1,000), ya Direct UC package select kar sakte hain.`,
+          "bot",
+          [
+            { type: "SELECT_PACK", key: "PRIME1M", label: "BGMI Prime (₹59)" },
+            { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" },
+            { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" },
+            { type: "CLOSE_TO_PORTAL", label: "Portal par Jaayein →" }
+          ]
+        );
+      }
+      return;
+    } else if (!state.isLoggedIn || BARE_BLOCKED_PREFIX.test(candidateCode) || isPrimeGoldCode(candidateCode)) {
+      parentGroup.remove();
+      appendAiMessage(
+        `Verification Failed: ${check.reason}`,
+        "bot",
+        [{ type: "OPEN_HOW_CODE", label: "How to Get Code?" }]
+      );
+      return;
+    }
+    parentGroup.remove();
+  }
+
+  aiChatHistory.push({ role: "user", parts: [{ text: cleanText }] });
+  if (aiChatHistory.length > 10) aiChatHistory = aiChatHistory.slice(-10);
+
+  const typingBubble = appendAiMessage("Checking portal details...", "bot");
+
+  if (GEMINI_API_KEY && GEMINI_API_KEY.trim().length > 10) {
+    try {
+      const liveContextPrompt = `You are DJ AI Concierge, the official, professional, and courteous support assistant for DJ SHOP (BGMI UC, Royale Pass & Prime Membership Order Portal).
+Live Website State:
+- Logged In: ${state.isLoggedIn}
+- Admin Prime Gold Mode: ${state.isPrime}
+- Current Screen: ${state.activeStep}
+- Selected Package: ${state.selectedLabel || "None"} (${state.selectedPrice || "₹0"})
+- Entered Player ID: ${state.playerId || "None"}
+- Entered UTR: ${state.utr || "None"} (${state.utrLength}/12 digits)
+- Last Submitted Order: ${state.lastOrder ? JSON.stringify(state.lastOrder) : "None"}
+
+Access Code Policy:
+- Restricted portal: Access codes are issued ONLY by the Store Admin or Authorized Dealers. Users must contact their Dealer or Admin to get a valid code.
+- Only exact codes present in the official Google Sheet work. Bare "ADMIN" or "OFF" without a registered number never works.
+
+Store Packages:
+- BGMI Prime (1 Month): ₹59 (discounted from ₹89 in-game; daily UC & RP vouchers)
+- BGMI Prime Plus (1 Month): ₹299 (discounted from ₹449–₹500 in-game; instant UC, RP points, crate coupons & BP shop perks)
+- Royale Pass 1–100 (720 UC Full Elite Pass): ₹550
+- Elite Pass Plus Full (1,920 UC): ₹1,000
+- VIP Prime Offers (when Admin Prime active): 300 UC (₹75), 565 UC (₹100), 3,000 UC (₹650 Trust Offer)
+- Regular UC Catalog: 750 UC (₹350), 1,500 UC (₹525 Popular), 3,500 UC (₹999), 6,000 UC (₹2,500), 15,000 UC (₹4,500), 28,000 UC (₹7,500).
+
+Communication Style: Be professional, clear, structured, and helpful in Hinglish or English matching the user's language. Never ask for password, OTP, or UPI PIN.`;
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: liveContextPrompt }] },
+          contents: aiChatHistory
+        })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (reply) {
+        typingBubble.textContent = reply.trim();
+        aiChatHistory.push({ role: "model", parts: [{ text: reply.trim() }] });
+        scrollAiToBottom();
+        return;
+      }
+    } catch (err) {
+      // Fallback to local smart engine
+    }
+  }
+
+  setTimeout(() => {
+    const smart = generateSmartReply(cleanText);
+    const parentGroup = typingBubble.parentElement;
+    parentGroup.remove();
+    appendAiMessage(smart.text, "bot", smart.actions);
+    aiChatHistory.push({ role: "model", parts: [{ text: smart.text }] });
+  }, 240);
+}
+
+function buildInitialAiGreeting() {
+  const state = getLivePortalState();
+  $("aiMessages").innerHTML = "";
+  aiChatHistory = [];
+
+  if (!state.isLoggedIn) {
+    appendAiMessage(
+      "Welcome to DJ SHOP Official Support.\n\nMain DJ AI Concierge hoon. Portal unlock karne ke liye apne Authorized Dealer ya Store Admin dwara issue kiya gaya exact Access Code enter karein.\n\nAgar aapko code chahiye ya koi sawal hai, toh neeche options chunein:",
+      "bot",
+      [{ type: "OPEN_HOW_CODE", label: "How to Get Access Code?" }]
+    );
+  } else if (state.isPrime) {
+    appendAiMessage(
+      "Welcome to Admin Prime Gold Edition.\n\nAapke VIP offers aur subscriptions active hain:\n• 300 UC — ₹75 | 565 UC — ₹100 | 3,000 UC — ₹650\n• Royale Pass 1–100 — ₹550 | Elite Pass Plus — ₹1,000\n• BGMI Prime (1M) — ₹59 | Prime Plus (1M) — ₹299",
+      "bot",
+      [
+        { type: "SELECT_PACK", key: "PRIME1M", label: "BGMI Prime (₹59)" },
+        { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" },
+        { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" }
+      ]
+    );
+  } else if (state.activeStep.startsWith("STEP 1")) {
+    const info = state.selectedLabel
+      ? `Selected: ${state.selectedLabel} (${state.selectedPrice})`
+      : "No package selected yet";
+    appendAiMessage(
+      `Welcome to DJ SHOP Order Portal.\n• Current Stage: Step 1 (Package & Player ID)\n• Status: ${info}\n\nMain package selection, BGMI Player ID, aur payment verification mein aapki madad ke liye taiyar hoon.`,
+      "bot",
+      state.selectedLabel ? [] : [
+        { type: "SELECT_PACK", key: "PRIME1M", label: "BGMI Prime (₹59)" },
+        { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" },
+        { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" }
+      ]
+    );
+  } else if (state.activeStep.startsWith("STEP 2")) {
+    appendAiMessage(
+      `Aap Step 2 (Payment Verification) par hain — ${state.selectedLabel} (${state.selectedPrice}).\n\nOfficial QR scan karke payment karne ke baad apna 12-digit UTR number enter karein ya yahan paste karke auto-fill karayein.`,
+      "bot"
+    );
+  } else {
+    appendAiMessage(
+      "Aapka order submit ho chuka hai. Receipt verification, delivery timeline, ya naye order se judi kisi bhi jankari ke liye poochhein.",
+      "bot"
+    );
+  }
+}
+
+function openAiFullScreen() {
+  updateAiContextBar();
+  if ($("aiMessages").children.length === 0) {
+    buildInitialAiGreeting();
+  }
+  $("aiDrawer").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  scrollAiToBottom();
+  $("aiInput").focus();
+}
+
+function closeAiFullScreen() {
+  $("aiDrawer").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+$("aiFab").addEventListener("click", openAiFullScreen);
+$("aiClose").addEventListener("click", closeAiFullScreen);
+
+$("aiClear").addEventListener("click", () => {
+  buildInitialAiGreeting();
+});
+
+$("aiForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  handleAiQuestion($("aiInput").value);
+});
+
+$("aiChips").addEventListener("click", (e) => {
+  const chip = e.target.closest(".ai-chip");
+  if (chip) {
+    handleAiQuestion(chip.getAttribute("data-q"));
+  }
+});
 </script>
 </body>
 </html>
