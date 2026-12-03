@@ -277,7 +277,7 @@ header {
   cursor: pointer;
   text-align: center;
   transition: transform .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease), box-shadow .2s var(--ease);
-  min-height: 145px;
+  min-height: 150px;
   color: inherit;
   user-select: none;
   display: flex;
@@ -326,8 +326,19 @@ header {
 }
 
 .package .uc-icon {
-  font-size: 24px;
-  margin: 2px 0 10px;
+  width: 44px;
+  height: 44px;
+  margin: 2px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.package .uc-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .package .uc {
@@ -754,7 +765,8 @@ footer strong {
   .head-tag { font-size: 8px; padding: 7px; }
   .brand h1 { font-size: 16px; }
   .packages { gap: 9px; }
-  .package { min-height: 136px; padding: 15px 7px; }
+  .package { min-height: 140px; padding: 15px 7px; }
+  .package .uc-icon { width: 38px; height: 38px; }
   .package .uc { font-size: 17px; }
   .package .price { font-size: 14px; }
   .container { width: calc(100% - 20px); margin-top: 14px; }
@@ -843,7 +855,9 @@ footer strong {
           <label class="package">
             <input type="radio" name="package" value="750|350">
             <span class="check-badge">✓</span>
-            <div class="uc-icon">🎟️</div>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
             <div class="uc">750 UC</div>
             <div class="price">INR 350</div>
           </label>
@@ -851,35 +865,45 @@ footer strong {
             <input type="radio" name="package" value="1500|525">
             <span class="popular">POPULAR</span>
             <span class="check-badge">✓</span>
-            <div class="uc-icon">🎟️</div>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
             <div class="uc">1,500 UC</div>
             <div class="price">INR 525</div>
           </label>
           <label class="package">
             <input type="radio" name="package" value="3500|999">
             <span class="check-badge">✓</span>
-            <div class="uc-icon">🎟️</div>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
             <div class="uc">3,500 UC</div>
             <div class="price">INR 999</div>
           </label>
           <label class="package">
             <input type="radio" name="package" value="6000|2500">
             <span class="check-badge">✓</span>
-            <div class="uc-icon">🎟️</div>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
             <div class="uc">6,000 UC</div>
             <div class="price">INR 2,500</div>
           </label>
           <label class="package">
             <input type="radio" name="package" value="15000|4500">
             <span class="check-badge">✓</span>
-            <div class="uc-icon">🎟️</div>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
             <div class="uc">15,000 UC</div>
             <div class="price">INR 4,500</div>
           </label>
           <label class="package">
             <input type="radio" name="package" value="28000|7500">
             <span class="check-badge">✓</span>
-            <div class="uc-icon">🎟️</div>
+            <div class="uc-icon">
+              <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC Icon">
+            </div>
             <div class="uc">28,000 UC</div>
             <div class="price">INR 7,500</div>
           </label>
