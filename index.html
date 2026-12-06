@@ -348,23 +348,32 @@ body.admin-prime .notice b {
    ========================================= */
 .portal-banner-wrap {
   width: 100%;
+  height: 118px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 auto 16px;
+  margin: 0 auto 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 5px 16px #0b2c5914;
+  padding: 0 14px;
+  overflow: hidden;
 }
 
-.portal-banner-wrap img {
+.portal-banner-crop {
+  width: 72%;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal-banner-crop img {
   display: block;
   width: 100%;
-  max-width: 100%;
-  max-height: 145px;
   height: auto;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  box-shadow: 0 5px 16px #0b2c5914;
-  background: #fff;
+  object-fit: contain;
 }
 
 .card {
@@ -1952,8 +1961,8 @@ body.admin-prime .ai-msg.bot {
   .ai-header-btn svg { width: 17px; height: 17px; }
   .head-tag { font-size: 7.5px; padding: 6px 6px; }
   .logout-btn { font-size: 7.5px; padding: 6px 6px; }
-  .portal-banner-wrap { margin-bottom: 13px; }
-  .portal-banner-wrap img { max-height: 118px; border-radius: 7px; }
+  .portal-banner-wrap { height: 108px; margin-bottom: 12px; padding: 0 12px; border-radius: 7px; }
+  .portal-banner-crop { width: 83%; max-width: 310px; }
   .card-head { padding: 12px 12px; }
   .card-head h2 { font-size: 13px; }
   .how-code-btn { font-size: 8.5px; padding: 4px 6px; }
@@ -2145,7 +2154,9 @@ body.admin-prime .ai-msg.bot {
 
   <!-- CENTERED BANNER (VISIBLE ONLY ON LOGIN SCREEN) -->
   <div class="portal-banner-wrap" id="loginBannerWrap">
-    <img src="https://pvtbro.carrd.co/assets/images/image05.png?v=fe6ace9d" alt="DJ SHOP Official Banner">
+    <div class="portal-banner-crop">
+      <img src="https://pvtbro.carrd.co/assets/images/image05.png?v=fe6ace9d" alt="DJ SHOP Official Banner">
+    </div>
   </div>
 
   <!-- LOGIN CARD -->
