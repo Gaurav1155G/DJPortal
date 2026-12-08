@@ -2043,7 +2043,7 @@ body.admin-prime .ai-msg.bot {
       </div>
       <ol class="modal-steps">
         <li><strong>Dealer ya Admin se Contact Karein:</strong> Apna valid Access Code lene ke liye seedha apne <strong>Authorized Dealer</strong> ya <strong>DJ SHOP Store Admin</strong> se baat karein.</li>
-        <li><strong>Exact Code Dalein:</strong> Admin / Dealer jo exact code aapko issue karein (number ke saath, jaise sheet par registered hota hai), wahi yahan enter karein.</li>
+        <li><strong>Exact Code Dalein:</strong> Admin / Dealer jo exact code aapko issue karein (jaise <strong>Admin@text</strong> ya <strong>OFF@text</strong>), wahi yahan enter karein.</li>
         <li><strong>Instant Verification:</strong> Code dalte hi portal live Google Sheet se verify hokar aapke liye unlock ho jayega.</li>
       </ol>
       <div class="modal-actions">
@@ -2215,7 +2215,7 @@ body.admin-prime .ai-msg.bot {
         </div>
 
         <div class="packages" id="packages">
-          <!-- VIP ADMIN PRIME GOLD OFFERS (Shown only when Sheet-verified ADMIN+number or OFF+number is used) -->
+          <!-- VIP ADMIN PRIME GOLD OFFERS (Shown only when Sheet-verified ADMIN@word or OFF@word is used) -->
           <label class="package gold-offer">
             <input type="radio" name="package" value="300|75|300 UC (Prime Offer)">
             <span class="gold-ribbon">👑 ₹75 PRIME OFFER</span>
@@ -2476,14 +2476,15 @@ const GEMINI_API_KEY = "";
 
 const $ = id => document.getElementById(id);
 const cards = ["selectCard", "paymentCard", "statusCard"];
-const VALID_CODE_PATTERN = /^[A-Za-z0-9%]+$/;
+/* Only English words (and single @ separator) allowed — numbers are strictly blocked */
+const VALID_CODE_PATTERN = /^[A-Za-z]+(?:@[A-Za-z]+)?$/;
 
-/* Strict Prime Gold Pattern:
-   - Must start with ADMIN or OFF followed by digits (and optional % for OFF, e.g., ADMIN1, ADMIN468, OFF100%, OFF75)
-   - Plain "ADMIN" or plain "OFF" WITHOUT numbers is strictly blocked!
+/* Strict Prime Gold Pattern (Words only + mandatory @ after ADMIN or OFF, no numbers):
+   - Must start with ADMIN@ or OFF@ followed by English letters (e.g., Admin@text, OFF@text)
+   - Plain "ADMIN", "OFF", or "ADMINgaurav" / "OFFgaurav" WITHOUT "@" is strictly blocked!
    - Must ALSO exist verbatim (case-insensitive) in the live Google Sheet! */
-const PRIME_GOLD_CODE_PATTERN = /^(?:admin\d+|off\d+%?)$/i;
-const BARE_BLOCKED_PREFIX = /^(?:admin|off%?)$/i;
+const PRIME_GOLD_CODE_PATTERN = /^(?:admin|off)@[a-z]+$/i;
+const BARE_BLOCKED_PREFIX = /^(?:admin|off)@?$/i;
 
 let selected = null;
 let lastSubmittedOrder = null;
@@ -2662,32 +2663,41 @@ function lockPortal() {
   setAlert($("loginAlert"), "");
 }
 
-/* Strict Live Google Sheet Code Verifier */
+/* Strict Live Google Sheet Code Verifier (Only English Words + @ after ADMIN/OFF, Numbers Blocked) */
 async function verifyAccessCodeFromSheet(rawCode) {
   const enteredCode = rawCode.trim();
-  if (!enteredCode || !VALID_CODE_PATTERN.test(enteredCode)) {
-    return { valid: false, isPrime: false, reason: "Invalid code format. Please enter the exact code provided by your dealer or admin." };
+
+  if (!enteredCode) {
+    return { valid: false, isPrime: false, reason: "Please enter the access code provided by your dealer or admin." };
+  }
+
+  if (/[0-9]/.test(enteredCode)) {
+    return { valid: false, isPrime: false, reason: "Numbers are blocked in Access / Booking Code. Only English words (and @) are allowed." };
   }
 
   const lower = enteredCode.toLowerCase();
 
-  // Strictly block bare "ADMIN" or "OFF" without a number
+  // Strictly block bare "ADMIN", "OFF", "ADMIN@", or "OFF@"
   if (BARE_BLOCKED_PREFIX.test(lower)) {
     return {
       valid: false,
       isPrime: false,
       barePrefix: true,
-      reason: "Sirf ADMIN ya OFF dalne se login nahi hoga. Dealer ya Admin dwara diya gaya number ke saath exact code enter karein."
+      reason: "Sirf ADMIN ya OFF dalne se login nahi hoga. ADMIN@word ya OFF@word (jaise Admin@text ya OFF@text) format mein exact code enter karein."
     };
   }
 
-  // If someone types ADMIN<something> or OFF<something>, it MUST match ADMIN<digits> or OFF<digits>%?
+  // If code starts with ADMIN or OFF, it MUST have '@' immediately after ADMIN/OFF followed by a word!
   if (/^(?:admin|off)/i.test(lower) && !PRIME_GOLD_CODE_PATTERN.test(lower)) {
     return {
       valid: false,
       isPrime: false,
-      reason: "ADMIN ya OFF ke saath valid registered number hona zaroori hai. Apne dealer ya admin se sahi code lein."
+      reason: "ADMIN ya OFF ke baad '@' aur valid English word hona zaroori hai (jaise Admin@text ya OFF@text)."
     };
+  }
+
+  if (!VALID_CODE_PATTERN.test(enteredCode)) {
+    return { valid: false, isPrime: false, reason: "Invalid code format. Only English words (and '@' after ADMIN/OFF) are allowed." };
   }
 
   try {
@@ -2705,6 +2715,7 @@ async function verifyAccessCodeFromSheet(rawCode) {
           rawCell &&
           VALID_CODE_PATTERN.test(rawCell) &&
           !BARE_BLOCKED_PREFIX.test(cellVal) &&
+          (!/^(?:admin|off)/i.test(cellVal) || PRIME_GOLD_CODE_PATTERN.test(cellVal)) &&
           cellVal !== "code" &&
           cellVal !== "access code" &&
           cellVal !== "booking code"
@@ -2751,14 +2762,14 @@ function showStep(which, scroll = true) {
   }
 }
 
-/* Filter invalid characters in Access/Booking Code input */
+/* Filter numbers, spaces & symbols in Access/Booking Code input — Allow ONLY English words and @ */
 $("bookingCodeInput").addEventListener("input", (e) => {
   const raw = e.target.value;
-  const cleaned = raw.replace(/[^A-Za-z0-9%]/g, "");
+  const cleaned = raw.replace(/[^A-Za-z@]/g, "");
   if (raw !== cleaned) {
     e.target.value = cleaned;
     $("bookingCodeInput").classList.add("input-error");
-    setAlert($("loginAlert"), "Spaces or special symbols (except %) are not allowed.", "error");
+    setAlert($("loginAlert"), "Numbers, spaces, or special symbols (except @) are not allowed.", "error");
   } else {
     $("bookingCodeInput").classList.remove("input-error");
     setAlert($("loginAlert"), "");
@@ -3180,10 +3191,10 @@ function executeAiAction(act) {
 function extractCandidateCode(rawQuery) {
   const trimmed = rawQuery.trim();
 
-  const explicitMatch = trimmed.match(/(?:code|login|unlock|access)\s*[:=-]?\s*([A-Za-z0-9%]{2,25})/i);
+  const explicitMatch = trimmed.match(/(?:code|login|unlock|access)\s*[:=-]?\s*([A-Za-z0-9@%]{2,30})/i);
   if (explicitMatch) return explicitMatch[1];
 
-  if (/^[A-Za-z0-9%]{2,25}$/.test(trimmed) && !/^\d+$/.test(trimmed)) {
+  if (/^[A-Za-z@]{2,30}$/.test(trimmed)) {
     const commonChatWords = new Set([
       "hi", "hello", "hey", "hlo", "namaste", "help", "price", "prices", "uc", "rate",
       "utr", "upi", "status", "next", "step", "best", "value", "offer", "offers", "yes", "no", "ok", "thanks", "royal", "royale", "pass", "prime", "plus", "dealer", "code"
@@ -3413,9 +3424,10 @@ async function handleAiQuestion(questionText) {
 
   const state = getLivePortalState();
   const candidateCode = extractCandidateCode(cleanText);
+  const isAdminOrOffAttempt = candidateCode ? /^(?:admin|off)/i.test(candidateCode) : false;
 
-  // STRICT AUTO-LOGIN CHECK: Only unlocks if code + number matches live Google Sheet
-  if (candidateCode && (!state.isLoggedIn || isPrimeGoldCode(candidateCode) || BARE_BLOCKED_PREFIX.test(candidateCode))) {
+  // STRICT AUTO-LOGIN CHECK: Only unlocks if valid code (ADMIN@word / OFF@word or sheet word) matches live Google Sheet
+  if (candidateCode && (!state.isLoggedIn || isPrimeGoldCode(candidateCode) || isAdminOrOffAttempt)) {
     const typingBubble = appendAiMessage("Official portal records se access code verify kiya ja raha hai...", "bot");
     const check = await verifyAccessCodeFromSheet(candidateCode);
     const parentGroup = typingBubble.parentElement;
@@ -3449,7 +3461,7 @@ async function handleAiQuestion(questionText) {
         );
       }
       return;
-    } else if (!state.isLoggedIn || BARE_BLOCKED_PREFIX.test(candidateCode) || isPrimeGoldCode(candidateCode)) {
+    } else if (!state.isLoggedIn || isAdminOrOffAttempt || isPrimeGoldCode(candidateCode)) {
       parentGroup.remove();
       appendAiMessage(
         `Verification Failed: ${check.reason}`,
@@ -3480,7 +3492,8 @@ Live Website State:
 
 Access Code Policy:
 - Restricted portal: Access codes are issued ONLY by the Store Admin or Authorized Dealers. Users must contact their Dealer or Admin to get a valid code.
-- Only exact codes present in the official Google Sheet work. Bare "ADMIN" or "OFF" without a registered number never works.
+- Numbers are strictly blocked in Access / Booking Codes.
+- Prime Gold codes MUST use '@' immediately after ADMIN or OFF followed by an English word (e.g. Admin@text, OFF@text) and exist in the official Google Sheet. Bare ADMIN, OFF, or ADMIN/OFF without '@' never works.
 
 Store Packages:
 - BGMI Prime (1 Month): ₹59 (discounted from ₹89 in-game; daily UC & RP vouchers)
