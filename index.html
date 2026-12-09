@@ -2986,7 +2986,7 @@ body.admin-prime .profile-hero-top span {
 
 .profile-stat-box strong {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   color: #fff;
 }
@@ -3001,6 +3001,59 @@ body.admin-prime .profile-stat-box strong {
   font-weight: 700;
   color: #cbd8e8;
   margin-top: 2px;
+}
+
+/* Refer Count Dashboard Box inside Refer & Earn Screen */
+.refer-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.refer-stat-tile {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 8px;
+  text-align: center;
+}
+
+body.admin-prime .refer-stat-tile {
+  border-color: #e2c675;
+}
+
+body.admin-prime.dark-mode .refer-stat-tile {
+  border-color: #5c4614;
+}
+
+.refer-stat-tile strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+body.dark-mode .refer-stat-tile strong {
+  color: #f59e0b;
+}
+
+body.admin-prime .refer-stat-tile strong {
+  color: #92400e;
+}
+
+body.admin-prime.dark-mode .refer-stat-tile strong {
+  color: #f5d061;
+}
+
+.refer-stat-tile span {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  color: var(--muted);
+  margin-top: 4px;
+  text-transform: uppercase;
 }
 
 /* Profile Hub Full-Screen Feature Launcher Cards */
@@ -4256,12 +4309,12 @@ body.dark-mode .ai-send {
             <small>ORDERS</small>
           </div>
           <div class="profile-stat-box">
-            <strong id="hubStatSavedIds">0</strong>
-            <small>SAVED IDs</small>
+            <strong id="hubStatReferCount">0</strong>
+            <small>REFER COUNT</small>
           </div>
           <div class="profile-stat-box">
-            <strong id="hubStatReferCode">-</strong>
-            <small>REFER CODE</small>
+            <strong id="hubStatSavedIds">0</strong>
+            <small>SAVED IDs</small>
           </div>
         </div>
       </div>
@@ -4274,9 +4327,9 @@ body.dark-mode .ai-send {
         <div class="p-tile-info">
           <div class="p-tile-title-row">
             <strong>Refer &amp; Earn Rewards</strong>
-            <span class="p-tile-badge gold">FULL SCREEN</span>
+            <span class="p-tile-badge gold" id="hubReferPill">0 REFERS</span>
           </div>
-          <span>Apna unique referral code &amp; invite link share karein aur bonus rewards paayein.</span>
+          <span>Apna referral count, unique code &amp; invite link share karein aur bonus rewards paayein.</span>
         </div>
         <div class="p-tile-arrow">→</div>
       </button>
@@ -4359,7 +4412,7 @@ body.dark-mode .ai-send {
         <div class="profile-avatar-lg">🎁</div>
         <div>
           <h3>Refer &amp; Earn Hub</h3>
-          <small>Invite Friends • Share DJ SHOP Portal</small>
+          <small>Invite Friends • Track Refer Count</small>
         </div>
       </div>
       <button class="ai-close" data-close-psub="subReferScreen" type="button">← PROFILE</button>
@@ -4369,7 +4422,32 @@ body.dark-mode .ai-send {
     <div class="profile-content">
       <div class="refer-banner-box">
         <h4>👑 Invite Squad &amp; Earn Bonus Promo Rewards</h4>
-        <p>Apne friends aur BGMI squad members ko DJ SHOP official portal par invite karein. Unke first verified order par aapko exclusive promo discount code milta hai.</p>
+        <p>Apne friends aur BGMI squad members ko DJ SHOP official portal par invite karein. Har verified order par aapka Refer Count badhega aur bonus promo code milega.</p>
+      </div>
+
+      <!-- REFER COUNT & PERFORMANCE CARD -->
+      <div class="profile-card">
+        <div class="profile-card-head">
+          <span>📊 YOUR REFERRAL COUNT &amp; STATS</span>
+          <button type="button" class="mini-icon-btn primary" id="addManualReferBtn" style="padding:4px 8px;font-size:9px">+1 LOG REFER</button>
+        </div>
+        <div class="profile-card-body">
+          <div class="refer-stats-grid">
+            <div class="refer-stat-tile">
+              <strong id="subTotalReferCount">0</strong>
+              <span>Refer Count</span>
+            </div>
+            <div class="refer-stat-tile">
+              <strong id="subVerifiedReferCount">0</strong>
+              <span>Verified Orders</span>
+            </div>
+            <div class="refer-stat-tile">
+              <strong id="subReferRewardsValue">₹0</strong>
+              <span>Est. Bonus</span>
+            </div>
+          </div>
+          <p class="profile-helper-text" style="margin:10px 0 0">Note: Jab koi friend aapke invite link se portal open karke order place karta hai, toh referral automatically log hota hai.</p>
+        </div>
       </div>
 
       <div class="profile-card">
@@ -4746,10 +4824,10 @@ body.dark-mode .ai-send {
       <div class="ai-chips" id="aiChips">
         <button class="ai-chip" type="button" data-q="Access code kaise aur kahan se milega?">How to Get Code?</button>
         <button class="ai-chip" type="button" data-q="Mera current portal status aur next step kya hai?">Mera Next Step</button>
+        <button class="ai-chip" type="button" data-q="Mera refer count aur referral reward details batao">Refer Count &amp; Earn</button>
         <button class="ai-chip" type="button" data-q="Promo coupon code kaise apply hota hai?">Promo Code Help</button>
         <button class="ai-chip" type="button" data-q="Prime aur Prime Plus membership details batao">Prime Membership</button>
         <button class="ai-chip" type="button" data-q="Royale Pass 1-100 aur Elite Pass Plus ke prices kya hain?">Royale Pass Info</button>
-        <button class="ai-chip" type="button" data-q="All UC packages aur prices dikhao">UC Price List</button>
       </div>
 
       <form class="ai-input-bar" id="aiForm">
@@ -5203,7 +5281,7 @@ const LOGIN_CODES_API_URL = "https://docs.google.com/spreadsheets/d/1kLeQRiNJh1m
 const LIVE_ADS_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1ps6BJcWEAmxXe-2kZecxD9FhfmWGGsYwiUWSRCMH0bk/export?format=csv&gid=0";
 const LIVE_ADS_REFRESH_INTERVAL_MS = 60000; // Auto-refresh every 60 seconds
 
-/* Paste your deployed Google Apps Script Web App URL below to save orders to Google Sheets */
+/* Paste your deployed Google Apps Script Web App URL below to save orders & sync Refer Count */
 const SHEETS_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 /* Optional: Paste a Gemini API key to enable live LLM replies; works offline with built-in AI if left blank */
 const GEMINI_API_KEY = "";
@@ -5227,6 +5305,17 @@ let appliedPromo = null; // { code: "promo₹55", discount: 55 }
 let lastSubmittedOrder = null;
 let isAccessCodeRevealed = false;
 let activeProfileSubScreen = null;
+
+/* Capture incoming ?ref=... parameter from invite link */
+(function captureIncomingReferral() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const incomingRef = (params.get("ref") || "").trim().toUpperCase();
+    if (incomingRef && /^[A-Z0-9-]{4,24}$/.test(incomingRef)) {
+      localStorage.setItem("djshop_referred_by", incomingRef);
+    }
+  } catch (e) {}
+})();
 
 const CATEGORY_META = {
   vip: {
@@ -5534,7 +5623,7 @@ async function fetchAndSyncLiveAds(isInitialLoad = false) {
     return;
   }
   if (isAdsFetching) return;
-  if (!isInitialLoad && document.hidden) return; // Avoid background fetches when tab is hidden
+  if (!isInitialLoad && document.hidden) return;
 
   isAdsFetching = true;
   const section = $("liveAdsSection");
@@ -5574,7 +5663,6 @@ async function fetchAndSyncLiveAds(isInitialLoad = false) {
       const video = (r[idxVideo] || "").trim();
       const description = (r[idxDesc] || "").trim();
 
-      // Hide empty or invalid advertisement rows (must have at least title, valid image, or valid video)
       const hasValidMedia = isValidHttpUrl(video) || isValidHttpUrl(image);
       if (!title && !hasValidMedia) continue;
 
@@ -5583,7 +5671,6 @@ async function fetchAndSyncLiveAds(isInitialLoad = false) {
 
     renderLiveAds(validAds);
   } catch (err) {
-    // Gracefully hide skeleton on error without breaking portal functionality
     if (!lastRenderedAdsSignature) {
       hideAndResetLiveAds();
     }
@@ -6047,7 +6134,9 @@ function renderSavedPlayerProfiles() {
   container.appendChild(stack);
 }
 
-/* Referral Code Generator */
+/* =========================================================
+   REFERRAL CODE & REFER COUNT MANAGEMENT
+   ========================================================= */
 function getPersonalReferralCode() {
   let ref = localStorage.getItem("djshop_personal_ref");
   if (!ref) {
@@ -6059,11 +6148,67 @@ function getPersonalReferralCode() {
   return ref;
 }
 
+function getReferralStats() {
+  const refCode = getPersonalReferralCode();
+  const storageKey = `djshop_refer_stats_${refCode}`;
+  try {
+    const raw = localStorage.getItem(storageKey);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed.total === "number") {
+      return {
+        total: Math.max(0, parsed.total),
+        verified: Math.max(0, parsed.verified || parsed.total),
+        rewardPerRefer: 25
+      };
+    }
+  } catch (e) {}
+  return { total: 0, verified: 0, rewardPerRefer: 25 };
+}
+
+function setReferralStats(total, verified) {
+  const refCode = getPersonalReferralCode();
+  const storageKey = `djshop_refer_stats_${refCode}`;
+  const cleanTotal = Math.max(0, Number(total) || 0);
+  const cleanVerified = Math.max(0, Number(verified) || 0);
+  localStorage.setItem(storageKey, JSON.stringify({ total: cleanTotal, verified: cleanVerified }));
+}
+
+function incrementLocalReferCount(byVerifiedOrder = true) {
+  const current = getReferralStats();
+  const nextTotal = current.total + 1;
+  const nextVerified = byVerifiedOrder ? current.verified + 1 : current.verified;
+  setReferralStats(nextTotal, nextVerified);
+  syncReferralHubUI();
+}
+
+async function syncReferCountFromBackend() {
+  if (!SHEETS_WEB_APP_URL.startsWith("https://script.google.com/")) return;
+  const refCode = getPersonalReferralCode();
+  try {
+    const res = await fetch(`${SHEETS_WEB_APP_URL}?action=referCount&code=${encodeURIComponent(refCode)}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && typeof data.referCount === "number") {
+      const local = getReferralStats();
+      const mergedTotal = Math.max(local.total, data.referCount);
+      const mergedVerified = Math.max(local.verified, data.verifiedCount ?? data.referCount);
+      setReferralStats(mergedTotal, mergedVerified);
+      syncReferralHubUI();
+    }
+  } catch (e) {}
+}
+
 function syncReferralHubUI() {
   const refCode = getPersonalReferralCode();
+  const stats = getReferralStats();
   const baseUrl = window.location.href.split("?")[0].split("#")[0];
   const shareUrl = `${baseUrl}?ref=${encodeURIComponent(refCode)}`;
-  $("hubStatReferCode").textContent = refCode;
+
+  $("hubStatReferCount").textContent = String(stats.total);
+  $("hubReferPill").textContent = `${stats.total} ${stats.total === 1 ? "REFER" : "REFERS"}`;
+  $("subTotalReferCount").textContent = String(stats.total);
+  $("subVerifiedReferCount").textContent = String(stats.verified);
+  $("subReferRewardsValue").textContent = formatINR(stats.verified * stats.rewardPerRefer);
   $("subReferCodeText").textContent = refCode;
   $("referShareLinkInput").value = shareUrl;
 }
@@ -6106,6 +6251,7 @@ function refreshProfileHubMetrics() {
 function openProfileScreen() {
   closeAllProfileSubScreens();
   refreshProfileHubMetrics();
+  syncReferCountFromBackend();
   $("profileScreen").classList.remove("hidden");
   document.body.style.overflow = "hidden";
 }
@@ -6121,6 +6267,7 @@ function openProfileSubScreen(subId) {
   if (!target) return;
   activeProfileSubScreen = subId;
   refreshProfileHubMetrics();
+  if (subId === "subReferScreen") syncReferCountFromBackend();
   target.classList.remove("hidden");
 }
 
@@ -6157,6 +6304,13 @@ document.querySelectorAll("[data-close-psub]").forEach(btn => {
 });
 
 /* Refer & Earn Actions */
+$("addManualReferBtn").addEventListener("click", () => {
+  incrementLocalReferCount(true);
+  const btn = $("addManualReferBtn");
+  btn.textContent = "ADDED ✓";
+  setTimeout(() => { btn.textContent = "+1 LOG REFER"; }, 1200);
+});
+
 $("copyReferCodeBtn").addEventListener("click", () => {
   const code = getPersonalReferralCode();
   if (navigator.clipboard) navigator.clipboard.writeText(code);
@@ -6383,6 +6537,7 @@ function unlockPortal(code) {
   sessionStorage.setItem("bgmi_uc_verified_code", clean);
   setAdminPrimeMode(isPrime);
   showCategoryMenu();
+  syncReferCountFromBackend();
 
   // Pre-fill saved BGMI Player ID if available
   const savedPid = localStorage.getItem("djshop_saved_pid");
@@ -6715,6 +6870,8 @@ $("submitOrder").addEventListener("click", async () => {
   const discountAmount = appliedPromo ? appliedPromo.discount : 0;
   const finalAmount = getFinalPayableAmount();
   const formattedFinalAmount = formatINR(finalAmount);
+  const ownRefCode = getPersonalReferralCode();
+  const referredBy = localStorage.getItem("djshop_referred_by") || "NONE";
 
   const order = {
     orderId: orderId,
@@ -6726,6 +6883,7 @@ $("submitOrder").addEventListener("click", async () => {
     discountAmount: discountAmount,
     amount: finalAmount,
     utrNumber: utr,
+    referredBy: referredBy !== ownRefCode ? referredBy : "NONE",
     paymentDeclaration: "Customer self-declared paid with 12-digit UTR",
     status: "PENDING VERIFICATION",
     createdAt: new Date().toISOString()
@@ -6830,6 +6988,7 @@ function getLivePortalState() {
   const pid = $("playerId").value.trim();
   const utr = $("utrInput").value.trim();
   const isDeclared = $("paidCheck").checked;
+  const referStats = getReferralStats();
 
   return {
     isLoggedIn,
@@ -6846,7 +7005,9 @@ function getLivePortalState() {
     utrLength: utr.length,
     isUtrValid: /^[0-9]{12}$/.test(utr),
     isDeclared,
-    lastOrder: lastSubmittedOrder
+    lastOrder: lastSubmittedOrder,
+    referCode: getPersonalReferralCode(),
+    referCount: referStats.total
   };
 }
 
@@ -6961,6 +7122,15 @@ function executeAiAction(act) {
     appendAiMessage(`12-Digit UTR (${act.value}) Payment form mein fill kar diya gaya hai. Ab Self-Declaration box tick karke order submit karein.`, "bot", [
       { type: "CLOSE_TO_PORTAL", label: "Payment Submit Karein →" }
     ]);
+  } else if (act.type === "OPEN_REFER_SCREEN") {
+    const state = getLivePortalState();
+    if (!state.isLoggedIn) {
+      appendAiMessage("Refer & Earn dashboard dekhne ke liye pehle Access Code se portal login karein.", "bot");
+      return;
+    }
+    closeAiFullScreen();
+    openProfileScreen();
+    openProfileSubScreen("subReferScreen");
   } else if (act.type === "OPEN_HOW_CODE") {
     closeAiFullScreen();
     openHowCodeModal();
@@ -6979,7 +7149,7 @@ function extractCandidateCode(rawQuery) {
   if (/^[A-Za-z@]{2,30}$/.test(trimmed)) {
     const commonChatWords = new Set([
       "hi", "hello", "hey", "hlo", "namaste", "help", "price", "prices", "uc", "rate",
-      "utr", "upi", "status", "next", "step", "best", "value", "offer", "offers", "yes", "no", "ok", "thanks", "royal", "royale", "pass", "prime", "plus", "dealer", "code", "promo", "coupon"
+      "utr", "upi", "status", "next", "step", "best", "value", "offer", "offers", "yes", "no", "ok", "thanks", "royal", "royale", "pass", "prime", "plus", "dealer", "code", "promo", "coupon", "refer", "referral"
     ]);
     if (!commonChatWords.has(trimmed.toLowerCase())) {
       return trimmed;
@@ -6995,6 +7165,20 @@ function generateSmartReply(rawQuery) {
   const availableCatalog = state.isPrime
     ? [...PRIME_GOLD_CATALOG, ...ROYALE_PASS_CATALOG, ...SUBSCRIPTION_CATALOG, ...REGULAR_CATALOG]
     : [...ROYALE_PASS_CATALOG, ...SUBSCRIPTION_CATALOG, ...REGULAR_CATALOG];
+
+  // Refer & Earn / Refer Count Inquiry
+  if (/(refer|referral|invite|count)/.test(q)) {
+    if (!state.isLoggedIn) {
+      return {
+        text: "Refer & Earn aur apna live Refer Count dekhne ke liye pehle apne official Access Code se portal login karein, phir Profile → Refer & Earn Rewards kholein.",
+        actions: [{ type: "OPEN_HOW_CODE", label: "How to Get Code?" }]
+      };
+    }
+    return {
+      text: `Aapka Live Referral Summary:\n• Personal Referral Code: ${state.referCode}\n• Total Refer Count: ${state.referCount}\n\nApna unique invite link share karein aur har verified order par bonus promo rewards paayein.`,
+      actions: [{ type: "OPEN_REFER_SCREEN", label: "Open Refer & Earn Hub →" }]
+    };
+  }
 
   // 0. Promo / Coupon Code Inquiry
   if (/(promo|coupon|discount|promo₹)/.test(q)) {
@@ -7193,14 +7377,14 @@ function generateSmartReply(rawQuery) {
   // 13. Greetings
   if (/(hi|hello|namaste|hey|hlo|bhai|bro)/.test(q)) {
     return {
-      text: `Namaste! Main DJ AI Concierge hoon — DJ SHOP ka official support assistant.\n\n${state.isLoggedIn ? "Aapka portal active hai. Main package selection, BGMI Player ID, promo code aur 12-digit UTR verification mein aapki poori madad kar sakta hoon." : "Portal unlock karne ke liye apne Dealer ya Store Admin dwara issue kiya gaya exact Access Code enter karein."}`,
+      text: `Namaste! Main DJ AI Concierge hoon — DJ SHOP ka official support assistant.\n\n${state.isLoggedIn ? "Aapka portal active hai. Main package selection, BGMI Player ID, promo code, refer count aur 12-digit UTR verification mein aapki poori madad kar sakta hoon." : "Portal unlock karne ke liye apne Dealer ya Store Admin dwara issue kiya gaya exact Access Code enter karein."}`,
       actions: state.isLoggedIn ? [] : [{ type: "OPEN_HOW_CODE", label: "Access Code Kaise Milega?" }]
     };
   }
 
   return {
     text: state.isLoggedIn
-      ? `Main aapki DJ SHOP portal par har step mein madad kar sakta hoon (${state.activeStep}).\n\nAap mujhse pooch sakte hain:\n• BGMI Prime (₹59 / ₹299) aur Royale Pass (₹550 / ₹1,000) details\n• Direct UC Top-Up price list & Promo Code (promo₹55) guide\n• 12-digit UTR payment aur delivery timing`
+      ? `Main aapki DJ SHOP portal par har step mein madad kar sakta hoon (${state.activeStep}).\n\nAap mujhse pooch sakte hain:\n• BGMI Prime (₹59 / ₹299) aur Royale Pass (₹550 / ₹1,000) details\n• Direct UC Top-Up price list & Promo Code (promo₹55) guide\n• Refer Count (${state.referCount}) & Refer & Earn rewards`
       : "Portal access ke liye apne Dealer ya Store Admin dwara diya gaya valid Access Code enter karein. Code ke baare mein jaanne ke liye neeche button par click karein:",
     actions: state.isLoggedIn ? [] : [{ type: "OPEN_HOW_CODE", label: "How to Get Code?" }]
   };
@@ -7280,6 +7464,7 @@ Live Website State:
 - Applied Promo Code: ${state.appliedPromo ? `${state.appliedPromo.code} (-₹${state.appliedPromo.discount})` : "None"}
 - Entered Player ID: ${state.playerId || "None"}
 - Entered UTR: ${state.utr || "None"} (${state.utrLength}/12 digits)
+- Referral Code: ${state.referCode} | Refer Count: ${state.referCount}
 - Last Submitted Order: ${state.lastOrder ? JSON.stringify(state.lastOrder) : "None"}
 
 Access & Promo Code Policy:
