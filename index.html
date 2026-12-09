@@ -3543,7 +3543,38 @@ body.dark-mode .saved-id-card-item.is-active {
   display: block;
   font-size: 10.5px;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+.utr-inline-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+
+.utr-masked-val {
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: .5px;
+}
+
+.utr-toggle-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--navy);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font: 800 9px Inter, sans-serif;
+  letter-spacing: .3px;
+  cursor: pointer;
+}
+
+body.dark-mode .utr-toggle-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #93c5fd;
 }
 
 .order-history-right {
@@ -4216,7 +4247,7 @@ body.dark-mode .ai-send {
             <strong>My Orders &amp; Receipts</strong>
             <span class="p-tile-badge" id="hubOrdersPill">0 ORDERS</span>
           </div>
-          <span>Submitted orders, UTR numbers, promo discounts aur status receipts dekhein.</span>
+          <span>Submitted orders, hidden UTR numbers (with Show option), promo discounts aur status receipts dekhein.</span>
         </div>
         <div class="p-tile-arrow">→</div>
       </button>
@@ -5078,6 +5109,7 @@ let appliedPromo = null; // { code: "promo₹55", discount: 55 }
 let lastSubmittedOrder = null;
 let isAccessCodeRevealed = false;
 let activeProfileSubScreen = null;
+const revealedOrderUtrSet = new Set(); // UTR hidden by default; toggled per order
 
 const CATEGORY_META = {
   vip: {
@@ -5754,6 +5786,12 @@ function saveOrderToHistory(order) {
   localStorage.setItem("djshop_order_history", JSON.stringify(list.slice(0, 20)));
 }
 
+function maskUtrValue(utr) {
+  const clean = String(utr || "").trim();
+  if (!clean) return "••••••••••••";
+  return "•".repeat(Math.min(Math.max(clean.length, 6), 12));
+}
+
 function renderProfileOrders() {
   const orders = getSavedOrderHistory();
   const container = $("profileOrdersList");
@@ -5770,7 +5808,10 @@ function renderProfileOrders() {
   const listWrap = document.createElement("div");
   listWrap.className = "order-history-list";
 
-  orders.forEach(item => {
+  orders.forEach((item, idx) => {
+    const rowKey = item.orderId || `order-${idx}`;
+    const isRevealed = revealedOrderUtrSet.has(rowKey);
+
     const row = document.createElement("div");
     row.className = "order-history-item";
 
@@ -5778,7 +5819,43 @@ function renderProfileOrders() {
     info.className = "order-history-info";
     const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) : "";
     const promoNote = item.promoCode && item.promoCode !== "NONE" ? ` • Promo: ${item.promoCode} (-${formatINR(item.discountAmount)})` : "";
-    info.innerHTML = `<strong>${item.package}</strong><span>ID: ${item.playerId} • UTR: ${item.utrNumber}<br>Ref: ${item.orderId}${dateStr ? " • " + dateStr : ""}${promoNote}</span>`;
+
+    const titleEl = document.createElement("strong");
+    titleEl.textContent = item.package;
+
+    const metaLine = document.createElement("span");
+    metaLine.textContent = `ID: ${item.playerId} • Ref: ${item.orderId}${dateStr ? " • " + dateStr : ""}${promoNote}`;
+
+    const utrLine = document.createElement("div");
+    utrLine.className = "utr-inline-wrap";
+
+    const utrLabel = document.createElement("span");
+    utrLabel.textContent = "UTR:";
+
+    const utrVal = document.createElement("span");
+    utrVal.className = "utr-masked-val";
+    utrVal.textContent = isRevealed ? (item.utrNumber || "-") : maskUtrValue(item.utrNumber);
+
+    const toggleUtrBtn = document.createElement("button");
+    toggleUtrBtn.type = "button";
+    toggleUtrBtn.className = "utr-toggle-btn";
+    toggleUtrBtn.textContent = isRevealed ? "HIDE UTR" : "SHOW UTR";
+    toggleUtrBtn.addEventListener("click", () => {
+      if (revealedOrderUtrSet.has(rowKey)) {
+        revealedOrderUtrSet.delete(rowKey);
+      } else {
+        revealedOrderUtrSet.add(rowKey);
+      }
+      renderProfileOrders();
+    });
+
+    utrLine.appendChild(utrLabel);
+    utrLine.appendChild(utrVal);
+    utrLine.appendChild(toggleUtrBtn);
+
+    info.appendChild(titleEl);
+    info.appendChild(metaLine);
+    info.appendChild(utrLine);
 
     const right = document.createElement("div");
     right.className = "order-history-right";
@@ -6211,6 +6288,7 @@ function unlockPortal(code) {
 function lockPortal() {
   sessionStorage.removeItem("bgmi_uc_verified_code");
   lastSubmittedOrder = null;
+  revealedOrderUtrSet.clear();
   stopPostLoginAdsSync();
   setAdminPrimeMode(false);
   resetOrderFlow(false);
@@ -6964,7 +7042,7 @@ function generateSmartReply(rawQuery) {
       return {
         text: `ADMIN PRIME VIP OFFERS:\n• 300 UC — ₹75 | 565 UC — ₹100 | 3,000 UC — ₹650 (Trust Offer)\n\n${rpAndSubText}Direct UC Top-Ups:\n• 750 UC (₹350) | 1,500 UC (₹525) | 3,500 UC (₹999) | 6,000 UC (₹2,500) | 15,000 UC (₹4,500) | 28,000 UC (₹7,500)`,
         actions: [
-          { type: "SELECT_PACK", key: "PRIME1M", label: "Prime (₹59)" },
+          { type: "SELECT_PACK", key: "PRIME1M", label: "BGMI Prime (₹59)" },
           { type: "SELECT_PACK", key: "PRIMEPLUS1M", label: "Prime Plus (₹299)" },
           { type: "SELECT_PACK", key: "RP720", label: "Royale Pass (₹550)" }
         ]
