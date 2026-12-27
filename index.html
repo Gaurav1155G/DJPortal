@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b132b" id="metaThemeColor">
+<meta name="theme-color" content="#f0f4f9" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <title>DJ SHOP • Official App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -18,8 +18,8 @@
     theme: {
       extend: {
         fontFamily: {
-          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          display: ['"Space Grotesk"', 'sans-serif'],
+          sans: ['"Google Sans"', '"Roboto"', 'sans-serif'],
+          display: ['"Google Sans"', '"Roboto"', 'sans-serif'],
         },
         colors: {
           appBg: 'var(--app-bg)',
@@ -36,64 +36,73 @@
   }
 </script>
 <style>
+  /* =========================================================
+     GOOGLE MATERIAL DESIGN 3 (MATERIAL YOU) DESIGN TOKENS
+     ========================================================= */
   :root {
-    --app-bg: #f1f5f9;
+    --app-bg: #f0f4f9;
     --app-surface: #ffffff;
+    --app-surface-2: #f8fafd;
+    --app-surface-3: #e9eef6;
     --app-card: #ffffff;
-    --app-border: #e2e8f0;
-    --app-text: #0f172a;
-    --app-muted: #64748b;
-    --brand-primary: #0b2c59;
-    --brand-secondary: #123d75;
-    --brand-accent: #f28c28;
+    --app-border: #e0e3e7;
+    --app-text: #1f1f1f;
+    --app-muted: #444746;
+
+    --brand-primary: #0b57d0;
+    --brand-primary-container: #d3e3fd;
+    --brand-on-primary-container: #041e49;
+    --brand-secondary: #0842a0;
+    --brand-secondary-container: #c2e7ff;
+    --brand-on-secondary-container: #001d35;
+    --brand-accent: #0b57d0;
+    --action-green: #146c2e;
+
+    --m3-elev-1: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --m3-elev-2: 0 4px 12px rgba(11, 87, 208, 0.08), 0 2px 6px rgba(0, 0, 0, 0.05);
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
-    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.2, 0, 0, 1);
   }
 
   body.dark-mode {
-    --app-bg: #060b16;
-    --app-surface: #0d1526;
-    --app-card: #111c33;
-    --app-border: #1e2d4a;
-    --app-text: #f8fafc;
-    --app-muted: #94a3b8;
-    --brand-primary: #2563eb;
-    --brand-secondary: #1d4ed8;
-    --brand-accent: #f59e0b;
+    --app-bg: #131314;
+    --app-surface: #1e1f20;
+    --app-surface-2: #282a2c;
+    --app-surface-3: #333537;
+    --app-card: #1e1f20;
+    --app-border: #333537;
+    --app-text: #e3e3e3;
+    --app-muted: #c4c7c5;
+
+    --brand-primary: #a8c7fa;
+    --brand-primary-container: #0842a0;
+    --brand-on-primary-container: #d3e3fd;
+    --brand-secondary: #0842a0;
+    --brand-secondary-container: #004a77;
+    --brand-on-secondary-container: #c2e7ff;
+    --brand-accent: #a8c7fa;
+
+    --m3-elev-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --m3-elev-2: 0 6px 18px rgba(0, 0, 0, 0.45);
   }
 
-  /* Custom User Accent Themes */
-  body[data-accent="indigo"]:not(.admin-prime) {
-    --brand-primary: #4f46e5;
-    --brand-secondary: #3730a3;
-    --brand-accent: #818cf8;
-  }
-  body[data-accent="emerald"]:not(.admin-prime) {
-    --brand-primary: #059669;
-    --brand-secondary: #047857;
-    --brand-accent: #10b981;
-  }
-  body[data-accent="crimson"]:not(.admin-prime) {
-    --brand-primary: #e11d48;
-    --brand-secondary: #be123c;
-    --brand-accent: #fb7185;
-  }
-
+  /* Admin Prime VIP Gold Theme (Preserved) */
   body.admin-prime {
     --brand-primary: #b45309;
     --brand-secondary: #92400e;
     --brand-accent: #d4af37;
   }
-
   body.admin-prime.dark-mode {
-    --app-bg: #0c0904;
-    --app-surface: #161107;
-    --app-card: #1f1709;
-    --app-border: #3d2e10;
+    --app-bg: #131314;
+    --app-surface: #1e1f20;
+    --app-surface-2: #282a2c;
+    --app-surface-3: #333537;
+    --app-card: #1e1f20;
+    --app-border: #4a3a18;
     --app-text: #fef3c7;
     --app-muted: #cbb882;
-    --brand-primary: #d4af37;
+    --brand-primary: #f5d061;
     --brand-secondary: #b45309;
     --brand-accent: #f59e0b;
   }
@@ -110,17 +119,44 @@
     height: 100dvh;
     width: 100%;
     overflow: hidden;
-    background-color: #020617;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: var(--app-bg);
+    font-family: 'Google Sans', 'Roboto', sans-serif;
     color: var(--app-text);
     user-select: none;
   }
 
   input, textarea, select {
     user-select: text;
+    font-family: 'Google Sans', 'Roboto', sans-serif;
   }
 
-  /* Native App Shell Container */
+  /* Remove browser native search clear (×) button so only custom clear shows */
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
+  /* Remove browser blue focus/glow ring on checkboxes */
+  input[type="checkbox"],
+  input[type="checkbox"]:focus,
+  input[type="checkbox"]:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Consistent Material Green Action Buttons in BOTH Light & Dark Modes */
+  button#shareReceiptBtn,
+  button#modalShareReceiptBtn,
+  .bg-emerald-600 {
+    background-color: #146c2e !important;
+    color: #ffffff !important;
+  }
+
+  /* Responsive Mobile Frame (Max-width 480px, centered) */
   .app-shell {
     position: relative;
     width: 100%;
@@ -131,52 +167,58 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
-    transition: background-color 0.3s var(--spring), color 0.3s var(--spring);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.14);
+    transition: background-color 0.25s var(--spring), color 0.25s var(--spring);
+  }
+  body.dark-mode .app-shell {
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
   }
 
   @media (min-width: 500px) {
     .app-shell {
-      height: calc(100dvh - 24px);
-      margin-top: 12px;
-      border-radius: 34px;
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      height: calc(100dvh - 20px);
+      margin-top: 10px;
+      border-radius: 28px;
+      border: 1px solid var(--app-border);
     }
   }
 
-  /* Tricolor / Gold Top Accent Line */
+  /* Subtle M3 Accent Line */
   .app-topline {
-    height: 4px;
+    height: 3px;
     width: 100%;
     flex-shrink: 0;
-    background: linear-gradient(90deg, #f28c28 0 33%, #ffffff 33% 66%, #16834a 66%);
+    background: var(--brand-primary);
+    opacity: 0.9;
   }
   body.admin-prime .app-topline {
     background: linear-gradient(90deg, #8a6414, #f5d061, #d4af37, #f5d061, #8a6414);
   }
 
-  /* Scrollable Native Viewports */
+  /* Scrollable Native Viewports — zero overlap with fixed bars */
   .app-scroll-area {
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: calc(118px + var(--safe-bottom));
+    padding-bottom: calc(130px + var(--safe-bottom));
     scrollbar-width: none;
   }
   .app-scroll-area::-webkit-scrollbar {
     display: none;
   }
 
-  /* Native Top App Bar */
+  /* Floating Rounded Pill Top App Bar inside sticky header */
   .app-topbar {
-    padding-top: calc(10px + var(--safe-top));
-    padding-bottom: 10px;
-    padding-left: 16px;
-    padding-right: 16px;
+    position: sticky;
+    top: 0;
+    margin: 8px 12px 6px;
+    padding: 8px 10px 8px 12px;
+    border-radius: 999px;
     background: var(--app-surface);
-    border-bottom: 1px solid var(--app-border);
+    border: 1px solid var(--app-border);
+    box-shadow: var(--m3-elev-1);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -185,27 +227,19 @@
     flex-shrink: 0;
   }
 
-  /* Floating Native Bottom Navigation Dock */
+  /* M3 Bottom Navigation Bar */
   .app-bottom-dock {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 8px 14px calc(10px + var(--safe-bottom));
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    padding: 8px 12px calc(10px + var(--safe-bottom));
+    background: var(--app-surface-2);
     border-top: 1px solid var(--app-border);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
     z-index: 40;
-  }
-  body.dark-mode .app-bottom-dock {
-    background: rgba(13, 21, 38, 0.92);
-  }
-  body.admin-prime.dark-mode .app-bottom-dock {
-    background: rgba(22, 17, 7, 0.94);
   }
 
   .dock-tab {
@@ -213,68 +247,153 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    padding: 6px 4px;
-    border-radius: 14px;
+    gap: 4px;
+    padding: 4px 2px;
+    border-radius: 16px;
     border: 0;
     background: transparent;
     color: var(--app-muted);
-    font-size: 10px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s var(--spring);
+    transition: color 0.2s var(--spring);
     position: relative;
   }
   .dock-tab svg {
-    width: 20px;
-    height: 20px;
-    transition: transform 0.2s var(--spring);
+    width: 22px;
+    height: 22px;
+    padding: 4px 17px;
+    box-sizing: content-box;
+    border-radius: 999px;
+    transition: background-color 0.22s var(--spring), transform 0.2s var(--spring), color 0.2s var(--spring);
   }
   .dock-tab.active {
-    color: var(--brand-primary);
-    background: rgba(59, 130, 246, 0.1);
-  }
-  body.admin-prime .dock-tab.active {
-    color: #d97706;
-    background: rgba(212, 175, 55, 0.16);
-  }
-  body.admin-prime.dark-mode .dock-tab.active {
-    color: #f5d061;
+    color: var(--app-text);
+    font-weight: 700;
   }
   .dock-tab.active svg {
-    transform: translateY(-1px) scale(1.06);
+    width: 22px;
+    height: 22px;
+    padding: 4px 17px; /* 56px x 30px rounded pill indicator */
+    background: var(--brand-secondary-container);
+    color: var(--brand-on-secondary-container);
+    border-radius: 999px;
+  }
+  body.admin-prime .dock-tab.active svg {
+    background: rgba(212, 175, 55, 0.28);
+    color: #92400e;
+  }
+  body.admin-prime.dark-mode .dock-tab.active svg {
+    background: rgba(212, 175, 55, 0.24);
+    color: #f5d061;
   }
 
   .dock-badge {
     position: absolute;
-    top: 3px;
-    right: 22%;
+    top: 1px;
+    right: calc(50% - 22px);
     min-width: 16px;
     height: 16px;
     padding: 0 4px;
-    border-radius: 99px;
-    background: #ef4444;
+    border-radius: 999px;
+    background: #b3261e;
     color: #fff;
     font-size: 9px;
-    font-weight: 800;
+    font-weight: 700;
     display: grid;
     place-items: center;
+    z-index: 2;
   }
 
-  /* Native Tap Feedback */
+  /* M3 Inputs (48px height, 12px radius, clean 1px outline) */
+  input[type="text"],
+  input[type="search"],
+  select {
+    height: 48px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--app-border) !important;
+    background: var(--app-surface) !important;
+    color: var(--app-text) !important;
+    outline: none;
+    box-shadow: none !important;
+    transition: border-color 0.2s var(--spring), background-color 0.2s var(--spring);
+  }
+  input[type="text"]:focus,
+  input[type="search"]:focus,
+  select:focus {
+    border-color: var(--brand-primary) !important;
+  }
+  #storeSearchInput,
+  #ordersSearchInput {
+    border-radius: 999px !important;
+    background: var(--app-surface-2) !important;
+  }
+  #floatingCheckoutBar {
+    z-index: 35 !important;
+  }
+
+  /* M3 Full Pill Buttons (46px height, font-weight 500) */
+  button#verifyLoginBtn,
+  button#submitOrder,
+  button#shareReceiptBtn,
+  button#newOrderBtn,
+  button#modalShareReceiptBtn,
+  button#closeOrderConfirmedBtn,
+  button#promoGoStoreBtn,
+  button#howCodeGotItBtn,
+  button#howCodeAskAiBtn,
+  button#profileLogoutBtn,
+  button#continueBtn,
+  button#applyPromoBtn,
+  button#saveProfilePidBtn,
+  button#pastePlayerIdBtn,
+  button#quickSaveIdBtn,
+  button#authAiBtn,
+  button#topPlayerIdPill,
+  button#openHowCodeBtn,
+  button#backFromCheckoutBtn {
+    border-radius: 999px !important;
+    font-weight: 500 !important;
+  }
+
+  button#verifyLoginBtn,
+  button#submitOrder,
+  button#shareReceiptBtn,
+  button#newOrderBtn,
+  button#modalShareReceiptBtn,
+  button#closeOrderConfirmedBtn,
+  button#promoGoStoreBtn,
+  button#howCodeGotItBtn,
+  button#howCodeAskAiBtn,
+  button#profileLogoutBtn {
+    min-height: 46px;
+  }
+
+  /* Soft Rounded Cards & Containers (20px–24px) */
+  .bg-appSurface {
+    background-color: var(--app-surface);
+  }
+  .rounded-2xl {
+    border-radius: 20px !important;
+  }
+  .rounded-3xl {
+    border-radius: 24px !important;
+  }
+
+  /* Tonal Tap Feedback */
   .tap-scale {
-    transition: transform 0.16s var(--spring), box-shadow 0.2s var(--spring), border-color 0.2s;
+    transition: transform 0.16s var(--spring), box-shadow 0.2s var(--spring), background-color 0.2s var(--spring), border-color 0.2s;
   }
   .tap-scale:active {
-    transform: scale(0.965);
+    transform: scale(0.975);
   }
 
   /* Screen Transitions */
   .tab-view {
-    animation: viewSlideUp 0.25s var(--spring) both;
+    animation: viewSlideUp 0.24s var(--spring) both;
   }
   @keyframes viewSlideUp {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -287,12 +406,12 @@
     animation: shakeError 0.35s ease;
   }
 
-  /* Bottom Sheet Modal */
+  /* M3 Bottom Sheet Modal (28px top radius + 36px x 4px drag handle) */
   .sheet-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(2, 6, 23, 0.72);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(3px);
     z-index: 80;
     display: flex;
     align-items: flex-end;
@@ -303,13 +422,12 @@
     width: 100%;
     max-height: 88dvh;
     background: var(--app-surface);
-    border-top-left-radius: 26px;
-    border-top-right-radius: 26px;
+    border-radius: 28px 28px 0 0;
     border-top: 1px solid var(--app-border);
-    padding: 12px 18px calc(22px + var(--safe-bottom));
+    padding: 12px 20px calc(24px + var(--safe-bottom));
     overflow-y: auto;
     animation: sheetUp 0.28s var(--spring);
-    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.2);
   }
   @keyframes sheetUp {
     from { transform: translateY(100%); }
@@ -320,14 +438,15 @@
     to { opacity: 1; }
   }
   .sheet-handle {
-    width: 40px;
-    height: 4.5px;
-    border-radius: 99px;
-    background: var(--app-border);
-    margin: 0 auto 14px;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--app-muted);
+    opacity: 0.4;
+    margin: 0 auto 16px;
   }
 
-  /* Full Screen Overlay (Checkout, Full-Screen AI Drawer, Receipt) */
+  /* Full Screen Overlay (Checkout, AI Drawer, Receipt) */
   .fullscreen-overlay {
     position: absolute;
     inset: 0;
@@ -338,40 +457,47 @@
     animation: slideLeft 0.24s var(--spring);
   }
   @keyframes slideLeft {
-    from { opacity: 0; transform: translateX(24px); }
+    from { opacity: 0; transform: translateX(20px); }
     to { opacity: 1; transform: translateX(0); }
   }
 
-  /* Package Selection Cards */
+  /* Package Selection Cards (M3 Tonal Cards) */
   .pkg-card {
     position: relative;
     background: var(--app-card);
-    border: 1.5px solid var(--app-border);
-    border-radius: 18px;
+    border: 1px solid var(--app-border);
+    border-radius: 22px;
     padding: 20px 10px 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     cursor: pointer;
+    box-shadow: var(--m3-elev-1);
     transition: all 0.2s var(--spring);
+  }
+  .pkg-card:hover {
+    background: var(--app-surface-2);
   }
   .pkg-card .check-badge {
     position: absolute;
     top: 8px;
     right: 8px;
-    width: 20px;
-    height: 20px;
-    border-radius: 99px;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
     background: var(--brand-primary);
     color: #fff;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 11px;
+    font-weight: 700;
     display: grid;
     place-items: center;
     opacity: 0;
     transform: scale(0.5);
     transition: all 0.2s var(--spring);
+  }
+  body.dark-mode .pkg-card .check-badge {
+    color: var(--brand-on-primary-container);
   }
   .pkg-card.selected .check-badge {
     opacity: 1;
@@ -379,37 +505,23 @@
   }
   .pkg-card.selected {
     border-color: var(--brand-primary);
-    background: rgba(37, 99, 235, 0.07);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+    background: var(--brand-primary-container);
+    box-shadow: var(--m3-elev-2);
   }
   body.dark-mode .pkg-card.selected {
-    border-color: #60a5fa;
-    background: rgba(37, 99, 235, 0.16);
+    border-color: var(--brand-primary);
+    background: rgba(8, 66, 160, 0.32);
   }
   body.admin-prime .pkg-card.selected {
     border-color: #d4af37;
-    background: rgba(212, 175, 55, 0.14);
+    background: rgba(212, 175, 55, 0.16);
   }
   .pkg-card.vip-card {
     border-color: #d4af37;
-    background: linear-gradient(180deg, rgba(254, 243, 199, 0.5) 0%, rgba(253, 230, 138, 0.22) 100%);
+    background: linear-gradient(180deg, rgba(254, 243, 199, 0.55) 0%, rgba(253, 230, 138, 0.2) 100%);
   }
   body.dark-mode .pkg-card.vip-card {
-    background: linear-gradient(180deg, rgba(45, 33, 10, 0.9) 0%, rgba(28, 21, 7, 0.95) 100%);
-  }
-
-  /* Compact Grid Density Option */
-  body.compact-grid #packagesGrid {
-    gap: 8px;
-  }
-  body.compact-grid .pkg-card {
-    padding: 14px 8px 10px;
-    border-radius: 14px;
-  }
-  body.compact-grid .pkg-card img {
-    width: 34px;
-    height: 34px;
-    margin-bottom: 4px;
+    background: linear-gradient(180deg, rgba(45, 33, 10, 0.72) 0%, rgba(30, 31, 32, 0.95) 100%);
   }
 
   /* Stepper Bar */
@@ -417,10 +529,10 @@
     flex: 1;
     text-align: center;
     font-size: 9px;
-    font-weight: 800;
+    font-weight: 700;
     padding: 7px 4px;
-    border-radius: 10px;
-    background: var(--app-surface);
+    border-radius: 999px;
+    background: var(--app-surface-2);
     border: 1px solid var(--app-border);
     color: var(--app-muted);
     transition: all 0.2s var(--spring);
@@ -429,15 +541,14 @@
     background: var(--brand-primary);
     border-color: var(--brand-primary);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(11, 44, 89, 0.2);
   }
   body.admin-prime .step-pill.active {
-    color: #0f172a;
+    color: #1f1f1f;
   }
   .step-pill.done {
-    background: rgba(22, 163, 74, 0.14);
-    border-color: rgba(22, 163, 74, 0.4);
-    color: #16a34a;
+    background: rgba(20, 108, 46, 0.14);
+    border-color: rgba(20, 108, 46, 0.35);
+    color: #146c2e;
   }
 
   select option {
@@ -449,9 +560,9 @@
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
   .spinner {
-    width: 15px;
-    height: 15px;
-    border: 2.5px solid rgba(255,255,255,0.3);
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid rgba(255,255,255,0.35);
     border-top-color: #fff;
     border-radius: 50%;
     animation: spin 0.65s linear infinite;
@@ -466,27 +577,31 @@
   }
   @keyframes drawTick { to { stroke-dashoffset: 0; } }
 
+  /* M3 Snackbar / Toast */
   .app-toast {
     position: absolute;
     top: calc(16px + var(--safe-top));
     left: 16px;
     right: 16px;
     z-index: 120;
-    background: #0f172a;
-    color: #fff;
-    padding: 12px 16px;
-    border-radius: 16px;
+    background: #1f1f1f;
+    color: #f0f4f9;
+    padding: 12px 18px;
+    border-radius: 999px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
     display: flex;
     align-items: center;
     gap: 10px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    animation: toastDrop 0.28s var(--spring);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    animation: toastDrop 0.26s var(--spring);
+  }
+  body.dark-mode .app-toast {
+    background: #e3e3e3;
+    color: #1f1f1f;
   }
   @keyframes toastDrop {
-    from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+    from { opacity: 0; transform: translateY(-16px) scale(0.96); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
@@ -495,23 +610,23 @@
     position: absolute;
     inset: 0;
     z-index: 200;
-    background: linear-gradient(160deg, #060b16 0%, #0b2c59 55%, #060b16 100%);
+    background: var(--app-bg);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    transition: opacity 0.38s var(--spring), transform 0.38s var(--spring);
+    color: var(--app-text);
+    transition: opacity 0.36s var(--spring), transform 0.36s var(--spring);
   }
   .app-splash.splash-hide {
     opacity: 0;
-    transform: scale(1.04);
+    transform: scale(1.03);
     pointer-events: none;
   }
 
-  /* Shimmer Loading Skeleton for Live Ads & QR */
+  /* Shimmer Loading Skeleton */
   .skel-shimmer {
-    background: linear-gradient(90deg, var(--app-bg) 25%, var(--app-border) 50%, var(--app-bg) 75%);
+    background: linear-gradient(90deg, var(--app-surface-2) 25%, var(--app-surface-3) 50%, var(--app-surface-2) 75%);
     background-size: 200% 100%;
     animation: shimmerMove 1.25s infinite linear;
   }
@@ -526,13 +641,19 @@
 <div class="app-shell" id="appShell">
   <!-- NATIVE APP LAUNCH SPLASH SCREEN -->
   <div id="appSplash" class="app-splash" aria-hidden="true">
-    <div class="w-24 h-24 rounded-[28px] p-1 bg-gradient-to-tr from-amber-400 via-blue-500 to-emerald-400 shadow-2xl mb-4 animate-bounce">
-      <img src="https://pvtbro.carrd.co/assets/images/image03.jpg?v=0b6d7040" alt="DJ SHOP" class="w-full h-full object-cover rounded-[24px] bg-slate-950">
+    <div class="w-24 h-24 rounded-full p-1 bg-white border border-appBorder shadow-lg mb-4">
+      <img src="https://pvtbro.carrd.co/assets/images/image03.jpg?v=0b6d7040" alt="DJ SHOP" class="w-full h-full object-cover rounded-full">
     </div>
-    <div class="text-[10px] font-extrabold tracking-[0.22em] text-blue-300 uppercase mb-1">OFFICIAL VERIFIED APP</div>
-    <h1 class="font-display text-3xl font-bold tracking-tight">DJ SHOP</h1>
-    <div class="mt-6 w-36 h-1.5 rounded-full bg-white/15 overflow-hidden">
-      <div class="h-full bg-gradient-to-r from-orange-400 via-white to-emerald-400 w-full animate-pulse"></div>
+    <div class="text-[10px] font-bold tracking-[0.2em] text-[#0b57d0] dark:text-[#a8c7fa] uppercase mb-1">OFFICIAL VERIFIED APP</div>
+    <h1 class="font-display text-3xl font-bold tracking-tight flex items-center gap-1.5">
+      <span>DJ SHOP</span>
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#0095F6" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/>
+        <path fill="#FFFFFF" d="M10.5 16.5l-4-4 1.414-1.414L10.5 13.672l5.586-5.586L17.5 9.5l-7 7z"/>
+      </svg>
+    </h1>
+    <div class="mt-6 w-32 h-1 rounded-full bg-appBorder overflow-hidden">
+      <div class="h-full bg-[#0b57d0] dark:bg-[#a8c7fa] w-full animate-pulse"></div>
     </div>
   </div>
 
@@ -551,58 +672,64 @@
     <!-- Top Status Strip -->
     <div style="padding-top: calc(12px + var(--safe-top));" class="px-5 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span class="text-[10px] font-extrabold tracking-widest uppercase text-appMuted">BGMI UC ORDER PORTAL</span>
+        <span class="w-2 h-2 rounded-full bg-[#146c2e] animate-pulse"></span>
+        <span class="text-[10px] font-bold tracking-widest uppercase text-appMuted">BGMI UC ORDER PORTAL</span>
       </div>
-      <button type="button" id="authAiBtn" class="tap-scale flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-appSurface border border-appBorder text-[11px] font-extrabold text-appText shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <button type="button" id="authAiBtn" class="tap-scale flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-appSurface border border-appBorder text-[11px] font-medium text-appText shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-[#146c2e]"></span>
         <span>DJ AI</span>
       </button>
     </div>
 
     <div class="flex-1 flex flex-col justify-center px-5 py-5">
-      <!-- App Brand Hero -->
-      <div class="text-center mb-5">
-        <div class="w-20 h-20 mx-auto mb-3 rounded-[24px] p-1 bg-gradient-to-tr from-blue-600 via-indigo-500 to-orange-400 shadow-xl">
-          <img src="https://pvtbro.carrd.co/assets/images/image03.jpg?v=0b6d7040" alt="DJ SHOP Logo" class="w-full h-full object-cover rounded-[20px] bg-slate-900">
+      <!-- App Brand Hero (Fixed vertical stack) -->
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-20 h-20 mx-auto mb-3 rounded-full p-1 bg-appSurface border border-appBorder shadow-md">
+          <img src="https://pvtbro.carrd.co/assets/images/image03.jpg?v=0b6d7040" alt="DJ SHOP Logo" class="w-full h-full object-cover rounded-full">
         </div>
-        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[9.5px] font-extrabold tracking-wider uppercase mb-1.5">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-[10px] font-bold tracking-wider uppercase mb-2">
           <span>DIGITAL GAME CURRENCY</span>
         </div>
-        <h1 class="font-display text-2xl font-bold tracking-tight text-appText">DJ SHOP</h1>
-        <p class="text-[11px] text-appMuted mt-1 max-w-[280px] mx-auto leading-relaxed">Restricted Portal Access • Verified live from the store admin's official Google Sheet.</p>
+        <h1 class="font-display text-2xl font-bold tracking-tight text-appText flex items-center justify-center gap-1.5">
+          <span>DJ SHOP</span>
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#0095F6" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/>
+            <path fill="#FFFFFF" d="M10.5 16.5l-4-4 1.414-1.414L10.5 13.672l5.586-5.586L17.5 9.5l-7 7z"/>
+          </svg>
+        </h1>
+        <p class="text-[11.5px] text-appMuted mt-1.5 max-w-[290px] mx-auto leading-relaxed">Restricted Portal Access • Verified live from the store admin's official Google Sheet.</p>
       </div>
 
       <!-- Access Code Card -->
-      <div id="loginCard" class="bg-appSurface border border-appBorder rounded-3xl p-5 shadow-lg">
-        <div class="flex items-center justify-between mb-3 gap-2">
+      <div id="loginCard" class="bg-appSurface border border-appBorder rounded-3xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3.5 gap-2">
           <div>
-            <h2 class="text-sm font-extrabold text-appText">Access Code Verification</h2>
-            <p class="text-[10.5px] text-appMuted">Enter exact code issued by Admin / Dealer</p>
+            <h2 class="text-sm font-bold text-appText">Access Code Verification</h2>
+            <p class="text-[11px] text-appMuted">Enter exact code issued by Admin / Dealer</p>
           </div>
-          <button type="button" id="openHowCodeBtn" class="tap-scale shrink-0 px-2.5 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-extrabold">
+          <button type="button" id="openHowCodeBtn" class="tap-scale shrink-0 px-3 py-1.5 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-[10.5px] font-medium">
             How to Get Code
           </button>
         </div>
 
-        <form id="loginForm" novalidate class="space-y-3">
+        <form id="loginForm" novalidate class="space-y-3.5">
           <div>
             <input id="bookingCodeInput" type="text" autocomplete="off" spellcheck="false"
               placeholder="Enter exact code (e.g. Admin@text or OFF@text)"
-              class="w-full h-12 px-4 rounded-2xl bg-appBg border-2 border-appBorder focus:border-blue-500 outline-none text-sm font-bold text-appText transition-all">
-            <p class="text-[10px] text-appMuted mt-1.5 px-1">Only English words (and '@' after ADMIN/OFF) allowed. Numbers are blocked.</p>
+              class="w-full h-12 px-4 rounded-xl bg-appSurface border border-appBorder focus:border-[#0b57d0] outline-none text-sm font-medium text-appText transition-all">
+            <p class="text-[10.5px] text-appMuted mt-1.5 px-1">Only English words (and '@' after ADMIN/OFF) allowed. Numbers are blocked.</p>
           </div>
 
-          <div id="loginAlert" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+          <div id="loginAlert" class="hidden text-xs font-medium p-3 rounded-xl"></div>
 
-          <button type="submit" id="verifyLoginBtn" class="tap-scale w-full h-12 rounded-2xl bg-gradient-to-r from-[#0b2c59] to-[#123d75] dark:from-blue-600 dark:to-indigo-600 text-white font-extrabold text-xs tracking-wider uppercase shadow-lg flex items-center justify-center gap-2">
-            <span>VERIFY CODE &amp; OPEN PORTAL →</span>
+          <button type="submit" id="verifyLoginBtn" class="tap-scale w-full h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] font-medium text-xs tracking-wide shadow-sm flex items-center justify-center gap-2">
+            <span>Login</span>
           </button>
         </form>
       </div>
     </div>
 
-    <div class="text-center pb-4 px-4 text-[10px] text-appMuted leading-relaxed">
+    <div class="text-center pb-4 px-4 text-[10.5px] text-appMuted leading-relaxed">
       <strong>DJ SHOP</strong> • Never share your account password, OTP, or UPI PIN.
     </div>
   </div>
@@ -613,31 +740,36 @@
   <div id="mainAppContainer" class="hidden flex-col h-full w-full relative">
 
     <!-- ORIGINAL WEBSITE UTILITY BAR STRIP -->
-    <div class="px-4 py-1.5 bg-appBg border-b border-appBorder flex items-center justify-between text-[9px] font-extrabold tracking-wider uppercase text-appMuted shrink-0">
+    <div class="px-4 py-1.5 bg-appBg flex items-center justify-between text-[9px] font-bold tracking-wider uppercase text-appMuted shrink-0" style="padding-top: calc(6px + var(--safe-top));">
       <span id="utilityLeft">BGMI UC ORDER PORTAL</span>
       <span id="utilityRight">ONLINE ORDER REQUEST</span>
     </div>
 
-    <!-- NATIVE TOP APP BAR -->
+    <!-- NATIVE TOP APP BAR (FLOATING ROUNDED PILL) -->
     <header class="app-topbar">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="relative shrink-0">
-          <img src="https://pvtbro.carrd.co/assets/images/image03.jpg?v=0b6d7040" alt="DJ SHOP" class="w-10 h-10 rounded-2xl object-cover border border-appBorder shadow-sm">
-          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-appSurface"></span>
+          <img src="https://pvtbro.carrd.co/assets/images/image03.jpg?v=0b6d7040" alt="DJ SHOP" class="w-9 h-9 rounded-full object-cover border border-appBorder">
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#146c2e] border-2 border-appSurface"></span>
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="font-display text-base font-bold tracking-tight text-appText truncate">DJ SHOP</h1>
-            <span id="primeGoldPill" class="hidden px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 text-[8.5px] font-black tracking-wide">👑 PRIME</span>
-            <span id="headTagPill" class="px-1.5 py-0.5 rounded bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-[8px] font-extrabold">ORDER PORTAL</span>
+          <div class="flex items-center gap-1">
+            <h1 class="font-display text-[15px] font-bold tracking-tight text-appText truncate">DJ SHOP</h1>
+            <!-- Blue Meta Verified Scalloped Checkmark Badge (#0095F6) -->
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-label="Verified">
+              <path fill="#0095F6" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/>
+              <path fill="#FFFFFF" d="M10.5 16.5l-4-4 1.414-1.414L10.5 13.672l5.586-5.586L17.5 9.5l-7 7z"/>
+            </svg>
+            <span id="primeGoldPill" class="hidden px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 text-[8.5px] font-bold tracking-wide">👑 PRIME</span>
+            <span id="headTagPill" class="px-1.5 py-0.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appMuted text-[8px] font-bold">ORDER</span>
           </div>
-          <p id="topBarSub" class="text-[10px] font-semibold text-appMuted truncate">DIGITAL GAME CURRENCY</p>
+          <p id="topBarSub" class="text-[10px] font-medium text-appMuted truncate">DIGITAL GAME CURRENCY</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Saved Player Profile Pill (Shows Username instead of raw ID) -->
-        <button type="button" id="topPlayerIdPill" class="tap-scale flex items-center gap-1.5 px-3 h-9 rounded-2xl bg-blue-600/10 dark:bg-blue-500/15 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-[10.5px] font-extrabold max-w-[140px]">
+        <!-- Tonal Pill Action Chip (Saved Player Profile Pill) -->
+        <button type="button" id="topPlayerIdPill" class="tap-scale flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-[#c2e7ff] dark:bg-[#004a77] text-[#001d35] dark:text-[#c2e7ff] text-[11px] font-medium max-w-[140px]">
           <span>🎮</span>
           <span id="topPlayerIdText" class="truncate">Set Profile</span>
           <span class="text-[9px] opacity-75">▾</span>
@@ -646,9 +778,9 @@
     </header>
 
     <!-- =========================================================
-         TAB 1: STORE HOME (STEPPER, NOTICE, LIVE ADS, CATEGORIES, PACKAGES)
+         TAB 1: STORE HOME
          ========================================================= -->
-    <main id="tabHome" class="app-scroll-area px-4 pt-3 space-y-3.5">
+    <main id="tabHome" class="app-scroll-area px-4 pt-2.5 space-y-3.5">
 
       <!-- 3-STEP LIVE PROGRESS STEPPER (HIDDEN) -->
       <div class="hidden items-center gap-1.5" aria-label="Order Progress">
@@ -657,9 +789,9 @@
         <div id="stepInd3" class="step-pill">3. ORDER STATUS</div>
       </div>
 
-      <!-- PORTAL NOTICE BANNER -->
-      <div id="portalNotice" class="flex items-start gap-2.5 bg-orange-500/10 border border-orange-500/25 border-l-4 border-l-orange-500 rounded-2xl p-3 text-[11px] leading-relaxed text-appText">
-        <span class="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-700 dark:text-amber-300 text-[9px] font-black shrink-0 mt-0.5">NOTICE</span>
+      <!-- PORTAL NOTICE BANNER (M3 Tonal Banner) -->
+      <div id="portalNotice" class="flex items-start gap-2.5 bg-[#d3e3fd]/60 dark:bg-[#0842a0]/30 border border-[#0b57d0]/20 dark:border-[#a8c7fa]/20 rounded-2xl p-3.5 text-[11.5px] leading-relaxed text-[#041e49] dark:text-[#d3e3fd]">
+        <span class="px-2 py-0.5 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] text-[9px] font-bold shrink-0 mt-0.5">NOTICE</span>
         <span id="portalNoticeText">Select your UC, BGMI Royale Pass, or Prime Membership package and enter your Player ID carefully. Orders remain pending until payment is manually checked.</span>
       </div>
 
@@ -667,162 +799,162 @@
       <section id="liveAdsSection" class="hidden space-y-2">
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
-            <span class="text-[10px] font-extrabold tracking-wider uppercase text-appMuted">NOTIFICATION</span>
+            <span class="w-2 h-2 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] animate-ping"></span>
+            <span class="text-[10px] font-bold tracking-wider uppercase text-appMuted">NOTIFICATION</span>
           </div>
-          <span id="liveAdsCountBadge" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-appSurface border border-appBorder text-appMuted">LIVE</span>
+          <span id="liveAdsCountBadge" class="text-[9px] font-bold px-2.5 py-0.5 rounded-full bg-appSurface border border-appBorder text-appMuted">LIVE</span>
         </div>
         <div id="liveAdsContainer" class="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1"></div>
       </section>
 
       <!-- BGMI PLAYER ID (CHARACTER ID) INPUT CARD -->
-      <section class="bg-appSurface border border-appBorder rounded-2xl p-3.5 shadow-sm">
-        <div class="flex items-center justify-between mb-2">
-          <label for="playerId" class="text-[10.5px] font-extrabold uppercase tracking-wider text-appText flex items-center gap-1">
+      <section class="bg-appSurface border border-appBorder rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5">
+          <label for="playerId" class="text-[11px] font-bold uppercase tracking-wider text-appText flex items-center gap-1">
             <span>BGMI PLAYER ID (CHARACTER ID)</span>
-            <span class="text-red-500">*</span>
+            <span class="text-[#b3261e]">*</span>
           </label>
-          <button type="button" id="openSavedIdsSheetBtn" class="text-[10px] font-extrabold text-blue-600 dark:text-blue-400">
+          <button type="button" id="openSavedIdsSheetBtn" class="text-[11px] font-medium text-[#0b57d0] dark:text-[#a8c7fa]">
             Name &amp; IDs ▾
           </button>
         </div>
-        <div class="flex gap-1.5">
+        <div class="flex gap-2">
           <input id="playerId" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="15" autocomplete="off"
             placeholder="e.g. 5123456789"
-            class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-appBg border border-appBorder focus:border-blue-500 outline-none text-sm font-bold text-appText">
-          <button type="button" id="pastePlayerIdBtn" class="tap-scale px-3 h-11 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10.5px] font-extrabold shrink-0">
+            class="flex-1 min-w-0 h-12 px-3.5 rounded-xl bg-appSurface border border-appBorder text-sm font-medium text-appText">
+          <button type="button" id="pastePlayerIdBtn" class="tap-scale px-3.5 h-12 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-[11px] font-medium shrink-0">
             Paste
           </button>
-          <button type="button" id="quickSaveIdBtn" class="tap-scale px-3 h-11 rounded-xl bg-appBg border border-appBorder text-[10.5px] font-extrabold text-appText shrink-0">
+          <button type="button" id="quickSaveIdBtn" class="tap-scale px-3.5 h-12 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-[11px] font-medium text-appText shrink-0">
             Save
           </button>
         </div>
-        <p class="text-[10px] text-appMuted mt-1.5">Only numeric Player ID (5 to 15 digits) is required. Never share your password or OTP.</p>
-        <div id="step1Alert" class="hidden mt-2 text-[11px] font-semibold text-red-500"></div>
+        <p class="text-[10.5px] text-appMuted mt-2">Only numeric Player ID (5 to 15 digits) is required. Never share your password or OTP.</p>
+        <div id="step1Alert" class="hidden mt-2 text-[11px] font-medium text-[#b3261e]"></div>
       </section>
 
       <!-- CATEGORY MENU & DEDICATED CATEGORY FILTER TABS -->
-      <section class="space-y-2.5">
+      <section class="space-y-3">
         <div class="flex items-center justify-between px-1">
-          <h2 id="selectCardTitle" class="text-xs font-extrabold uppercase tracking-wider text-appMuted">Choose Package Category</h2>
-          <span id="packageCountTag" class="text-[10px] font-extrabold text-blue-600 dark:text-blue-400">3 CATEGORIES</span>
+          <h2 id="selectCardTitle" class="text-xs font-bold uppercase tracking-wider text-appMuted">Choose Package Category</h2>
+          <span id="packageCountTag" class="text-[10.5px] font-bold text-[#0b57d0] dark:text-[#a8c7fa]">3 CATEGORIES</span>
         </div>
 
-        <!-- Instant Package Search Bar -->
+        <!-- Instant Package Search Bar (M3 Pill Search) -->
         <div class="relative">
           <input id="storeSearchInput" type="search" autocomplete="off" placeholder="Search UC, Royale Pass, Prime (e.g. 1500, 59, RP)..."
-            class="w-full h-10 pl-9 pr-8 rounded-2xl bg-appSurface border border-appBorder focus:border-blue-500 outline-none text-xs font-semibold text-appText">
-          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-appMuted">🔍</span>
-          <button type="button" id="clearStoreSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-appMuted">✕</button>
+            class="w-full h-12 pl-10 pr-9 rounded-full bg-appSurface border border-appBorder text-xs font-medium text-appText">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-appMuted">🔍</span>
+          <button type="button" id="clearStoreSearchBtn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-appMuted">✕</button>
         </div>
 
         <!-- Horizontal Category Quick Pills -->
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5" id="categoryFilterBar">
-          <button type="button" data-cat-filter="menu" class="cat-chip tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-slate-900 dark:bg-blue-600 text-white shadow-sm">
+          <button type="button" data-cat-filter="menu" class="cat-chip tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-[#c2e7ff] dark:bg-[#004a77] text-[#001d35] dark:text-[#c2e7ff]">
             📂 Categories
           </button>
-          <button type="button" data-cat-filter="vip" id="vipFilterChip" class="hidden cat-chip tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 shadow-sm">
+          <button type="button" data-cat-filter="vip" id="vipFilterChip" class="hidden cat-chip tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 shadow-sm">
             👑 VIP Gold
           </button>
-          <button type="button" data-cat-filter="rp" class="cat-chip tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-appSurface border border-appBorder text-appText">
+          <button type="button" data-cat-filter="rp" class="cat-chip tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-appSurface border border-appBorder text-appText">
             👑 Royale Pass
           </button>
-          <button type="button" data-cat-filter="prime" class="cat-chip tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-appSurface border border-appBorder text-appText">
+          <button type="button" data-cat-filter="prime" class="cat-chip tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-appSurface border border-appBorder text-appText">
             🎟️ Prime Plans
           </button>
-          <button type="button" data-cat-filter="uc" class="cat-chip tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-appSurface border border-appBorder text-appText">
+          <button type="button" data-cat-filter="uc" class="cat-chip tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-appSurface border border-appBorder text-appText">
             ⚡ Direct UC
           </button>
         </div>
 
         <!-- Cross-Category Selection Banner -->
-        <div id="crossSelectionNote" class="hidden flex items-center justify-between bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold px-3 py-2 rounded-xl">
+        <div id="crossSelectionNote" class="hidden flex items-center justify-between bg-[#146c2e]/10 border border-[#146c2e]/25 text-[#146c2e] dark:text-emerald-300 text-[11px] font-medium px-3.5 py-2.5 rounded-2xl">
           <span id="crossSelectionText">✓ Selected: -</span>
         </div>
 
         <!-- VIEW A: CATEGORY OPTION CARDS -->
         <div id="categoryMenuView" class="space-y-2.5">
           <!-- VIP ADMIN PRIME OFFERS OPTION -->
-          <button type="button" data-open-cat="vip" id="catOptVip" class="hidden tap-scale w-full p-3.5 rounded-2xl border border-amber-400 bg-gradient-to-r from-amber-500/15 to-yellow-500/10 flex items-center gap-3 text-left">
-            <div class="w-12 h-12 rounded-xl bg-appSurface border border-amber-400/50 p-1.5 shrink-0 flex items-center justify-center">
+          <button type="button" data-open-cat="vip" id="catOptVip" class="hidden tap-scale w-full p-3.5 rounded-3xl border border-amber-400 bg-gradient-to-r from-amber-500/15 to-yellow-500/10 flex items-center gap-3 text-left shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-appSurface border border-amber-400/50 p-1.5 shrink-0 flex items-center justify-center">
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="VIP Offers" class="w-full h-full object-contain">
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <strong class="text-xs font-black text-amber-800 dark:text-amber-300">👑 ADMIN PRIME VIP OFFERS</strong>
-                <span class="cat-sel-pill hidden px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[8.5px] font-black">SELECTED ✓</span>
+                <strong class="text-xs font-bold text-amber-800 dark:text-amber-300">👑 ADMIN PRIME VIP OFFERS</strong>
+                <span class="cat-sel-pill hidden px-2 py-0.5 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[8.5px] font-bold">SELECTED ✓</span>
               </div>
-              <p class="text-[10.5px] text-appMuted mt-0.5 leading-snug">300 UC (₹75) • 565 UC (₹100) • 3,000 UC Trust Offer (₹650)</p>
+              <p class="text-[11px] text-appMuted mt-0.5 leading-snug">300 UC (₹75) • 565 UC (₹100) • 3,000 UC Trust Offer (₹650)</p>
             </div>
             <div class="flex flex-col items-end gap-1 shrink-0">
-              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[8.5px] font-black">3 VIP</span>
-              <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-black grid place-items-center">→</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[8.5px] font-bold">3 VIP</span>
+              <span class="w-7 h-7 rounded-full bg-amber-500 text-slate-950 text-xs font-bold grid place-items-center">→</span>
             </div>
           </button>
 
           <!-- BGMI ROYALE PASS OPTION -->
-          <button type="button" data-open-cat="rp" id="catOptRp" class="tap-scale w-full p-3.5 rounded-2xl border border-amber-500/40 bg-appSurface flex items-center gap-3 text-left shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/25 p-1.5 shrink-0 flex items-center justify-center">
+          <button type="button" data-open-cat="rp" id="catOptRp" class="tap-scale w-full p-3.5 rounded-3xl border border-appBorder bg-appSurface flex items-center gap-3 text-left shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder p-1.5 shrink-0 flex items-center justify-center">
               <img src="https://pvtbro.carrd.co/assets/images/image08.png?v=8ac3c85d" alt="Royale Pass" class="w-full h-full object-contain">
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <strong class="text-xs font-black text-appText">👑 BGMI ROYALE PASS</strong>
-                <span class="cat-sel-pill hidden px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[8.5px] font-black">SELECTED ✓</span>
+                <strong class="text-[13px] font-bold text-appText">👑 BGMI ROYALE PASS</strong>
+                <span class="cat-sel-pill hidden px-2 py-0.5 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[8.5px] font-bold">SELECTED ✓</span>
               </div>
-              <p class="text-[10.5px] text-appMuted mt-0.5 leading-snug">Royale Pass 1–100 (₹550) &amp; Elite Pass Plus Full (₹1,000)</p>
+              <p class="text-[11px] text-appMuted mt-0.5 leading-snug">Royale Pass 1–100 (₹550) &amp; Elite Pass Plus Full (₹1,000)</p>
             </div>
             <div class="flex flex-col items-end gap-1 shrink-0">
-              <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[8.5px] font-black">2 PLANS</span>
-              <span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-black grid place-items-center">→</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appMuted text-[8.5px] font-bold">2 PLANS</span>
+              <span class="w-7 h-7 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-xs font-bold grid place-items-center">→</span>
             </div>
           </button>
 
           <!-- BGMI PRIME SUBSCRIPTIONS OPTION -->
-          <button type="button" data-open-cat="prime" id="catOptPrime" class="tap-scale w-full p-3.5 rounded-2xl border border-indigo-500/40 bg-appSurface flex items-center gap-3 text-left shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/25 p-1.5 shrink-0 flex items-center justify-center">
+          <button type="button" data-open-cat="prime" id="catOptPrime" class="tap-scale w-full p-3.5 rounded-3xl border border-appBorder bg-appSurface flex items-center gap-3 text-left shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder p-1.5 shrink-0 flex items-center justify-center">
               <img src="https://pvtbro.carrd.co/assets/images/image06.png?v=fe6ace9d" alt="Prime Subscriptions" class="w-full h-full object-contain">
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <strong class="text-xs font-black text-appText">🎟️ BGMI PRIME SUBSCRIPTIONS</strong>
-                <span class="cat-sel-pill hidden px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[8.5px] font-black">SELECTED ✓</span>
+                <strong class="text-[13px] font-bold text-appText">🎟️ BGMI PRIME SUBSCRIPTIONS</strong>
+                <span class="cat-sel-pill hidden px-2 py-0.5 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[8.5px] font-bold">SELECTED ✓</span>
               </div>
-              <p class="text-[10.5px] text-appMuted mt-0.5 leading-snug">BGMI Prime 1M (₹59) &amp; Prime Plus 1M (₹299) • Save 40%</p>
+              <p class="text-[11px] text-appMuted mt-0.5 leading-snug">BGMI Prime 1M (₹59) &amp; Prime Plus 1M (₹299) • Save 40%</p>
             </div>
             <div class="flex flex-col items-end gap-1 shrink-0">
-              <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[8.5px] font-black">2 PLANS</span>
-              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-black grid place-items-center">→</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appMuted text-[8.5px] font-bold">2 PLANS</span>
+              <span class="w-7 h-7 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-xs font-bold grid place-items-center">→</span>
             </div>
           </button>
 
           <!-- DIRECT UC TOP-UP PACKAGES OPTION -->
-          <button type="button" data-open-cat="uc" id="catOptUc" class="tap-scale w-full p-3.5 rounded-2xl border border-blue-500/40 bg-appSurface flex items-center gap-3 text-left shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/25 p-1.5 shrink-0 flex items-center justify-center">
+          <button type="button" data-open-cat="uc" id="catOptUc" class="tap-scale w-full p-3.5 rounded-3xl border border-appBorder bg-appSurface flex items-center gap-3 text-left shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder p-1.5 shrink-0 flex items-center justify-center">
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="Direct UC" class="w-full h-full object-contain">
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <strong class="text-xs font-black text-appText">⚡ DIRECT UC TOP-UP PACKAGES</strong>
-                <span class="cat-sel-pill hidden px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[8.5px] font-black">SELECTED ✓</span>
+                <strong class="text-[13px] font-bold text-appText">⚡ DIRECT UC TOP-UP PACKAGES</strong>
+                <span class="cat-sel-pill hidden px-2 py-0.5 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[8.5px] font-bold">SELECTED ✓</span>
               </div>
-              <p class="text-[10.5px] text-appMuted mt-0.5 leading-snug">750 UC to 28,000 UC Instant Direct Top-Up • Starting ₹350</p>
+              <p class="text-[11px] text-appMuted mt-0.5 leading-snug">750 UC to 28,000 UC Instant Direct Top-Up • Starting ₹350</p>
             </div>
             <div class="flex flex-col items-end gap-1 shrink-0">
-              <span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300 text-[8.5px] font-black">6 PACKS</span>
-              <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-black grid place-items-center">→</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appMuted text-[8.5px] font-bold">6 PACKS</span>
+              <span class="w-7 h-7 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-xs font-bold grid place-items-center">→</span>
             </div>
           </button>
         </div>
 
         <!-- VIEW B: DEDICATED CATEGORY PACKAGES GRID -->
         <div id="categoryDetailView" class="hidden space-y-3">
-          <div id="activeCatBanner" class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-blue-500/10 border border-blue-500/25 text-xs font-extrabold text-appText">
+          <div id="activeCatBanner" class="flex items-center justify-between px-4 py-2.5 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-xs font-medium text-[#041e49] dark:text-[#d3e3fd]">
             <div class="flex items-center gap-2 min-w-0">
-              <span id="activeCatTitle" class="truncate">👑 BGMI ROYALE PASS</span>
-              <span id="activeCatSubTag" class="px-2 py-0.5 rounded-full bg-appSurface border border-appBorder text-[8.5px] font-black text-appMuted shrink-0">ELITE &amp; PLUS</span>
+              <span id="activeCatTitle" class="truncate font-bold">👑 BGMI ROYALE PASS</span>
+              <span id="activeCatSubTag" class="px-2 py-0.5 rounded-full bg-white/70 dark:bg-black/25 text-[8.5px] font-bold shrink-0">ELITE &amp; PLUS</span>
             </div>
-            <button type="button" id="backToCategoriesBtn" class="text-[10px] font-extrabold text-blue-600 dark:text-blue-400 shrink-0 ml-2">← All Options</button>
+            <button type="button" id="backToCategoriesBtn" class="text-[10.5px] font-bold shrink-0 ml-2">← All</button>
           </div>
 
           <div class="grid grid-cols-2 gap-3 pt-1" id="packagesGrid">
@@ -830,60 +962,60 @@
             <label class="pkg-card vip-card tap-scale" data-cat="vip" data-pkg="300|75|300 UC (Prime Offer)">
               <input type="radio" name="package" value="300|75|300 UC (Prime Offer)" class="hidden">
               <span class="check-badge">✓</span>
-              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[8.5px] font-black shadow">👑 ₹75 PRIME OFFER</span>
+              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[8.5px] font-bold shadow">👑 ₹75 PRIME OFFER</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mt-1 mb-2">
               <div class="font-display text-base font-bold text-appText">300 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-slate-950 text-amber-300 text-xs font-extrabold">INR 75</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-slate-950 text-amber-300 text-xs font-bold">INR 75</div>
             </label>
 
             <label class="pkg-card vip-card tap-scale" data-cat="vip" data-pkg="565|100|565 UC (Prime Offer)">
               <input type="radio" name="package" value="565|100|565 UC (Prime Offer)" class="hidden">
               <span class="check-badge">✓</span>
-              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[8.5px] font-black shadow">🪙 PRIME ₹100 OFFER</span>
+              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[8.5px] font-bold shadow">🪙 PRIME ₹100 OFFER</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mt-1 mb-2">
               <div class="font-display text-base font-bold text-appText">565 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-slate-950 text-amber-300 text-xs font-extrabold">INR 100</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-slate-950 text-amber-300 text-xs font-bold">INR 100</div>
             </label>
 
             <label class="pkg-card vip-card tap-scale" data-cat="vip" data-pkg="3000|650|3,000 UC (Trust Offer)">
               <input type="radio" name="package" value="3000|650|3,000 UC (Trust Offer)" class="hidden">
               <span class="check-badge">✓</span>
-              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[8.5px] font-black shadow">🛡️ TRUST OFFER 3K</span>
+              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 text-[8.5px] font-bold shadow">🛡️ TRUST OFFER 3K</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mt-1 mb-2">
               <div class="font-display text-base font-bold text-appText">3,000 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-slate-950 text-amber-300 text-xs font-extrabold">INR 650</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-slate-950 text-amber-300 text-xs font-bold">INR 650</div>
             </label>
 
             <!-- ROYALE PASS PACKAGES -->
             <label class="pkg-card tap-scale" data-cat="rp" data-pkg="RP720|550|Royale Pass (1–100 Elite Pass • 720 UC)">
               <input type="radio" name="package" value="RP720|550|Royale Pass (1–100 Elite Pass • 720 UC)" class="hidden">
               <span class="check-badge">✓</span>
-              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-600 to-orange-500 text-white text-[8.5px] font-black shadow">👑 ROYAL PASS 1–100</span>
+              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[8.5px] font-bold shadow">👑 ROYAL PASS 1–100</span>
               <img src="https://pvtbro.carrd.co/assets/images/image08.png?v=8ac3c85d" alt="Royale Pass" class="w-11 h-11 object-contain mt-1 mb-2">
               <div class="font-display text-sm font-bold text-appText leading-tight">Royale Pass 1–100</div>
-              <div class="text-[10px] font-semibold text-appMuted mt-0.5 mb-2">720 UC Full Elite Pass</div>
-              <div class="w-full py-1.5 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-extrabold">INR 550</div>
+              <div class="text-[10px] font-medium text-appMuted mt-0.5 mb-2">720 UC Full Elite Pass</div>
+              <div class="w-full py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText text-xs font-bold">INR 550</div>
             </label>
 
             <label class="pkg-card tap-scale" data-cat="rp" data-pkg="RP1920|1000|Elite Pass Plus Full (1,920 UC)">
               <input type="radio" name="package" value="RP1920|1000|Elite Pass Plus Full (1,920 UC)" class="hidden">
               <span class="check-badge">✓</span>
-              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[8.5px] font-black shadow">💎 ELITE PASS PLUS</span>
+              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[8.5px] font-bold shadow">💎 ELITE PASS PLUS</span>
               <img src="https://pvtbro.carrd.co/assets/images/image09.png?v=8ac3c85d" alt="Elite Pass Plus" class="w-11 h-11 object-contain mt-1 mb-2">
               <div class="font-display text-sm font-bold text-appText leading-tight">Elite Pass Plus Full</div>
-              <div class="text-[10px] font-semibold text-appMuted mt-0.5 mb-2">1,920 UC Tier Edition</div>
-              <div class="w-full py-1.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-extrabold">INR 1,000</div>
+              <div class="text-[10px] font-medium text-appMuted mt-0.5 mb-2">1,920 UC Tier Edition</div>
+              <div class="w-full py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText text-xs font-bold">INR 1,000</div>
             </label>
 
             <!-- PRIME SUBSCRIPTIONS -->
             <label class="pkg-card tap-scale" data-cat="prime" data-pkg="PRIME1M|59|BGMI Prime Membership (1 Month)">
               <input type="radio" name="package" value="PRIME1M|59|BGMI Prime Membership (1 Month)" class="hidden">
               <span class="check-badge">✓</span>
-              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[8.5px] font-black shadow">⭐ PRIME • SAVE ₹30</span>
+              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-[#0b57d0] text-white text-[8.5px] font-bold shadow">⭐ PRIME • SAVE ₹30</span>
               <img src="https://pvtbro.carrd.co/assets/images/image06.png?v=fe6ace9d" alt="Prime" class="w-11 h-11 object-contain mt-1 mb-2">
               <div class="font-display text-sm font-bold text-appText">BGMI Prime (1M)</div>
-              <div class="text-[10px] font-semibold text-appMuted mt-0.5 mb-2">Daily UC + RP Vouchers</div>
-              <div class="w-full py-1.5 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <div class="text-[10px] font-medium text-appMuted mt-0.5 mb-2">Daily UC + RP Vouchers</div>
+              <div class="w-full py-1.5 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-xs font-bold flex items-center justify-center gap-1.5">
                 <span class="line-through text-[10px] opacity-60">₹89</span>
                 <span>INR 59</span>
               </div>
@@ -892,11 +1024,11 @@
             <label class="pkg-card tap-scale" data-cat="prime" data-pkg="PRIMEPLUS1M|299|BGMI Prime Plus Membership (1 Month)">
               <input type="radio" name="package" value="PRIMEPLUS1M|299|BGMI Prime Plus Membership (1 Month)" class="hidden">
               <span class="check-badge">✓</span>
-              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[8.5px] font-black shadow">🔥 PRIME PLUS • BEST DEAL</span>
+              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-[#146c2e] text-white text-[8.5px] font-bold shadow">🔥 PRIME PLUS • BEST DEAL</span>
               <img src="https://pvtbro.carrd.co/assets/images/image07.png?v=fe6ace9d" alt="Prime Plus" class="w-11 h-11 object-contain mt-1 mb-2">
               <div class="font-display text-sm font-bold text-appText">Prime Plus (1M)</div>
-              <div class="text-[10px] font-semibold text-appMuted mt-0.5 mb-2">Instant UC, RP &amp; Crates</div>
-              <div class="w-full py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <div class="text-[10px] font-medium text-appMuted mt-0.5 mb-2">Instant UC, RP &amp; Crates</div>
+              <div class="w-full py-1.5 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5">
                 <span class="line-through text-[10px] opacity-60">₹499</span>
                 <span>INR 299</span>
               </div>
@@ -908,16 +1040,16 @@
               <span class="check-badge">✓</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mb-2">
               <div class="font-display text-base font-bold text-appText">750 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-appBg text-appText text-xs font-extrabold">INR 350</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText text-xs font-bold">INR 350</div>
             </label>
 
             <label class="pkg-card tap-scale" data-cat="uc" data-pkg="1500|525|1,500 UC Package">
               <input type="radio" name="package" value="1500|525|1,500 UC Package" class="hidden">
               <span class="check-badge">✓</span>
-              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-[8.5px] font-black shadow">POPULAR</span>
+              <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-[#0b57d0] text-white text-[8.5px] font-bold shadow">POPULAR</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mt-1 mb-2">
               <div class="font-display text-base font-bold text-appText">1,500 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-appBg text-appText text-xs font-extrabold">INR 525</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText text-xs font-bold">INR 525</div>
             </label>
 
             <label class="pkg-card tap-scale" data-cat="uc" data-pkg="3500|999|3,500 UC Package">
@@ -925,7 +1057,7 @@
               <span class="check-badge">✓</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mb-2">
               <div class="font-display text-base font-bold text-appText">3,500 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-appBg text-appText text-xs font-extrabold">INR 999</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText text-xs font-bold">INR 999</div>
             </label>
 
             <label class="pkg-card tap-scale" data-cat="uc" data-pkg="6000|2500|6,000 UC Package">
@@ -933,7 +1065,7 @@
               <span class="check-badge">✓</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mb-2">
               <div class="font-display text-base font-bold text-appText">6,000 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-appBg text-appText text-xs font-extrabold">INR 2,500</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText text-xs font-bold">INR 2,500</div>
             </label>
 
             <label class="pkg-card tap-scale" data-cat="uc" data-pkg="15000|4500|15,000 UC Package">
@@ -941,7 +1073,7 @@
               <span class="check-badge">✓</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mb-2">
               <div class="font-display text-base font-bold text-appText">15,000 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-appBg text-appText text-xs font-extrabold">INR 4,500</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText text-xs font-bold">INR 4,500</div>
             </label>
 
             <label class="pkg-card tap-scale" data-cat="uc" data-pkg="28000|7500|28,000 UC Package">
@@ -949,22 +1081,22 @@
               <span class="check-badge">✓</span>
               <img src="https://pvtbro.carrd.co/assets/images/image04.png?v=f150a8b1" alt="UC" class="w-11 h-11 object-contain mb-2">
               <div class="font-display text-base font-bold text-appText">28,000 UC</div>
-              <div class="w-full mt-2 py-1.5 rounded-xl bg-appBg text-appText text-xs font-extrabold">INR 7,500</div>
+              <div class="w-full mt-2 py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText text-xs font-bold">INR 7,500</div>
             </label>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FLOATING CHECKOUT BAR (APPEARS WHEN PACKAGE IS SELECTED ON STORE) -->
-    <div id="floatingCheckoutBar" class="hidden absolute left-3 right-3 z-35 bg-slate-900 dark:bg-blue-600 text-white rounded-2xl p-3 shadow-2xl border border-white/15 flex items-center justify-between gap-3 transition-all" style="bottom: calc(74px + var(--safe-bottom));">
-      <div class="min-w-0 pl-1">
-        <div id="floatPkgTitle" class="text-xs font-extrabold truncate">Selected Package</div>
-        <div id="floatPkgPrice" class="font-display text-base font-bold text-amber-300 dark:text-white">₹0</div>
+    <!-- FLOATING CHECKOUT BAR (M3 Extended FAB Pill) -->
+    <div id="floatingCheckoutBar" class="hidden absolute left-3 right-3 z-35 bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] rounded-full p-2.5 pl-5 shadow-xl flex items-center justify-between gap-3 transition-all" style="bottom: calc(80px + var(--safe-bottom));">
+      <div class="min-w-0">
+        <div id="floatPkgTitle" class="text-[11px] font-medium truncate opacity-90">Selected Package</div>
+        <div id="floatPkgPrice" class="font-display text-base font-bold">₹0</div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="clearSelectedPkgBtn" title="Clear Selection" class="tap-scale w-9 h-9 rounded-xl bg-white/15 text-white font-extrabold text-xs grid place-items-center">✕</button>
-        <button type="button" id="continueBtn" class="tap-scale px-3.5 py-2.5 rounded-xl bg-white text-slate-950 font-extrabold text-xs tracking-wide shadow">
+        <button type="button" id="clearSelectedPkgBtn" title="Clear Selection" class="tap-scale w-9 h-9 rounded-full bg-white/20 dark:bg-black/15 font-bold text-xs grid place-items-center">✕</button>
+        <button type="button" id="continueBtn" class="tap-scale px-4 h-10 rounded-full bg-white dark:bg-[#041e49] text-[#0b57d0] dark:text-[#d3e3fd] font-medium text-xs tracking-wide shadow-sm">
           CONTINUE →
         </button>
       </div>
@@ -973,20 +1105,20 @@
     <!-- =========================================================
          TAB 2: ORDERS & RECEIPTS SCREEN
          ========================================================= -->
-    <section id="tabOrders" class="hidden app-scroll-area px-4 pt-4 space-y-3.5 tab-view">
+    <section id="tabOrders" class="hidden app-scroll-area px-4 pt-3 space-y-3.5 tab-view">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="font-display text-lg font-bold text-appText">My Orders &amp; Receipts</h2>
           <p id="subOrdersCountLabel" class="text-[11px] text-appMuted">0 Saved Orders on This Device</p>
         </div>
-        <span id="ordersCountBadge" class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-extrabold">0 TOTAL</span>
+        <span id="ordersCountBadge" class="px-3 py-1 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-[10px] font-bold">0 TOTAL</span>
       </div>
 
       <!-- Instant Order Filter Input -->
       <div class="relative">
         <input id="ordersSearchInput" type="search" autocomplete="off" placeholder="Search by Order Ref, Player ID, Package or UTR..."
-          class="w-full h-10 pl-9 pr-4 rounded-2xl bg-appSurface border border-appBorder focus:border-blue-500 outline-none text-xs font-semibold text-appText">
-        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-appMuted">🔍</span>
+          class="w-full h-12 pl-10 pr-4 rounded-full bg-appSurface border border-appBorder text-xs font-medium text-appText">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-appMuted">🔍</span>
       </div>
 
       <div id="ordersHistoryContainer" class="space-y-3"></div>
@@ -996,28 +1128,28 @@
          TAB 3: DJ AI CONCIERGE (EMBEDDED CHAT TAB)
          ========================================================= -->
     <section id="tabAi" class="hidden flex-1 flex flex-col min-h-0 overflow-hidden tab-view">
-      <div class="px-4 py-2 bg-blue-600/10 dark:bg-blue-500/10 border-b border-appBorder flex items-center justify-between gap-2 shrink-0">
-        <span id="aiTabLiveStatusText" class="text-[10px] font-bold text-appText truncate">DJ AI Concierge • Live Sync</span>
-        <button type="button" id="aiTabClearBtn" class="text-[10px] font-extrabold text-blue-600 dark:text-blue-400 shrink-0">RESET</button>
+      <div class="px-4 py-2 bg-[#d3e3fd]/60 dark:bg-[#0842a0]/30 border-b border-appBorder flex items-center justify-between gap-2 shrink-0">
+        <span id="aiTabLiveStatusText" class="text-[11px] font-medium text-[#041e49] dark:text-[#d3e3fd] truncate">DJ AI Concierge • Live Sync</span>
+        <button type="button" id="aiTabClearBtn" class="text-[10.5px] font-bold text-[#0b57d0] dark:text-[#a8c7fa] shrink-0">RESET</button>
       </div>
 
       <div id="aiTabMessagesWrap" class="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3 no-scrollbar">
         <div id="aiTabMessages" class="space-y-3"></div>
       </div>
 
-      <div class="bg-appSurface border-t border-appBorder pt-2 px-3 shrink-0" style="padding-bottom: calc(74px + var(--safe-bottom));">
+      <div class="bg-appSurface border-t border-appBorder pt-2.5 px-3 shrink-0" style="padding-bottom: calc(80px + var(--safe-bottom));">
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 ai-chips-bar">
-          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Access code kaise aur kahan se milega?">How to Get Code?</button>
-          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Mera current portal status aur next step kya hai?">Mera Next Step</button>
-          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Promo coupon code kaise apply hota hai?">Promo Code Help</button>
-          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Prime aur Prime Plus membership details batao">Prime Membership</button>
-          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Royale Pass 1-100 aur Elite Pass Plus ke prices kya hain?">Royale Pass Info</button>
-          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="All UC packages aur prices dikhao">UC Price List</button>
+          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Access code kaise aur kahan se milega?">How to Get Code?</button>
+          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Mera current portal status aur next step kya hai?">Mera Next Step</button>
+          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Promo coupon code kaise apply hota hai?">Promo Code Help</button>
+          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Prime aur Prime Plus membership details batao">Prime Membership</button>
+          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Royale Pass 1-100 aur Elite Pass Plus ke prices kya hain?">Royale Pass Info</button>
+          <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="All UC packages aur prices dikhao">UC Price List</button>
         </div>
         <form id="aiTabForm" class="flex gap-2 pb-1">
           <input type="text" id="aiTabInput" placeholder="Apna sawal poochhein ya official access code enter karein..." autocomplete="off"
-            class="flex-1 h-11 px-3.5 rounded-2xl bg-appBg border border-appBorder outline-none text-xs font-semibold text-appText">
-          <button type="submit" class="tap-scale px-4 h-11 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white font-extrabold text-xs">SEND</button>
+            class="flex-1 h-12 px-4 rounded-full bg-appBg border border-appBorder outline-none text-xs font-medium text-appText">
+          <button type="submit" class="tap-scale px-5 h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] font-medium text-xs">SEND</button>
         </form>
       </div>
     </section>
@@ -1025,58 +1157,58 @@
     <!-- =========================================================
          TAB 4: ACCOUNT & ADVANCED SETTINGS HUB
          ========================================================= -->
-    <section id="tabAccount" class="hidden app-scroll-area px-4 pt-4 space-y-4 tab-view">
-      <!-- Profile Summary Card -->
-      <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg border border-white/10">
+    <section id="tabAccount" class="hidden app-scroll-area px-4 pt-3 space-y-4 tab-view">
+      <!-- Profile Summary Card (M3 Primary Container) -->
+      <div class="rounded-3xl p-5 bg-[#0b57d0] dark:bg-[#0842a0] text-white shadow-sm">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-xl">🛡️</div>
+            <div class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center text-xl">🛡️</div>
             <div>
               <h3 id="accTierTitle" class="font-display text-base font-bold">DJ SHOP Verified Member</h3>
-              <p id="accTierSub" class="text-[11px] text-slate-300">Session Active • Official Sheet Sync</p>
+              <p id="accTierSub" class="text-[11px] text-white/85">Session Active • Official Sheet Sync</p>
             </div>
           </div>
-          <span id="accStatusPill" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] font-black">ACTIVE</span>
+          <span id="accStatusPill" class="px-2.5 py-1 rounded-full bg-white/20 text-white text-[9px] font-bold">ACTIVE</span>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="rounded-2xl bg-white/10 p-2.5">
+          <div class="rounded-2xl bg-white/15 p-2.5">
             <div id="accStatOrders" class="font-display text-base font-bold">0</div>
-            <div class="text-[9px] text-slate-300 font-bold uppercase">Orders</div>
+            <div class="text-[9px] text-white/80 font-medium uppercase">Orders</div>
           </div>
-          <div class="rounded-2xl bg-white/10 p-2.5">
+          <div class="rounded-2xl bg-white/15 p-2.5">
             <div id="accStatIds" class="font-display text-base font-bold">0</div>
-            <div class="text-[9px] text-slate-300 font-bold uppercase">Saved IDs</div>
+            <div class="text-[9px] text-white/80 font-medium uppercase">Saved IDs</div>
           </div>
-          <div class="rounded-2xl bg-white/10 p-2.5">
+          <div class="rounded-2xl bg-white/15 p-2.5">
             <div id="accStatTier" class="font-display text-sm font-bold pt-0.5">STANDARD</div>
-            <div class="text-[9px] text-slate-300 font-bold uppercase">Tier</div>
+            <div class="text-[9px] text-white/80 font-medium uppercase">Tier</div>
           </div>
         </div>
       </div>
 
       <!-- Verified Access Code Card -->
-      <div class="bg-appSurface border border-appBorder rounded-2xl p-4 space-y-3">
+      <div class="bg-appSurface border border-appBorder rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-appMuted">🔑 Verified Access Code</span>
+          <span class="text-[10.5px] font-bold uppercase tracking-wider text-appMuted">🔑 Verified Access Code</span>
           <div class="flex gap-1.5">
-            <button type="button" id="toggleCodeVisBtn" class="px-2.5 py-1 rounded-lg bg-appBg border border-appBorder text-[10px] font-extrabold text-appText">SHOW</button>
-            <button type="button" id="copyCodeBtn" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[10px] font-extrabold">COPY</button>
+            <button type="button" id="toggleCodeVisBtn" class="px-3 py-1 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-[10px] font-medium text-appText">SHOW</button>
+            <button type="button" id="copyCodeBtn" class="px-3 py-1 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] text-[10px] font-medium">COPY</button>
           </div>
         </div>
-        <div id="profileCodeDisplay" class="font-display text-base font-bold tracking-wider text-appText bg-appBg px-3.5 py-2.5 rounded-xl border border-dashed border-appBorder">••••••••</div>
+        <div id="profileCodeDisplay" class="font-display text-base font-bold tracking-wider text-appText bg-appBg px-4 py-2.5 rounded-xl border border-dashed border-appBorder">••••••••</div>
       </div>
 
       <!-- Quick Features Launcher -->
       <div class="space-y-1.5">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-appMuted px-1">PORTAL TOOLS</div>
-        <div class="bg-appSurface border border-appBorder rounded-2xl divide-y divide-appBorder overflow-hidden">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-appMuted px-2">PORTAL TOOLS</div>
+        <div class="bg-appSurface border border-appBorder rounded-3xl divide-y divide-appBorder overflow-hidden shadow-sm">
           <button type="button" id="accOpenSavedIdsBtn" class="w-full p-3.5 flex items-center justify-between text-left tap-scale">
             <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base">🎮</span>
+              <span class="w-9 h-9 rounded-full bg-[#146c2e]/10 text-[#146c2e] dark:text-emerald-400 flex items-center justify-center text-base">🎮</span>
               <div>
-                <div class="text-xs font-extrabold text-appText">Saved BGMI Player IDs</div>
-                <div class="text-[10px] text-appMuted">Save &amp; 1-tap auto-fill your IDs</div>
+                <div class="text-xs font-bold text-appText">Saved BGMI Player IDs</div>
+                <div class="text-[10.5px] text-appMuted">Save &amp; 1-tap auto-fill your IDs</div>
               </div>
             </div>
             <span class="text-appMuted font-bold">→</span>
@@ -1084,10 +1216,10 @@
 
           <button type="button" id="accOpenPromoVaultBtn" class="w-full p-3.5 flex items-center justify-between text-left tap-scale">
             <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center text-base">🎟️</span>
+              <span class="w-9 h-9 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] flex items-center justify-center text-base">🎟️</span>
               <div>
-                <div class="text-xs font-extrabold text-appText">Promo Vault &amp; Discounts</div>
-                <div class="text-[10px] text-appMuted">Coupon format (promo₹55) &amp; active deals</div>
+                <div class="text-xs font-bold text-appText">Promo Vault &amp; Discounts</div>
+                <div class="text-[10.5px] text-appMuted">Coupon format (promo₹55) &amp; active deals</div>
               </div>
             </div>
             <span class="text-appMuted font-bold">→</span>
@@ -1095,10 +1227,10 @@
 
           <button type="button" id="accOpenAiSupportBtn" class="w-full p-3.5 flex items-center justify-between text-left tap-scale">
             <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base">🤖</span>
+              <span class="w-9 h-9 rounded-full bg-[#c2e7ff] dark:bg-[#004a77] text-[#001d35] dark:text-[#c2e7ff] flex items-center justify-center text-base">🤖</span>
               <div>
-                <div class="text-xs font-extrabold text-appText">24/7 DJ AI Concierge Desk</div>
-                <div class="text-[10px] text-appMuted">Live order guidance &amp; UTR verification help</div>
+                <div class="text-xs font-bold text-appText">24/7 DJ AI Concierge Desk</div>
+                <div class="text-[10.5px] text-appMuted">Live order guidance &amp; UTR verification help</div>
               </div>
             </div>
             <span class="text-appMuted font-bold">→</span>
@@ -1108,181 +1240,78 @@
 
       <!-- ADVANCED APP SETTINGS SECTION -->
       <div class="space-y-1.5">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-appMuted px-1">APPEARANCE &amp; THEME SETTINGS</div>
-        <div class="bg-appSurface border border-appBorder rounded-2xl divide-y divide-appBorder overflow-hidden">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-appMuted px-2">APPEARANCE &amp; THEME SETTINGS</div>
+        <div class="bg-appSurface border border-appBorder rounded-3xl divide-y divide-appBorder overflow-hidden shadow-sm">
           <!-- Dark Mode Toggle -->
           <div class="p-3.5 flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-base">🌙</span>
+              <span class="w-9 h-9 rounded-full bg-[#e9eef6] dark:bg-[#333537] flex items-center justify-center text-base">🌙</span>
               <div>
-                <div class="text-xs font-extrabold text-appText">Dark Mode</div>
-                <div class="text-[10px] text-appMuted">Eye-friendly dark theme for night browsing</div>
+                <div class="text-xs font-bold text-appText">Dark Mode</div>
+                <div class="text-[10.5px] text-appMuted">Eye-friendly dark theme for night browsing</div>
               </div>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" id="darkModeToggle" class="sr-only peer">
-              <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div class="w-11 h-6 bg-[#e0e3e7] dark:bg-[#333537] rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0b57d0]"></div>
             </label>
-          </div>
-
-          <!-- Accent Color Picker -->
-          <div class="p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base">🎨</span>
-                <div>
-                  <div class="text-xs font-extrabold text-appText">App Accent Color</div>
-                  <div class="text-[10px] text-appMuted">Customize buttons &amp; highlights</div>
-                </div>
-              </div>
-              <span id="accentLabelBadge" class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-appBg text-appMuted">Royal Navy</span>
-            </div>
-            <div class="grid grid-cols-4 gap-2 pt-0.5" id="accentPickerRow">
-              <button type="button" data-set-accent="navy" class="accent-opt tap-scale py-2 rounded-xl border-2 border-blue-600 bg-[#0b2c59] text-white text-[10px] font-extrabold">Navy</button>
-              <button type="button" data-set-accent="indigo" class="accent-opt tap-scale py-2 rounded-xl border border-appBorder bg-indigo-600 text-white text-[10px] font-extrabold">Indigo</button>
-              <button type="button" data-set-accent="emerald" class="accent-opt tap-scale py-2 rounded-xl border border-appBorder bg-emerald-600 text-white text-[10px] font-extrabold">Emerald</button>
-              <button type="button" data-set-accent="crimson" class="accent-opt tap-scale py-2 rounded-xl border border-appBorder bg-rose-600 text-white text-[10px] font-extrabold">Crimson</button>
-            </div>
-          </div>
-
-          <!-- Compact Package Grid Toggle -->
-          <div class="p-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-base">📐</span>
-              <div>
-                <div class="text-xs font-extrabold text-appText">Compact Package Cards</div>
-                <div class="text-[10px] text-appMuted">Fit more UC packages on screen</div>
-              </div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="compactGridToggle" class="sr-only peer">
-              <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <!-- INTERACTION & CONVENIENCE SETTINGS -->
-      <div class="space-y-1.5">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-appMuted px-1">EXPERIENCE &amp; PREFERENCES</div>
-        <div class="bg-appSurface border border-appBorder rounded-2xl divide-y divide-appBorder overflow-hidden">
-          <!-- Haptic Feedback Toggle -->
-          <div class="p-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-base">📳</span>
-              <div>
-                <div class="text-xs font-extrabold text-appText">Haptic Tap Vibration</div>
-                <div class="text-[10px] text-appMuted">Subtle tactile vibration on taps &amp; success</div>
-              </div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="hapticToggle" class="sr-only peer" checked>
-              <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-            </label>
-          </div>
-
-          <!-- UI Sound Effects Toggle -->
-          <div class="p-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center text-base">🔊</span>
-              <div>
-                <div class="text-xs font-extrabold text-appText">UI Sound Effects</div>
-                <div class="text-[10px] text-appMuted">Soft audio chime on selection &amp; order submit</div>
-              </div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="soundToggle" class="sr-only peer" checked>
-              <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-            </label>
-          </div>
-
-          <!-- Auto-Fill Last Player ID Toggle -->
-          <div class="p-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center text-base">⚡</span>
-              <div>
-                <div class="text-xs font-extrabold text-appText">Auto-Fill Primary BGMI ID</div>
-                <div class="text-[10px] text-appMuted">Automatically fill saved ID on login</div>
-              </div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="autoFillIdToggle" class="sr-only peer" checked>
-              <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-            </label>
-          </div>
-
-          <!-- Default Launch Category Selector -->
-          <div class="p-3.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center text-base shrink-0">🚀</span>
-              <div class="min-w-0">
-                <div class="text-xs font-extrabold text-appText">Default Store View</div>
-                <div class="text-[10px] text-appMuted truncate">Screen shown right after login</div>
-              </div>
-            </div>
-            <select id="defaultCatSelect" class="h-9 px-2.5 rounded-xl bg-appBg border border-appBorder text-[11px] font-extrabold text-appText outline-none shrink-0">
-              <option value="menu">Category Hub</option>
-              <option value="rp">Royale Pass</option>
-              <option value="prime">Prime Plans</option>
-              <option value="uc">Direct UC</option>
-            </select>
           </div>
         </div>
       </div>
 
       <!-- DATA & STORAGE MANAGEMENT -->
       <div class="space-y-1.5">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-appMuted px-1">DATA, BACKUP &amp; PRIVACY</div>
-        <div class="bg-appSurface border border-appBorder rounded-2xl divide-y divide-appBorder overflow-hidden">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-appMuted px-2">DATA, BACKUP &amp; PRIVACY</div>
+        <div class="bg-appSurface border border-appBorder rounded-3xl divide-y divide-appBorder overflow-hidden shadow-sm">
           <button type="button" id="exportReceiptsBtn" class="w-full p-3.5 flex items-center justify-between text-left tap-scale">
             <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base">📥</span>
+              <span class="w-9 h-9 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] flex items-center justify-center text-base">📥</span>
               <div>
-                <div class="text-xs font-extrabold text-appText">Copy Order Receipts Backup</div>
-                <div class="text-[10px] text-appMuted">Copy all saved order receipts to clipboard</div>
+                <div class="text-xs font-bold text-appText">Copy Order Receipts Backup</div>
+                <div class="text-[10.5px] text-appMuted">Copy all saved order receipts to clipboard</div>
               </div>
             </div>
-            <span class="text-[10px] font-extrabold text-blue-600 dark:text-blue-400">COPY</span>
+            <span class="text-[10.5px] font-bold text-[#0b57d0] dark:text-[#a8c7fa]">COPY</span>
           </button>
 
           <button type="button" id="refreshLiveSheetBtn" class="w-full p-3.5 flex items-center justify-between text-left tap-scale">
             <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base">🔄</span>
+              <span class="w-9 h-9 rounded-full bg-[#146c2e]/10 flex items-center justify-center text-base">🔄</span>
               <div>
-                <div class="text-xs font-extrabold text-appText">Sync Live Store QR, Ads &amp; Data</div>
-                <div class="text-[10px] text-appMuted">Force refresh latest Google Sheet QR &amp; banners</div>
+                <div class="text-xs font-bold text-appText">Sync Live Store QR, Ads &amp; Data</div>
+                <div class="text-[10.5px] text-appMuted">Force refresh latest Google Sheet QR &amp; banners</div>
               </div>
             </div>
-            <span class="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400">SYNC</span>
+            <span class="text-[10.5px] font-bold text-[#146c2e] dark:text-emerald-400">SYNC</span>
           </button>
 
           <button type="button" id="clearLocalDataBtn" class="w-full p-3.5 flex items-center justify-between text-left tap-scale">
             <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-base">🧹</span>
+              <span class="w-9 h-9 rounded-full bg-rose-500/10 flex items-center justify-center text-base">🧹</span>
               <div>
-                <div class="text-xs font-extrabold text-appText">Clear Local Order History</div>
-                <div class="text-[10px] text-appMuted">Remove locally cached order receipts</div>
+                <div class="text-xs font-bold text-appText">Clear Local Order History</div>
+                <div class="text-[10.5px] text-appMuted">Remove locally cached order receipts</div>
               </div>
             </div>
-            <span class="text-[10px] font-extrabold text-rose-500">CLEAR</span>
+            <span class="text-[10.5px] font-bold text-[#b3261e] dark:text-rose-400">CLEAR</span>
           </button>
         </div>
       </div>
 
       <!-- Security Note & Logout -->
-      <div class="text-[10.5px] text-appMuted bg-appSurface border border-appBorder rounded-2xl p-3.5 leading-relaxed">
+      <div class="text-[11px] text-appMuted bg-appSurface border border-appBorder rounded-2xl p-3.5 leading-relaxed">
         🔒 100% Safe Top-Up: DJ SHOP kabhi bhi aapka BGMI login password, email, OTP, ya UPI PIN nahi maangta.
       </div>
 
-      <button type="button" id="profileLogoutBtn" class="tap-scale w-full py-3.5 rounded-2xl bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-400 font-extrabold text-xs tracking-wider uppercase">
-        LOGOUT FROM PORTAL
+      <button type="button" id="profileLogoutBtn" class="tap-scale w-full h-12 rounded-full bg-[#b3261e]/10 border border-[#b3261e]/25 text-[#b3261e] dark:text-rose-400 font-medium text-xs tracking-wider">
+        Logout
       </button>
     </section>
 
     <!-- NATIVE BOTTOM NAVIGATION DOCK -->
     <nav class="app-bottom-dock" aria-label="Primary App Navigation">
       <button type="button" class="dock-tab active" data-nav-tab="tabHome">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
         </svg>
         <span>Store</span>
@@ -1290,21 +1319,21 @@
 
       <button type="button" class="dock-tab" data-nav-tab="tabOrders">
         <span id="dockOrdersBadge" class="dock-badge hidden">0</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
         </svg>
         <span>Orders</span>
       </button>
 
       <button type="button" class="dock-tab" data-nav-tab="tabAi">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
         </svg>
         <span>DJ AI</span>
       </button>
 
       <button type="button" class="dock-tab" data-nav-tab="tabAccount">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
         </svg>
         <span>Account</span>
@@ -1317,103 +1346,102 @@
        ========================================================= -->
   <div id="checkoutOverlay" class="fullscreen-overlay hidden">
     <div style="padding-top: calc(12px + var(--safe-top));" class="px-4 pb-3 bg-appSurface border-b border-appBorder flex items-center justify-between shrink-0">
-      <button type="button" id="backFromCheckoutBtn" class="tap-scale flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-appBg border border-appBorder text-xs font-extrabold text-appText">
+      <button type="button" id="backFromCheckoutBtn" class="tap-scale flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-xs font-medium text-appText">
         <span>←</span>
         <span>Change</span>
       </button>
       <span class="font-display text-sm font-bold text-appText">Payment Details</span>
-      <span class="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-extrabold">STEP 2</span>
+      <span class="px-3 py-1 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-[10px] font-bold">STEP 2</span>
     </div>
 
     <div class="flex-1 overflow-y-auto px-4 pt-4 space-y-4 no-scrollbar" style="padding-bottom: calc(28px + var(--safe-bottom));">
       <!-- Order Summary Ticket -->
-      <div class="bg-appSurface border border-appBorder rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+      <div class="bg-appSurface border border-appBorder rounded-3xl p-4 flex items-center justify-between gap-3 shadow-sm">
         <div class="min-w-0">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Selected Package</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#0b57d0] dark:text-[#a8c7fa]">Selected Package</span>
           <h3 id="chosenPackage" class="font-display text-sm font-bold text-appText truncate mt-0.5">Selected package</h3>
-          <p id="chosenPlayerId" class="text-xs font-semibold text-appMuted mt-0.5">Player ID: -</p>
+          <p id="chosenPlayerId" class="text-xs font-medium text-appMuted mt-0.5">Player ID: -</p>
         </div>
         <div class="text-right shrink-0">
           <span id="chosenOriginalPrice" class="hidden text-xs line-through text-appMuted block">₹0</span>
           <strong id="chosenPrice" class="font-display text-xl font-bold text-appText block">₹0</strong>
-          <span id="chosenDiscountTag" class="hidden inline-block mt-0.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-extrabold">-₹0 OFF</span>
+          <span id="chosenDiscountTag" class="hidden inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[9px] font-bold">-₹0 OFF</span>
         </div>
       </div>
 
-      <!-- Promo / Coupon Code Box (Live Google Sheet Verified) -->
-      <div class="bg-appSurface border border-dashed border-blue-500/40 rounded-2xl p-3.5">
+      <!-- Promo / Coupon Code Box -->
+      <div class="bg-appSurface border border-dashed border-[#0b57d0]/40 rounded-3xl p-4">
         <div class="flex items-center justify-between mb-2">
-          <label for="promoCodeInput" class="text-[10px] font-extrabold uppercase tracking-wider text-appText">🎟️ PROMO / COUPON CODE (OPTIONAL)</label>
-          <button type="button" id="insertRupeeBtn" class="px-2.5 py-1 rounded-lg bg-appBg border border-appBorder text-[10px] font-extrabold text-appText">Insert ₹</button>
+          <label for="promoCodeInput" class="text-[10.5px] font-bold uppercase tracking-wider text-appText">🎟️ PROMO / COUPON CODE (OPTIONAL)</label>
+          <button type="button" id="insertRupeeBtn" class="px-3 py-1 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-[10px] font-medium text-appText">Insert ₹</button>
         </div>
         <div id="promoInputRow" class="flex gap-2">
           <input type="text" id="promoCodeInput" autocomplete="off" spellcheck="false" placeholder="e.g. promo₹55"
-            class="flex-1 h-10 px-3 rounded-xl bg-appBg border border-appBorder outline-none text-xs font-bold text-appText">
-          <button type="button" id="applyPromoBtn" class="tap-scale px-4 h-10 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-xs font-extrabold">APPLY</button>
+            class="flex-1 h-12 px-3.5 rounded-xl bg-appSurface border border-appBorder outline-none text-xs font-medium text-appText">
+          <button type="button" id="applyPromoBtn" class="tap-scale px-5 h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] text-xs font-medium">APPLY</button>
         </div>
-        <div id="promoAppliedBanner" class="hidden flex items-center justify-between bg-emerald-500/15 border border-emerald-500/30 rounded-xl px-3 py-2">
-          <span id="promoAppliedText" class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">✓ PROMO APPLIED</span>
-          <button type="button" id="removePromoBtn" class="text-[10px] font-extrabold text-red-500 uppercase">REMOVE</button>
+        <div id="promoAppliedBanner" class="hidden flex items-center justify-between bg-[#146c2e]/12 border border-[#146c2e]/30 rounded-2xl px-3.5 py-2.5">
+          <span id="promoAppliedText" class="text-xs font-bold text-[#146c2e] dark:text-emerald-300">✓ PROMO APPLIED</span>
+          <button type="button" id="removePromoBtn" class="text-[10px] font-bold text-[#b3261e] uppercase">REMOVE</button>
         </div>
-        <div id="promoAlert" class="hidden mt-2 text-[11px] font-semibold"></div>
+        <div id="promoAlert" class="hidden mt-2 text-[11px] font-medium"></div>
       </div>
 
-      <!-- Official Payment QR Card (Connected Live to Google Sheet) -->
+      <!-- Official Payment QR Card -->
       <div class="bg-appSurface border border-appBorder rounded-3xl p-4 text-center shadow-sm">
         <div class="flex items-center justify-center gap-1.5 mb-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-appBg text-[10px] font-extrabold uppercase tracking-wider text-appMuted">
-            <span id="liveQrStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-appBg text-[10px] font-bold uppercase tracking-wider text-appMuted">
+            <span id="liveQrStatusDot" class="w-1.5 h-1.5 rounded-full bg-[#146c2e] animate-pulse"></span>
             <span id="liveQrBadgeText">SCAN THE OFFICIAL PAYMENT QR</span>
           </span>
-          <button type="button" id="refreshQrBtn" title="Refresh QR from Google Sheet" class="tap-scale w-7 h-7 rounded-full bg-appBg border border-appBorder text-[11px] font-extrabold text-appText grid place-items-center">🔄</button>
+          <button type="button" id="refreshQrBtn" title="Refresh QR from Google Sheet" class="tap-scale w-8 h-8 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-[11px] font-bold text-appText grid place-items-center">🔄</button>
         </div>
 
-        <div class="bg-white p-3 rounded-2xl inline-block border border-slate-200 shadow-sm relative">
+        <div class="bg-white p-3 rounded-2xl inline-block border border-[#e0e3e7] shadow-sm relative">
           <div id="liveQrSkeleton" class="hidden w-48 h-48 rounded-xl skel-shimmer"></div>
           <img id="livePaymentQrImg" src="https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee" alt="Official Payment QR" class="w-48 h-48 object-contain">
         </div>
 
-        <!-- Optional UPI ID Chip if uploaded in Google Sheet -->
-        <div id="liveUpiIdWrap" class="hidden mt-2.5 flex items-center justify-center gap-2">
-          <span id="liveUpiIdText" class="px-3 py-1 rounded-xl bg-appBg border border-appBorder text-[11px] font-extrabold text-appText">upi@bank</span>
-          <button type="button" id="copyLiveUpiBtn" class="tap-scale px-2.5 py-1 rounded-xl bg-blue-600 text-white text-[10px] font-extrabold">COPY UPI</button>
+        <div id="liveUpiIdWrap" class="hidden mt-3 flex items-center justify-center gap-2">
+          <span id="liveUpiIdText" class="px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[11px] font-medium text-appText">upi@bank</span>
+          <button type="button" id="copyLiveUpiBtn" class="tap-scale px-3 py-1.5 rounded-full bg-[#0b57d0] text-white text-[10px] font-medium">COPY UPI</button>
         </div>
 
-        <p id="liveQrNoteText" class="hidden text-[10.5px] font-bold text-blue-600 dark:text-blue-400 mt-2"></p>
+        <p id="liveQrNoteText" class="hidden text-[10.5px] font-medium text-[#0b57d0] dark:text-[#a8c7fa] mt-2"></p>
         <p id="qrPayHintText" class="text-[11px] text-appMuted mt-2.5 leading-relaxed">Scan and pay the exact amount shown above. Never share your UPI PIN or OTP.</p>
       </div>
 
       <!-- 12-Digit UTR Input -->
-      <div class="bg-appSurface border border-appBorder rounded-2xl p-4 space-y-2">
+      <div class="bg-appSurface border border-appBorder rounded-3xl p-4 space-y-2.5 shadow-sm">
         <div class="flex items-center justify-between">
-          <label for="utrInput" class="text-[11px] font-extrabold uppercase tracking-wider text-appText">UPI Transaction ID / 12-Digit UTR <span class="text-red-500">*</span></label>
+          <label for="utrInput" class="text-[11px] font-bold uppercase tracking-wider text-appText">UPI Transaction ID / 12-Digit UTR <span class="text-[#b3261e]">*</span></label>
           <div class="flex items-center gap-1.5">
-            <button type="button" id="pasteUtrBtn" class="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-extrabold">PASTE</button>
-            <span id="utrCounter" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-appBg text-appMuted">0 / 12</span>
+            <button type="button" id="pasteUtrBtn" class="px-2.5 py-0.5 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-[10px] font-medium">PASTE</button>
+            <span id="utrCounter" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-appBg text-appMuted">0 / 12</span>
           </div>
         </div>
         <input id="utrInput" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" autocomplete="off"
           placeholder="Enter 12-digit UTR / UPI Ref No. (e.g. 412345678901)"
-          class="w-full h-12 px-3.5 rounded-xl bg-appBg border-2 border-appBorder focus:border-blue-500 outline-none text-sm font-bold tracking-wider text-appText">
-        <p class="text-[10px] text-appMuted">Find the 12-digit UTR / UPI Reference Number in your payment app's transaction history.</p>
+          class="w-full h-12 px-3.5 rounded-xl bg-appSurface border border-appBorder outline-none text-sm font-medium tracking-wider text-appText">
+        <p class="text-[10.5px] text-appMuted">Find the 12-digit UTR / UPI Reference Number in your payment app's transaction history.</p>
       </div>
 
       <!-- Self-Declaration of Payment -->
-      <label id="declarationBox" for="paidCheck" class="flex items-start gap-3 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 cursor-pointer">
-        <input type="checkbox" id="paidCheck" class="mt-0.5 w-5 h-5 accent-emerald-600 rounded shrink-0">
-        <div class="text-[11px] leading-relaxed text-appText">
-          <strong class="block font-extrabold text-emerald-700 dark:text-emerald-300 mb-0.5">Self-Declaration of Payment</strong>
+      <label id="declarationBox" for="paidCheck" class="flex items-start gap-3 p-4 rounded-3xl bg-[#146c2e]/10 border border-[#146c2e]/25 cursor-pointer">
+        <input type="checkbox" id="paidCheck" class="mt-0.5 w-5 h-5 accent-[#146c2e] rounded shrink-0">
+        <div class="text-[11.5px] leading-relaxed text-appText">
+          <strong class="block font-bold text-[#146c2e] dark:text-emerald-300 mb-0.5">Self-Declaration of Payment</strong>
           <span>I hereby declare that I have paid the order amount via the official QR code above and entered a genuine 12-digit UTR reference number.</span>
         </div>
       </label>
 
-      <div id="step2Alert" class="hidden text-xs font-semibold text-red-500 px-1"></div>
+      <div id="step2Alert" class="hidden text-xs font-medium text-[#b3261e] px-1"></div>
 
-      <button type="button" id="submitOrder" disabled class="tap-scale w-full min-h-[54px] py-4 px-5 rounded-2xl bg-gradient-to-r from-[#0b2c59] to-[#123d75] dark:from-blue-600 dark:to-indigo-600 disabled:opacity-40 text-white font-extrabold text-sm tracking-wider uppercase shadow-xl flex items-center justify-center gap-2">
+      <button type="button" id="submitOrder" disabled class="tap-scale w-full h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] disabled:opacity-40 text-white dark:text-[#041e49] font-medium text-sm tracking-wide uppercase shadow-md flex items-center justify-center gap-2">
         <span>SUBMIT ORDER REQUEST</span>
       </button>
 
-      <p class="text-[10px] text-center text-appMuted">Please get parent/guardian approval before making any payment.</p>
+      <p class="text-[10.5px] text-center text-appMuted">Please get parent/guardian approval before making any payment.</p>
     </div>
   </div>
 
@@ -1423,33 +1451,33 @@
   <div id="receiptOverlay" class="fullscreen-overlay hidden">
     <div style="padding-top: calc(12px + var(--safe-top));" class="px-4 pb-3 bg-appSurface border-b border-appBorder flex items-center justify-between shrink-0">
       <span class="font-display text-sm font-bold text-appText">Order Request Status</span>
-      <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold">STEP 3</span>
+      <span class="px-3 py-1 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[10px] font-bold">STEP 3</span>
     </div>
 
     <div class="flex-1 overflow-y-auto px-4 pt-4 space-y-4 no-scrollbar" style="padding-bottom: calc(28px + var(--safe-bottom));">
-      <div id="statusMessage" class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-semibold text-emerald-800 dark:text-emerald-200 leading-relaxed">
+      <div id="statusMessage" class="p-4 rounded-3xl bg-[#146c2e]/10 border border-[#146c2e]/25 text-xs font-medium text-[#146c2e] dark:text-emerald-200 leading-relaxed">
         Your order request has been submitted.
       </div>
 
-      <div class="bg-appSurface border border-appBorder rounded-2xl p-4 space-y-2.5 text-xs shadow-sm">
-        <div class="flex justify-between py-1 border-b border-dashed border-appBorder"><span class="text-appMuted">Order Reference</span><strong id="recOrderId" class="text-appText">-</strong></div>
-        <div class="flex justify-between py-1 border-b border-dashed border-appBorder"><span class="text-appMuted">BGMI Player ID</span><strong id="recPlayerId" class="text-appText">-</strong></div>
-        <div class="flex justify-between py-1 border-b border-dashed border-appBorder"><span class="text-appMuted">Selected Package</span><strong id="recPackage" class="text-appText text-right">-</strong></div>
-        <div id="recDiscountRow" class="hidden flex justify-between py-1 border-b border-dashed border-appBorder"><span class="text-appMuted">Promo Discount</span><strong id="recDiscount" class="text-emerald-500">-</strong></div>
-        <div class="flex justify-between py-1 border-b border-dashed border-appBorder"><span class="text-appMuted">Amount Paid</span><strong id="recAmount" class="text-appText">-</strong></div>
-        <div class="flex justify-between py-1 border-b border-dashed border-appBorder"><span class="text-appMuted">12-Digit UTR / Ref No.</span><strong id="recUtr" class="text-appText">-</strong></div>
-        <div class="flex justify-between py-1"><span class="text-appMuted">Verification Status</span><strong class="text-emerald-600 dark:text-emerald-400">COMPLETE VERIFICATION</strong></div>
+      <div class="bg-appSurface border border-appBorder rounded-3xl p-4 space-y-2.5 text-xs shadow-sm">
+        <div class="flex justify-between py-1.5 border-b border-dashed border-appBorder"><span class="text-appMuted">Order Reference</span><strong id="recOrderId" class="text-appText">-</strong></div>
+        <div class="flex justify-between py-1.5 border-b border-dashed border-appBorder"><span class="text-appMuted">BGMI Player ID</span><strong id="recPlayerId" class="text-appText">-</strong></div>
+        <div class="flex justify-between py-1.5 border-b border-dashed border-appBorder"><span class="text-appMuted">Selected Package</span><strong id="recPackage" class="text-appText text-right">-</strong></div>
+        <div id="recDiscountRow" class="hidden flex justify-between py-1.5 border-b border-dashed border-appBorder"><span class="text-appMuted">Promo Discount</span><strong id="recDiscount" class="text-[#146c2e]">-</strong></div>
+        <div class="flex justify-between py-1.5 border-b border-dashed border-appBorder"><span class="text-appMuted">Amount Paid</span><strong id="recAmount" class="text-appText">-</strong></div>
+        <div class="flex justify-between py-1.5 border-b border-dashed border-appBorder"><span class="text-appMuted">12-Digit UTR / Ref No.</span><strong id="recUtr" class="text-appText">-</strong></div>
+        <div class="flex justify-between py-1.5"><span class="text-appMuted">Verification Status</span><strong class="text-[#146c2e] dark:text-emerald-400">COMPLETE VERIFICATION</strong></div>
       </div>
 
-      <p class="text-[11px] text-appMuted leading-relaxed">
+      <p class="text-[11px] text-appMuted leading-relaxed px-1">
         Take a screenshot of this receipt for reference. UC / Royale Pass / Prime delivery is processed once the store admin verifies the UTR payment.
       </p>
 
       <div class="flex gap-2.5">
-        <button type="button" id="shareReceiptBtn" class="tap-scale flex-1 h-12 rounded-2xl bg-emerald-600 text-white font-extrabold text-xs tracking-wider uppercase shadow">
+        <button type="button" id="shareReceiptBtn" class="tap-scale flex-1 h-12 rounded-full bg-[#146c2e] text-white font-medium text-xs tracking-wide uppercase shadow-sm">
           📤 SHARE / COPY RECEIPT
         </button>
-        <button type="button" id="newOrderBtn" class="tap-scale flex-1 h-12 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white font-extrabold text-xs tracking-wider uppercase shadow-lg">
+        <button type="button" id="newOrderBtn" class="tap-scale flex-1 h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] font-medium text-xs tracking-wide uppercase shadow-sm">
           + NEW ORDER
         </button>
       </div>
@@ -1457,52 +1485,49 @@
   </div>
 
   <!-- =========================================================
-       FULL-SCREEN OVERLAY: DJ AI CONCIERGE (ACCESSIBLE ANYTIME, EVEN ON LOGIN)
+       FULL-SCREEN OVERLAY: DJ AI CONCIERGE
        ========================================================= -->
   <div id="aiFullscreenOverlay" class="fullscreen-overlay hidden" role="dialog" aria-modal="true" aria-label="DJ SHOP AI Support">
     <div class="app-topline"></div>
     <div style="padding-top: calc(10px + var(--safe-top));" class="px-4 pb-3 bg-appSurface border-b border-appBorder flex items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">🤖</div>
+        <div class="w-9 h-9 rounded-full bg-[#0b57d0] text-white flex items-center justify-center shrink-0">🤖</div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h3 id="aiOverlayTitleText" class="font-display text-sm font-bold text-appText truncate">DJ AI Concierge</h3>
-            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[8.5px] font-black">OFFICIAL</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[8.5px] font-bold">OFFICIAL</span>
           </div>
           <p class="text-[10px] text-appMuted truncate">Live Portal Sync • Orders, Royale Pass &amp; Verification</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="aiOverlayClearBtn" class="px-2.5 py-1.5 rounded-xl bg-appBg border border-appBorder text-[10px] font-extrabold text-appText">RESET</button>
-        <button type="button" id="aiOverlayCloseBtn" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-[10px] font-extrabold">← BACK</button>
+        <button type="button" id="aiOverlayClearBtn" class="px-3 py-1.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-[10px] font-medium text-appText">RESET</button>
+        <button type="button" id="aiOverlayCloseBtn" class="px-3.5 py-1.5 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] text-[10px] font-medium">← BACK</button>
       </div>
     </div>
 
-    <!-- Live Website State Strip -->
-    <div class="px-4 py-2 bg-blue-600/10 border-b border-appBorder flex items-center justify-between gap-2 text-[10px] font-bold text-appText shrink-0">
+    <div class="px-4 py-2 bg-[#d3e3fd]/60 dark:bg-[#0842a0]/30 border-b border-appBorder flex items-center justify-between gap-2 text-[10.5px] font-medium text-[#041e49] dark:text-[#d3e3fd] shrink-0">
       <span id="aiOverlayLiveStatusText" class="truncate">Portal Status: Checking...</span>
-      <span id="aiOverlayStepBadge" class="px-2 py-0.5 rounded bg-appSurface border border-appBorder text-[9px] font-black shrink-0">STEP: LOGIN</span>
+      <span id="aiOverlayStepBadge" class="px-2.5 py-0.5 rounded-full bg-appSurface border border-appBorder text-[9px] font-bold shrink-0">STEP: LOGIN</span>
     </div>
 
-    <!-- Messages Scroll Area -->
     <div id="aiOverlayMessagesWrap" class="flex-1 overflow-y-auto px-4 py-3 space-y-3 no-scrollbar">
       <div id="aiOverlayMessages" class="space-y-3"></div>
     </div>
 
-    <!-- Bottom Input Dock -->
-    <div class="bg-appSurface border-t border-appBorder pt-2 px-3 shrink-0" style="padding-bottom: calc(12px + var(--safe-bottom));">
+    <div class="bg-appSurface border-t border-appBorder pt-2.5 px-3 shrink-0" style="padding-bottom: calc(12px + var(--safe-bottom));">
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 ai-chips-bar">
-        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Access code kaise aur kahan se milega?">How to Get Code?</button>
-        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Mera current portal status aur next step kya hai?">Mera Next Step</button>
-        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Promo coupon code kaise apply hota hai?">Promo Code Help</button>
-        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Prime aur Prime Plus membership details batao">Prime Membership</button>
-        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="Royale Pass 1-100 aur Elite Pass Plus ke prices kya hain?">Royale Pass Info</button>
-        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-appBg border border-appBorder text-[10px] font-bold text-appText" data-q="All UC packages aur prices dikhao">UC Price List</button>
+        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Access code kaise aur kahan se milega?">How to Get Code?</button>
+        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Mera current portal status aur next step kya hai?">Mera Next Step</button>
+        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Promo coupon code kaise apply hota hai?">Promo Code Help</button>
+        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Prime aur Prime Plus membership details batao">Prime Membership</button>
+        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="Royale Pass 1-100 aur Elite Pass Plus ke prices kya hain?">Royale Pass Info</button>
+        <button type="button" class="ai-chip shrink-0 px-3 py-1.5 rounded-full bg-[#f8fafd] dark:bg-[#282a2c] border border-appBorder text-[10.5px] font-medium text-appText" data-q="All UC packages aur prices dikhao">UC Price List</button>
       </div>
       <form id="aiOverlayForm" class="flex gap-2">
         <input type="text" id="aiOverlayInput" placeholder="Apna sawal poochhein ya official access code enter karein..." autocomplete="off"
-          class="flex-1 h-11 px-3.5 rounded-2xl bg-appBg border border-appBorder outline-none text-xs font-semibold text-appText">
-        <button type="submit" class="tap-scale px-4 h-11 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white font-extrabold text-xs">SEND</button>
+          class="flex-1 h-12 px-4 rounded-full bg-appBg border border-appBorder outline-none text-xs font-medium text-appText">
+        <button type="submit" class="tap-scale px-5 h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] font-medium text-xs">SEND</button>
       </form>
     </div>
   </div>
@@ -1513,21 +1538,21 @@
   <div id="savedIdsSheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center justify-between mb-3.5">
         <div>
           <h3 class="font-display text-base font-bold text-appText">Saved BGMI Player IDs</h3>
           <p class="text-[11px] text-appMuted">1-Tap Auto-Fill for Quick Top-Up</p>
         </div>
-        <button type="button" id="closeSavedIdsSheetBtn" class="w-8 h-8 rounded-full bg-appBg text-appText font-bold text-xs">✕</button>
+        <button type="button" id="closeSavedIdsSheetBtn" class="w-8 h-8 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText font-bold text-xs">✕</button>
       </div>
 
-      <div class="space-y-2 mb-4 bg-appBg p-3 rounded-2xl border border-appBorder">
+      <div class="space-y-2.5 mb-4 bg-appBg p-3.5 rounded-2xl border border-appBorder">
         <input type="text" id="profileSavedLabelInput" maxlength="24" placeholder="Profile Label (e.g. Main Account / Squad Mate)"
-          class="w-full h-10 px-3 rounded-xl bg-appSurface border border-appBorder text-xs font-semibold text-appText outline-none">
+          class="w-full h-12 px-3.5 rounded-xl bg-appSurface border border-appBorder text-xs font-medium text-appText outline-none">
         <div class="flex gap-2">
           <input type="text" id="profileSavedPidInput" inputmode="numeric" maxlength="15" placeholder="Enter 5–15 digit BGMI ID"
-            class="flex-1 h-10 px-3 rounded-xl bg-appSurface border border-appBorder text-xs font-bold text-appText outline-none">
-          <button type="button" id="saveProfilePidBtn" class="tap-scale px-4 h-10 rounded-xl bg-blue-600 text-white text-xs font-extrabold">SAVE ID</button>
+            class="flex-1 h-12 px-3.5 rounded-xl bg-appSurface border border-appBorder text-xs font-medium text-appText outline-none">
+          <button type="button" id="saveProfilePidBtn" class="tap-scale px-5 h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] text-xs font-medium">SAVE ID</button>
         </div>
       </div>
 
@@ -1541,30 +1566,30 @@
   <div id="promoVaultSheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center justify-between mb-3.5">
         <div>
           <h3 class="font-display text-base font-bold text-appText">🎟️ Promo Vault &amp; Offers</h3>
           <p class="text-[11px] text-appMuted">Live Sheet Verified Coupon System</p>
         </div>
-        <button type="button" id="closePromoVaultBtn" class="w-8 h-8 rounded-full bg-appBg text-appText font-bold text-xs">✕</button>
+        <button type="button" id="closePromoVaultBtn" class="w-8 h-8 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText font-bold text-xs">✕</button>
       </div>
 
       <div class="space-y-2.5 text-xs mb-4">
-        <div class="p-3 rounded-2xl bg-appBg border-l-4 border-l-orange-500">
-          <strong class="block font-extrabold text-appText mb-0.5">Exact Coupon Format: promo₹55 / promo₹60</strong>
+        <div class="p-3.5 rounded-2xl bg-appBg border border-appBorder">
+          <strong class="block font-bold text-appText mb-0.5">Exact Coupon Format: promo₹55 / promo₹60</strong>
           <span class="text-[11px] text-appMuted leading-relaxed">Store Admin dwara issue kiye gaye promo code mein 'promo₹' ke baad likhi hui exact rashi aapke payable amount se turant kam ho jaati hai.</span>
         </div>
-        <div class="p-3 rounded-2xl bg-appBg border-l-4 border-l-blue-500">
-          <strong class="block font-extrabold text-appText mb-0.5">Live Google Sheet Verification</strong>
+        <div class="p-3.5 rounded-2xl bg-appBg border border-appBorder">
+          <strong class="block font-bold text-appText mb-0.5">Live Google Sheet Verification</strong>
           <span class="text-[11px] text-appMuted leading-relaxed">Checkout screen par 'PROMO / COUPON CODE' box mein code enter karke APPLY dabane par system live sheet se verify karta hai.</span>
         </div>
-        <div class="p-3 rounded-2xl bg-appBg border-l-4 border-l-emerald-500">
-          <strong class="block font-extrabold text-appText mb-0.5">Best Value Highlight Deals</strong>
+        <div class="p-3.5 rounded-2xl bg-appBg border border-appBorder">
+          <strong class="block font-bold text-appText mb-0.5">Best Value Highlight Deals</strong>
           <span class="text-[11px] text-appMuted leading-relaxed">BGMI Prime 1M (₹59 vs ₹89 MRP), Prime Plus 1M (₹299 vs ₹499 MRP), aur Royale Pass 1–100 (₹550) bina coupon ke bhi discounted rates par available hain.</span>
         </div>
       </div>
 
-      <button type="button" id="promoGoStoreBtn" class="tap-scale w-full h-12 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white font-extrabold text-xs tracking-wider uppercase">
+      <button type="button" id="promoGoStoreBtn" class="tap-scale w-full h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] font-medium text-xs tracking-wide uppercase">
         BROWSE PACKAGES &amp; APPLY PROMO →
       </button>
     </div>
@@ -1576,11 +1601,11 @@
   <div id="howCodeSheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center justify-between mb-3.5">
         <h3 class="font-display text-base font-bold text-appText">Access Code Kaise Milega?</h3>
-        <button type="button" id="closeHowCodeModal" class="w-8 h-8 rounded-full bg-appBg text-appText font-bold text-xs">✕</button>
+        <button type="button" id="closeHowCodeModal" class="w-8 h-8 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText font-bold text-xs">✕</button>
       </div>
-      <div class="p-3.5 rounded-2xl bg-orange-500/10 border border-orange-500/25 border-l-4 border-l-orange-500 text-xs text-appText leading-relaxed mb-3 font-semibold">
+      <div class="p-3.5 rounded-2xl bg-[#d3e3fd]/60 dark:bg-[#0842a0]/30 border border-[#0b57d0]/20 text-xs text-[#041e49] dark:text-[#d3e3fd] leading-relaxed mb-3 font-medium">
         Yeh portal restricted hai. Access Code sirf Store Admin ya Authorized Dealer ke paas hi hota hai — kisi bhi random code se portal nahi khulega.
       </div>
       <ol class="space-y-2 text-xs text-appMuted list-decimal pl-4 mb-4">
@@ -1589,8 +1614,8 @@
         <li><strong class="text-appText">Instant Verification:</strong> Code dalte hi portal live Google Sheet se verify hokar aapke liye unlock ho jayega.</li>
       </ol>
       <div class="flex gap-2">
-        <button type="button" id="howCodeGotItBtn" class="tap-scale flex-1 h-12 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white font-extrabold text-xs">SAMAJH GAYA • ENTER CODE</button>
-        <button type="button" id="howCodeAskAiBtn" class="tap-scale px-4 h-12 rounded-2xl bg-appBg border border-appBorder text-appText font-extrabold text-xs">ASK DJ AI</button>
+        <button type="button" id="howCodeGotItBtn" class="tap-scale flex-1 h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] font-medium text-xs">SAMAJH GAYA • ENTER CODE</button>
+        <button type="button" id="howCodeAskAiBtn" class="tap-scale px-4 h-12 rounded-full bg-[#e9eef6] dark:bg-[#333537] text-appText font-medium text-xs">ASK DJ AI</button>
       </div>
     </div>
   </div>
@@ -1601,14 +1626,14 @@
   <div id="orderConfirmedModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
     <div class="sheet-panel text-center">
       <div class="sheet-handle"></div>
-      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-emerald-500/15 flex items-center justify-center">
-        <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-[#146c2e]/15 flex items-center justify-center">
+        <div class="w-12 h-12 rounded-full bg-[#146c2e] text-white flex items-center justify-center shadow-md">
           <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <polyline class="tick-draw" points="20 6 9 17 4 12"/>
           </svg>
         </div>
       </div>
-      <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black tracking-wider">● ORDER REQUEST CONFIRMED</span>
+      <span class="px-3 py-1 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[10px] font-bold tracking-wider">● ORDER REQUEST CONFIRMED</span>
       <h3 class="font-display text-xl font-bold text-appText mt-2">Order Confirmed!</h3>
       <p class="text-xs text-appMuted mt-1">Your order has been successfully received and queued for instant processing on your BGMI account.</p>
 
@@ -1616,20 +1641,20 @@
         <div class="flex justify-between"><span class="text-appMuted">Order Reference</span><strong id="popOrderId" class="text-appText">-</strong></div>
         <div class="flex justify-between"><span class="text-appMuted">Package</span><strong id="popPackage" class="text-appText text-right">-</strong></div>
         <div class="flex justify-between"><span class="text-appMuted">BGMI Player ID</span><strong id="popPlayerId" class="text-appText">-</strong></div>
-        <div id="popDiscountRow" class="hidden flex justify-between"><span class="text-appMuted">Promo Discount</span><strong id="popDiscount" class="text-emerald-500">-</strong></div>
+        <div id="popDiscountRow" class="hidden flex justify-between"><span class="text-appMuted">Promo Discount</span><strong id="popDiscount" class="text-[#146c2e]">-</strong></div>
         <div class="flex justify-between"><span class="text-appMuted">Amount Paid</span><strong id="popAmount" class="text-appText">-</strong></div>
         <div class="flex justify-between"><span class="text-appMuted">UTR / Ref No.</span><strong id="popUtr" class="text-appText">-</strong></div>
       </div>
 
-      <div class="mt-3 p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-[11px] font-bold text-blue-600 dark:text-blue-400">
+      <div class="mt-3 p-2.5 rounded-2xl bg-[#d3e3fd] dark:bg-[#0842a0] text-[11px] font-medium text-[#041e49] dark:text-[#d3e3fd]">
         ⚡ Estimated Activation: Within 10 Minutes
       </div>
 
       <div class="flex gap-2 mt-4">
-        <button type="button" id="modalShareReceiptBtn" class="tap-scale px-4 h-12 rounded-2xl bg-emerald-600 text-white font-extrabold text-xs tracking-wider uppercase shadow">
+        <button type="button" id="modalShareReceiptBtn" class="tap-scale px-5 h-12 rounded-full bg-[#146c2e] text-white font-medium text-xs tracking-wide uppercase shadow-sm">
           📤 SHARE
         </button>
-        <button type="button" id="closeOrderConfirmedBtn" class="tap-scale flex-1 h-12 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white font-extrabold text-xs tracking-wider uppercase shadow-lg">
+        <button type="button" id="closeOrderConfirmedBtn" class="tap-scale flex-1 h-12 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] font-medium text-xs tracking-wide uppercase shadow-sm">
           VIEW ORDER RECEIPT
         </button>
       </div>
@@ -1644,6 +1669,7 @@ const LIVE_ADS_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1ps6BJcWE
 const LIVE_QR_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1gnIBWo70d4KsviyLGTc6CS7xlErI1QsBOa1vxmo14gk/export?format=csv&gid=0";
 const DEFAULT_FALLBACK_QR_URL = "https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee";
 const LIVE_ADS_REFRESH_INTERVAL_MS = 60000;
+const LOGIN_CODE_WATCH_INTERVAL_MS = 20000;
 const SHEETS_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 const GEMINI_API_KEY = "";
 
@@ -1676,9 +1702,6 @@ const CATEGORY_META = {
   uc: { cardTitle: "Direct UC Top-Up Packages", tagText: "6 PACKAGES", bannerTitle: "⚡ DIRECT UC TOP-UP PACKAGES", bannerSub: "INSTANT DELIVERY" }
 };
 
-/* =========================================================
-   CORE HELPERS (FORMATTING, PRIME CHECK, CLIPBOARD, SPLASH)
-   ========================================================= */
 function isPrimeGoldCode(code) {
   return PRIME_GOLD_CODE_PATTERN.test(String(code || "").trim());
 }
@@ -1718,7 +1741,6 @@ function copyTextSafe(text) {
   document.body.removeChild(ta);
 }
 
-/* Native Splash Screen Auto-Dismiss */
 window.addEventListener("load", () => {
   setTimeout(() => {
     const splash = $("appSplash");
@@ -1727,55 +1749,6 @@ window.addEventListener("load", () => {
       setTimeout(() => splash.remove(), 420);
     }
   }, 450);
-});
-
-/* =========================================================
-   NATIVE HAPTICS, WEB AUDIO SOUNDS & TOAST SYSTEM
-   ========================================================= */
-let audioCtx = null;
-function playAppTone(type = "tap") {
-  if (localStorage.getItem("djshop_sound") === "0") return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    const now = audioCtx.currentTime;
-    if (type === "success") {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.08);
-      osc.frequency.setValueAtTime(783.99, now + 0.16);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-      osc.start(now);
-      osc.stop(now + 0.35);
-    } else {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(620, now);
-      gain.gain.setValueAtTime(0.03, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      osc.start(now);
-      osc.stop(now + 0.05);
-    }
-  } catch {}
-}
-
-function triggerHaptic(pattern = 10) {
-  if (localStorage.getItem("djshop_haptic") === "0") return;
-  if (navigator.vibrate) {
-    try { navigator.vibrate(pattern); } catch {}
-  }
-}
-
-document.addEventListener("click", (e) => {
-  if (e.target.closest("button, label.pkg-card")) {
-    triggerHaptic(8);
-    playAppTone("tap");
-  }
 });
 
 let toastTimer = null;
@@ -1788,18 +1761,15 @@ function showToast(msg, icon = "⚡") {
   toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
 }
 
-/* =========================================================
-   THEME, DARK MODE, ACCENT & PREFERENCES ENGINE
-   ========================================================= */
 function updateThemeColorMeta() {
   const meta = $("metaThemeColor");
   if (!meta) return;
   const isDark = document.body.classList.contains("dark-mode");
   const isPrime = document.body.classList.contains("admin-prime");
   if (isPrime) {
-    meta.setAttribute("content", isDark ? "#0c0904" : "#b45309");
+    meta.setAttribute("content", isDark ? "#131314" : "#b45309");
   } else {
-    meta.setAttribute("content", isDark ? "#060b16" : "#0b2c59");
+    meta.setAttribute("content", isDark ? "#131314" : "#f0f4f9");
   }
 }
 
@@ -1807,85 +1777,18 @@ function applyDarkMode(enable) {
   document.body.classList.toggle("dark-mode", enable);
   document.documentElement.classList.toggle("dark", enable);
   localStorage.setItem("djshop_dark_mode", enable ? "1" : "0");
-  $("darkModeToggle").checked = enable;
+  if ($("darkModeToggle")) $("darkModeToggle").checked = enable;
   updateThemeColorMeta();
-}
-
-const ACCENT_NAMES = {
-  navy: "Royal Navy",
-  indigo: "Cyber Indigo",
-  emerald: "Emerald Pro",
-  crimson: "Crimson Gold"
-};
-
-function applyAccentTheme(accent) {
-  const validAccent = ACCENT_NAMES[accent] ? accent : "navy";
-  document.body.setAttribute("data-accent", validAccent);
-  localStorage.setItem("djshop_accent", validAccent);
-  if ($("accentLabelBadge")) {
-    $("accentLabelBadge").textContent = ACCENT_NAMES[validAccent];
-  }
-  document.querySelectorAll(".accent-opt").forEach(btn => {
-    const isSel = btn.getAttribute("data-set-accent") === validAccent;
-    btn.classList.toggle("border-2", isSel);
-    btn.classList.toggle("border-blue-600", isSel);
-    btn.classList.toggle("ring-2", isSel);
-    btn.classList.toggle("ring-blue-400/50", isSel);
-  });
 }
 
 (function initAppPreferences() {
   applyDarkMode(localStorage.getItem("djshop_dark_mode") === "1");
-  applyAccentTheme(localStorage.getItem("djshop_accent") || "navy");
-
-  const isCompact = localStorage.getItem("djshop_compact") === "1";
-  document.body.classList.toggle("compact-grid", isCompact);
-  if ($("compactGridToggle")) $("compactGridToggle").checked = isCompact;
-
-  if ($("hapticToggle")) $("hapticToggle").checked = localStorage.getItem("djshop_haptic") !== "0";
-  if ($("soundToggle")) $("soundToggle").checked = localStorage.getItem("djshop_sound") !== "0";
-  if ($("autoFillIdToggle")) $("autoFillIdToggle").checked = localStorage.getItem("djshop_autofill_id") !== "0";
-
-  const savedDefaultCat = localStorage.getItem("djshop_default_cat") || "menu";
-  if ($("defaultCatSelect")) $("defaultCatSelect").value = savedDefaultCat;
+  localStorage.removeItem("djshop_accent");
+  document.body.removeAttribute("data-accent");
 })();
 
-$("darkModeToggle").addEventListener("change", e => applyDarkMode(e.target.checked));
+$("darkModeToggle")?.addEventListener("change", e => applyDarkMode(e.target.checked));
 
-document.querySelectorAll(".accent-opt").forEach(btn => {
-  btn.addEventListener("click", () => {
-    applyAccentTheme(btn.getAttribute("data-set-accent"));
-    showToast("Accent theme updated!", "🎨");
-  });
-});
-
-$("compactGridToggle").addEventListener("change", e => {
-  document.body.classList.toggle("compact-grid", e.target.checked);
-  localStorage.setItem("djshop_compact", e.target.checked ? "1" : "0");
-});
-
-$("hapticToggle").addEventListener("change", e => {
-  localStorage.setItem("djshop_haptic", e.target.checked ? "1" : "0");
-  if (e.target.checked) triggerHaptic(15);
-});
-
-$("soundToggle").addEventListener("change", e => {
-  localStorage.setItem("djshop_sound", e.target.checked ? "1" : "0");
-  if (e.target.checked) playAppTone("success");
-});
-
-$("autoFillIdToggle").addEventListener("change", e => {
-  localStorage.setItem("djshop_autofill_id", e.target.checked ? "1" : "0");
-});
-
-$("defaultCatSelect").addEventListener("change", e => {
-  localStorage.setItem("djshop_default_cat", e.target.value);
-  showToast("Default store screen saved!", "🚀");
-});
-
-/* =========================================================
-   STEPPER, NAVIGATION DOCK & BOTTOM SHEET CONTROLS
-   ========================================================= */
 function updateStepperState(stepNum) {
   [1, 2, 3].forEach(num => {
     const el = $(`stepInd${num}`);
@@ -1939,7 +1842,6 @@ document.querySelectorAll(".dock-tab").forEach(btn => {
   });
 });
 
-/* Backdrop & Escape Key Close for All Bottom Sheets */
 document.querySelectorAll(".sheet-backdrop").forEach(sheet => {
   sheet.addEventListener("click", e => {
     if (e.target === sheet) sheet.classList.add("hidden");
@@ -1953,9 +1855,6 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* =========================================================
-   SAVED BGMI PROFILES (USERNAME + NUMERIC ID) & TOP PILL
-   ========================================================= */
 function getSavedPlayerProfiles() {
   try {
     const raw = localStorage.getItem("djshop_saved_pid_list");
@@ -2011,15 +1910,15 @@ function renderSavedPlayerProfiles() {
   list.forEach((entry, index) => {
     const isCurrent = entry.pid === activePid;
     const row = document.createElement("div");
-    row.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 ${isCurrent ? "bg-emerald-500/10 border-emerald-500/40" : "bg-appBg border-appBorder"}`;
+    row.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 ${isCurrent ? "bg-[#146c2e]/10 border-[#146c2e]/30" : "bg-appBg border-appBorder"}`;
 
     const meta = document.createElement("div");
     meta.className = "min-w-0";
     const strongEl = document.createElement("strong");
-    strongEl.className = "block text-xs font-extrabold text-appText truncate";
+    strongEl.className = "block text-xs font-bold text-appText truncate";
     strongEl.textContent = `🎮 ${entry.label || "BGMI Player"} ${isCurrent ? "✓" : ""}`;
     const spanEl = document.createElement("span");
-    spanEl.className = "block text-[11px] font-bold text-appMuted";
+    spanEl.className = "block text-[11px] font-medium text-appMuted";
     spanEl.textContent = `ID: ${entry.pid}`;
     meta.appendChild(strongEl);
     meta.appendChild(spanEl);
@@ -2029,7 +1928,7 @@ function renderSavedPlayerProfiles() {
 
     const useBtn = document.createElement("button");
     useBtn.type = "button";
-    useBtn.className = "tap-scale px-3 py-1.5 rounded-xl bg-blue-600 text-white text-[10px] font-extrabold";
+    useBtn.className = "tap-scale px-3.5 py-1.5 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] text-[10px] font-medium";
     useBtn.textContent = "USE";
     useBtn.addEventListener("click", () => {
       localStorage.setItem("djshop_saved_pid", entry.pid);
@@ -2041,7 +1940,7 @@ function renderSavedPlayerProfiles() {
 
     const delBtn = document.createElement("button");
     delBtn.type = "button";
-    delBtn.className = "tap-scale px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-[10px] font-extrabold";
+    delBtn.className = "tap-scale px-2.5 py-1.5 rounded-full bg-[#b3261e]/15 text-[#b3261e] text-[10px] font-bold";
     delBtn.textContent = "✕";
     delBtn.addEventListener("click", () => {
       const updated = getSavedPlayerProfiles().filter((_, i) => i !== index);
@@ -2126,9 +2025,6 @@ $("pastePlayerIdBtn").addEventListener("click", async () => {
   showToast("Paste your numeric BGMI ID in the box", "📋");
 });
 
-/* =========================================================
-   PROMO VAULT & HOW TO GET CODE SHEETS
-   ========================================================= */
 $("accOpenPromoVaultBtn").addEventListener("click", () => $("promoVaultSheet").classList.remove("hidden"));
 $("closePromoVaultBtn").addEventListener("click", () => $("promoVaultSheet").classList.add("hidden"));
 $("promoGoStoreBtn").addEventListener("click", () => {
@@ -2148,9 +2044,6 @@ $("howCodeAskAiBtn").addEventListener("click", () => {
   handleAiQuestion("Access code kaise aur kahan se milega?");
 });
 
-/* =========================================================
-   CATEGORY NAVIGATION, SEARCH & PACKAGE SELECTION
-   ========================================================= */
 function updateCategoryIndicators() {
   document.querySelectorAll("[data-open-cat]").forEach(btn => {
     const cat = btn.getAttribute("data-open-cat");
@@ -2172,9 +2065,10 @@ function updateCategoryIndicators() {
 function setActiveFilterChip(catKey) {
   document.querySelectorAll("#categoryFilterBar .cat-chip").forEach(chip => {
     const isMatch = chip.getAttribute("data-cat-filter") === catKey;
-    chip.classList.toggle("bg-slate-900", isMatch && catKey !== "vip");
-    chip.classList.toggle("dark:bg-blue-600", isMatch && catKey !== "vip");
-    chip.classList.toggle("text-white", isMatch && catKey !== "vip");
+    chip.classList.toggle("bg-[#c2e7ff]", isMatch && catKey !== "vip");
+    chip.classList.toggle("dark:bg-[#004a77]", isMatch && catKey !== "vip");
+    chip.classList.toggle("text-[#001d35]", isMatch && catKey !== "vip");
+    chip.classList.toggle("dark:text-[#c2e7ff]", isMatch && catKey !== "vip");
     if (!isMatch && catKey !== "vip") {
       chip.classList.add("bg-appSurface", "border", "border-appBorder", "text-appText");
     } else if (isMatch && catKey !== "vip") {
@@ -2233,7 +2127,6 @@ document.querySelectorAll("#categoryFilterBar .cat-chip").forEach(chip => {
 
 $("backToCategoriesBtn").addEventListener("click", showCategoryMenu);
 
-/* Store Live Search */
 $("storeSearchInput").addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
   $("clearStoreSearchBtn").classList.toggle("hidden", !q);
@@ -2326,7 +2219,6 @@ $("playerId").addEventListener("input", e => {
   updateTopProfilePill();
 });
 
-/* Proceed from Store to Full-Screen Payment Step 2 */
 $("continueBtn").addEventListener("click", () => {
   const pid = $("playerId").value.trim();
   if (!selected) {
@@ -2354,9 +2246,6 @@ $("backFromCheckoutBtn").addEventListener("click", () => {
   updateStepperState(1);
 });
 
-/* =========================================================
-   LIVE GOOGLE SHEET PAYMENT QR SCANNER SYNC ENGINE
-   ========================================================= */
 let isQrFetching = false;
 
 function normalizeGoogleDriveImageUrl(rawUrl) {
@@ -2509,7 +2398,6 @@ async function fetchAndSyncLivePaymentQR(showSpinner = false) {
           foundNote = r[idxNote].trim();
         }
 
-        // Smart auto-detection across any column if custom headers or no headers were used
         for (let j = 0; j < r.length; j++) {
           const cell = (r[j] || "").trim();
           if (!cell) continue;
@@ -2569,9 +2457,6 @@ $("copyLiveUpiBtn").addEventListener("click", () => {
   }
 });
 
-/* =========================================================
-   STEP 2: PAYMENT SUMMARY, PROMO VERIFICATION & 12-DIGIT UTR
-   ========================================================= */
 function refreshPaymentSummaryUI() {
   if (!selected) return;
   const pid = $("playerId").value.trim();
@@ -2601,7 +2486,6 @@ function refreshPaymentSummaryUI() {
     $("qrPayHintText").textContent = `Scan and pay the exact amount (${formatINR(basePrice)}) shown above. Never share your UPI PIN or OTP.`;
   }
 
-  // If QR is dynamically generated from Sheet UPI ID, update amount inside QR automatically
   if (currentLiveQrData.isFromSheet && !currentLiveQrData.qrUrl && currentLiveQrData.upiId) {
     applyLiveQrToCheckoutUI();
   }
@@ -2644,7 +2528,7 @@ async function verifyPromoCodeFromSheet(rawInput) {
   }
 
   try {
-    const res = await fetch(LOGIN_CODES_API_URL, { cache: "no-store" });
+    const res = await fetch(`${LOGIN_CODES_API_URL}&t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error("Failed");
     const rows = parseRobustCSV(await res.text());
     const validPromos = new Map();
@@ -2668,14 +2552,14 @@ $("applyPromoBtn").addEventListener("click", async () => {
   const alertEl = $("promoAlert");
   if (!rawCode) {
     alertEl.textContent = "Pehle promo code enter karein (jaise promo₹55).";
-    alertEl.className = "mt-2 text-[11px] font-semibold text-red-500";
+    alertEl.className = "mt-2 text-[11px] font-medium text-[#b3261e]";
     return;
   }
   const btn = $("applyPromoBtn");
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>';
   alertEl.textContent = "Google Sheet se promo code check ho raha hai...";
-  alertEl.className = "mt-2 text-[11px] font-semibold text-blue-500";
+  alertEl.className = "mt-2 text-[11px] font-medium text-[#0b57d0]";
 
   const res = await verifyPromoCodeFromSheet(rawCode);
   btn.disabled = false;
@@ -2684,12 +2568,11 @@ $("applyPromoBtn").addEventListener("click", async () => {
   if (res.valid) {
     appliedPromo = { code: res.code, discount: res.discount };
     alertEl.textContent = `🎉 Promo Code '${res.code}' applied! ${formatINR(res.discount)} discount mila.`;
-    alertEl.className = "mt-2 text-[11px] font-semibold text-emerald-500";
+    alertEl.className = "mt-2 text-[11px] font-medium text-[#146c2e]";
     refreshPaymentSummaryUI();
-    playAppTone("success");
   } else {
     alertEl.textContent = res.reason;
-    alertEl.className = "mt-2 text-[11px] font-semibold text-red-500";
+    alertEl.className = "mt-2 text-[11px] font-medium text-[#b3261e]";
   }
 });
 
@@ -2741,7 +2624,6 @@ $("paidCheck").addEventListener("change", () => {
   updateSubmitButtonState();
 });
 
-/* Order History & Receipt Helpers */
 function getSavedOrderHistory() {
   try {
     const raw = localStorage.getItem("djshop_order_history");
@@ -2818,7 +2700,6 @@ function openOrderConfirmedModal(order, formattedAmount) {
   $("orderConfirmedModal").classList.remove("hidden");
 }
 
-/* Submit Order Request */
 $("submitOrder").addEventListener("click", async () => {
   const pid = $("playerId").value.trim();
   const utr = $("utrInput").value.trim();
@@ -2830,7 +2711,6 @@ $("submitOrder").addEventListener("click", async () => {
     return;
   }
 
-  // Duplicate UTR check on current device
   const existingOrders = getSavedOrderHistory();
   if (existingOrders.some(o => String(o.utrNumber) === utr)) {
     $("step2Alert").textContent = "Yeh 12-digit UTR number pehle hi submit ho chuka hai. Naya valid UTR dalein.";
@@ -2907,8 +2787,6 @@ $("submitOrder").addEventListener("click", async () => {
   $("floatingCheckoutBar").classList.add("hidden");
   $("receiptOverlay").classList.remove("hidden");
   updateStepperState(3);
-  playAppTone("success");
-  triggerHaptic([20, 40, 20]);
 
   if (orderSaved) {
     openOrderConfirmedModal(order, formattedFinalAmount);
@@ -2924,16 +2802,12 @@ function resetOrderFlow(restoreSavedPid = true) {
   resetPaymentControls(true);
   closeAllOverlaysAndSheets();
 
-  const shouldAutoFill = localStorage.getItem("djshop_autofill_id") !== "0";
-  const savedPid = restoreSavedPid && shouldAutoFill ? (localStorage.getItem("djshop_saved_pid") || "") : "";
+  const savedPid = restoreSavedPid ? (localStorage.getItem("djshop_saved_pid") || "") : "";
   $("playerId").value = savedPid;
   $("step1Alert").classList.add("hidden");
   updateTopProfilePill();
   updateStepperState(1);
-
-  const defaultCat = localStorage.getItem("djshop_default_cat") || "menu";
-  if (defaultCat !== "menu") openCategoryScreen(defaultCat);
-  else showCategoryMenu();
+  showCategoryMenu();
 }
 
 $("newOrderBtn").addEventListener("click", () => {
@@ -2941,9 +2815,6 @@ $("newOrderBtn").addEventListener("click", () => {
   switchNavTab("tabHome");
 });
 
-/* =========================================================
-   ORDERS HISTORY RENDERER & SEARCH
-   ========================================================= */
 function renderOrdersHistory(filterText = "") {
   const orders = getSavedOrderHistory();
   updateOrdersBadges();
@@ -2960,7 +2831,7 @@ function renderOrdersHistory(filterText = "") {
     : orders;
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div class="bg-appSurface border border-appBorder rounded-2xl p-6 text-center text-xs text-appMuted leading-relaxed">${
+    container.innerHTML = `<div class="bg-appSurface border border-appBorder rounded-3xl p-6 text-center text-xs text-appMuted leading-relaxed">${
       q ? "Is search query se koi order match nahi hua." : "Is device par abhi tak koi order submit nahi hua hai. Order submit karte hi uski receipt yahan save ho jayegi."
     }</div>`;
     return;
@@ -2973,15 +2844,15 @@ function renderOrdersHistory(filterText = "") {
     const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) : "";
 
     const card = document.createElement("div");
-    card.className = "bg-appSurface border border-appBorder rounded-2xl p-3.5 space-y-2.5 shadow-sm";
+    card.className = "bg-appSurface border border-appBorder rounded-3xl p-4 space-y-2.5 shadow-sm";
 
     const topRow = document.createElement("div");
     topRow.className = "flex items-start justify-between gap-2";
     topRow.innerHTML = `
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <strong class="text-xs font-extrabold text-appText">${item.package}</strong>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[8.5px] font-black">COMPLETE VERIFICATION</span>
+          <strong class="text-xs font-bold text-appText">${item.package}</strong>
+          <span class="px-2 py-0.5 rounded-full bg-[#146c2e]/15 text-[#146c2e] dark:text-emerald-300 text-[8.5px] font-bold">COMPLETE VERIFICATION</span>
         </div>
         <p class="text-[10.5px] text-appMuted mt-0.5">ID: ${item.playerId} • Ref: ${item.orderId}${dateStr ? " • " + dateStr : ""}</p>
       </div>
@@ -2989,17 +2860,17 @@ function renderOrdersHistory(filterText = "") {
     `;
 
     const bottomRow = document.createElement("div");
-    bottomRow.className = "pt-2 border-t border-dashed border-appBorder flex items-center justify-between gap-2 text-[10px]";
+    bottomRow.className = "pt-2.5 border-t border-dashed border-appBorder flex items-center justify-between gap-2 text-[10px]";
 
     const utrWrap = document.createElement("div");
     utrWrap.className = "flex items-center gap-1.5";
     const utrSpan = document.createElement("span");
-    utrSpan.className = "font-bold text-appMuted";
+    utrSpan.className = "font-medium text-appMuted";
     utrSpan.textContent = `UTR: ${isUtrShown ? item.utrNumber : "••••••••••••"}`;
 
     const toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
-    toggleBtn.className = "px-2 py-0.5 rounded bg-appBg border border-appBorder font-extrabold text-appText";
+    toggleBtn.className = "px-2.5 py-0.5 rounded-full bg-[#e9eef6] dark:bg-[#333537] font-medium text-appText";
     toggleBtn.textContent = isUtrShown ? "HIDE" : "SHOW";
     toggleBtn.addEventListener("click", () => {
       if (revealedOrderUtrSet.has(key)) revealedOrderUtrSet.delete(key);
@@ -3014,7 +2885,7 @@ function renderOrdersHistory(filterText = "") {
 
     const viewBtn = document.createElement("button");
     viewBtn.type = "button";
-    viewBtn.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-extrabold";
+    viewBtn.className = "px-3 py-1 rounded-full bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] font-medium";
     viewBtn.textContent = "RECEIPT";
     viewBtn.addEventListener("click", () => {
       lastSubmittedOrder = item;
@@ -3023,7 +2894,7 @@ function renderOrdersHistory(filterText = "") {
 
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
-    copyBtn.className = "px-2 py-1 rounded-lg bg-appBg border border-appBorder font-extrabold text-appText";
+    copyBtn.className = "px-2.5 py-1 rounded-full bg-[#e9eef6] dark:bg-[#333537] font-medium text-appText";
     copyBtn.textContent = "COPY";
     copyBtn.addEventListener("click", () => {
       copyTextSafe(item.orderId);
@@ -3043,9 +2914,6 @@ function renderOrdersHistory(filterText = "") {
 
 $("ordersSearchInput").addEventListener("input", e => renderOrdersHistory(e.target.value));
 
-/* =========================================================
-   ACCOUNT TAB METRICS & DATA BACKUP TOOLS
-   ========================================================= */
 function updateProfileCodeDisplay() {
   const code = sessionStorage.getItem("bgmi_uc_verified_code") || "NOT LOGGED IN";
   $("profileCodeDisplay").textContent = isAccessCodeRevealed
@@ -3099,6 +2967,7 @@ $("refreshLiveSheetBtn").addEventListener("click", () => {
   lastRenderedAdsSignature = "";
   fetchAndSyncLiveAds(true);
   fetchAndSyncLivePaymentQR(true);
+  checkActiveLoginCodeLive();
   showToast("Syncing live Google Sheet QR & ads...", "🔄");
 });
 
@@ -3111,14 +2980,13 @@ $("clearLocalDataBtn").addEventListener("click", () => {
   showToast("Local order history cleared", "🧹");
 });
 
-$("profileLogoutBtn").addEventListener("click", lockPortal);
+$("profileLogoutBtn").addEventListener("click", () => lockPortal());
 
-/* =========================================================
-   LIVE GOOGLE SHEETS ADS ENGINE (LOGIN-ONLY)
-   ========================================================= */
 let lastRenderedAdsSignature = "";
 let isAdsFetching = false;
 let adsRefreshTimer = null;
+let loginCodeWatchTimer = null;
+let isCodeWatchChecking = false;
 
 function isPortalLoggedIn() {
   return Boolean(sessionStorage.getItem("bgmi_uc_verified_code")) && !$("mainAppContainer").classList.contains("hidden");
@@ -3205,7 +3073,7 @@ function renderLiveAds(adsList) {
   adsList.forEach(ad => {
     const hasLink = isValidHttpUrl(ad.link);
     const card = document.createElement(hasLink ? "a" : "div");
-    card.className = `${adsList.length > 1 ? "w-[88%]" : "w-full"} shrink-0 snap-center bg-appSurface border border-appBorder rounded-2xl overflow-hidden shadow-sm flex flex-col relative`;
+    card.className = `${adsList.length > 1 ? "w-[88%]" : "w-full"} shrink-0 snap-center bg-appSurface border border-appBorder rounded-3xl overflow-hidden shadow-sm flex flex-col relative`;
     if (hasLink) {
       card.href = ad.link.trim();
       card.target = "_blank";
@@ -3213,7 +3081,7 @@ function renderLiveAds(adsList) {
     }
 
     const badge = document.createElement("span");
-    badge.className = "absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-md bg-slate-950/85 text-white text-[8.5px] font-black tracking-wider";
+    badge.className = "absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-black/75 text-white text-[8.5px] font-bold tracking-wider";
     badge.textContent = "SPONSORED";
     card.appendChild(badge);
 
@@ -3255,11 +3123,11 @@ function renderLiveAds(adsList) {
 
     if (ad.title || ad.description || hasLink) {
       const body = document.createElement("div");
-      body.className = "p-3 space-y-1";
+      body.className = "p-3.5 space-y-1";
       body.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs font-extrabold text-appText truncate">${ad.title || "Official Announcement"}</strong>
-          ${hasLink ? '<span class="px-2 py-0.5 rounded bg-blue-600 text-white text-[9px] font-extrabold shrink-0">OPEN ↗</span>' : ""}
+          <strong class="text-xs font-bold text-appText truncate">${ad.title || "Official Announcement"}</strong>
+          ${hasLink ? '<span class="px-2.5 py-0.5 rounded-full bg-[#0b57d0] text-white text-[9px] font-medium shrink-0">OPEN ↗</span>' : ""}
         </div>
         ${ad.description ? `<p class="text-[11px] text-appMuted leading-snug line-clamp-2">${ad.description}</p>` : ""}
       `;
@@ -3278,12 +3146,12 @@ async function fetchAndSyncLiveAds(isInitialLoad = false) {
   isAdsFetching = true;
 
   if (isInitialLoad && !lastRenderedAdsSignature) {
-    $("liveAdsContainer").innerHTML = '<div class="w-full h-36 rounded-2xl skel-shimmer border border-appBorder"></div>';
+    $("liveAdsContainer").innerHTML = '<div class="w-full h-36 rounded-3xl skel-shimmer border border-appBorder"></div>';
     $("liveAdsSection").classList.remove("hidden");
   }
 
   try {
-    const res = await fetch(LIVE_ADS_SHEET_CSV_URL, { cache: "no-store" });
+    const res = await fetch(`${LIVE_ADS_SHEET_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error("Failed");
     const rows = parseRobustCSV(await res.text());
     if (rows.length < 2) { renderLiveAds([]); return; }
@@ -3314,6 +3182,75 @@ async function fetchAndSyncLiveAds(isInitialLoad = false) {
   }
 }
 
+/* =========================================================
+   AUTO-LOGOUT WATCHER WHEN LOGIN CODE CHANGES IN GOOGLE SHEET
+   ========================================================= */
+async function checkActiveLoginCodeLive() {
+  if (!isPortalLoggedIn() || isCodeWatchChecking) return;
+  const activeCode = sessionStorage.getItem("bgmi_uc_verified_code");
+  if (!activeCode) return;
+
+  isCodeWatchChecking = true;
+  try {
+    const res = await fetch(`${LOGIN_CODES_API_URL}&t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return; // Keep logged in on temporary network/server error
+    const rows = parseRobustCSV(await res.text());
+    const validCodes = new Set();
+
+    for (let i = 0; i < rows.length; i++) {
+      for (let j = 0; j < rows[i].length; j++) {
+        const rawCell = (rows[i][j] || "").trim();
+        const cellVal = rawCell.toLowerCase();
+        if (
+          rawCell &&
+          VALID_CODE_PATTERN.test(rawCell) &&
+          !BARE_BLOCKED_PREFIX.test(cellVal) &&
+          (!/^(?:admin|off)/i.test(cellVal) || PRIME_GOLD_CODE_PATTERN.test(cellVal)) &&
+          cellVal !== "code" &&
+          cellVal !== "access code" &&
+          cellVal !== "booking code"
+        ) {
+          validCodes.add(cellVal);
+        }
+      }
+    }
+
+    if (!validCodes.has(activeCode.trim().toLowerCase())) {
+      lockPortal("Access code changed by Admin. Please login again.");
+    }
+  } catch {
+    // Ignore transient offline errors so user isn't falsely kicked out
+  } finally {
+    isCodeWatchChecking = false;
+  }
+}
+
+function startLoginCodeWatch() {
+  if (loginCodeWatchTimer) clearInterval(loginCodeWatchTimer);
+  loginCodeWatchTimer = setInterval(() => {
+    checkActiveLoginCodeLive();
+  }, LOGIN_CODE_WATCH_INTERVAL_MS);
+}
+
+function stopLoginCodeWatch() {
+  if (loginCodeWatchTimer) {
+    clearInterval(loginCodeWatchTimer);
+    loginCodeWatchTimer = null;
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && isPortalLoggedIn()) {
+    checkActiveLoginCodeLive();
+  }
+});
+
+window.addEventListener("focus", () => {
+  if (isPortalLoggedIn()) {
+    checkActiveLoginCodeLive();
+  }
+});
+
 function startPostLoginAdsSync() {
   fetchAndSyncLiveAds(true);
   fetchAndSyncLivePaymentQR(true);
@@ -3322,20 +3259,20 @@ function startPostLoginAdsSync() {
     fetchAndSyncLiveAds(false);
     fetchAndSyncLivePaymentQR(false);
   }, LIVE_ADS_REFRESH_INTERVAL_MS);
+  startLoginCodeWatch();
 }
 
 function stopPostLoginAdsSync() {
   if (adsRefreshTimer) { clearInterval(adsRefreshTimer); adsRefreshTimer = null; }
+  stopLoginCodeWatch();
   hideAndResetLiveAds();
 }
 
-/* =========================================================
-   ACCESS CODE AUTHENTICATION (LIVE GOOGLE SHEET VERIFICATION)
-   ========================================================= */
 function setAdminPrimeMode(enable) {
   document.body.classList.toggle("admin-prime", enable);
   updateThemeColorMeta();
   $("primeGoldPill").classList.toggle("hidden", !enable);
+  $("headTagPill").classList.toggle("hidden", enable);
   $("vipFilterChip").classList.toggle("hidden", !enable);
   $("catOptVip").classList.toggle("hidden", !enable);
 
@@ -3343,13 +3280,13 @@ function setAdminPrimeMode(enable) {
     $("utilityLeft").textContent = "👑 ADMIN PRIME VIP PORTAL";
     $("utilityRight").textContent = "GOLD OFFERS UNLOCKED";
     $("topBarSub").textContent = "ADMIN PRIME EDITION";
-    $("headTagPill").textContent = "PRIME GOLD";
+    $("headTagPill").textContent = "PRIME";
     $("portalNoticeText").textContent = "Admin Prime Gold Mode active! ₹75 (300 UC), ₹100 (565 UC), ₹650 Trust Offer, Royale Pass & Prime Memberships unlocked.";
   } else {
     $("utilityLeft").textContent = "BGMI UC ORDER PORTAL";
     $("utilityRight").textContent = "ONLINE ORDER REQUEST";
     $("topBarSub").textContent = "DIGITAL GAME CURRENCY";
-    $("headTagPill").textContent = "ORDER PORTAL";
+    $("headTagPill").textContent = "ORDER";
     $("portalNoticeText").textContent = "Select your UC, BGMI Royale Pass, or Prime Membership package and enter your Player ID carefully. Orders remain pending until payment is manually checked.";
   }
 }
@@ -3360,8 +3297,7 @@ function unlockPortal(code) {
   sessionStorage.setItem("bgmi_uc_verified_code", clean);
   setAdminPrimeMode(isPrime);
 
-  const shouldAutoFill = localStorage.getItem("djshop_autofill_id") !== "0";
-  const savedPid = shouldAutoFill ? localStorage.getItem("djshop_saved_pid") : "";
+  const savedPid = localStorage.getItem("djshop_saved_pid") || "";
   if (savedPid && !$("playerId").value.trim()) {
     $("playerId").value = savedPid;
   }
@@ -3372,15 +3308,12 @@ function unlockPortal(code) {
   $("mainAppContainer").classList.remove("hidden");
   $("mainAppContainer").classList.add("flex");
 
-  const defaultCat = localStorage.getItem("djshop_default_cat") || "menu";
-  if (defaultCat !== "menu") openCategoryScreen(defaultCat);
-  else showCategoryMenu();
-
+  showCategoryMenu();
   startPostLoginAdsSync();
   return isPrime;
 }
 
-function lockPortal() {
+function lockPortal(reasonMessage = "") {
   sessionStorage.removeItem("bgmi_uc_verified_code");
   lastSubmittedOrder = null;
   revealedOrderUtrSet.clear();
@@ -3391,8 +3324,16 @@ function lockPortal() {
   $("mainAppContainer").classList.remove("flex");
   $("authScreen").classList.remove("hidden");
   $("bookingCodeInput").value = "";
-  $("loginAlert").classList.add("hidden");
-  showToast("Logged out securely", "🔒");
+
+  if (reasonMessage) {
+    const alertEl = $("loginAlert");
+    alertEl.textContent = reasonMessage;
+    alertEl.className = "text-xs font-medium p-3 rounded-xl bg-[#b3261e]/10 text-[#b3261e]";
+    showToast(reasonMessage, "🔒");
+  } else {
+    $("loginAlert").classList.add("hidden");
+    showToast("Logged out securely", "🔒");
+  }
 }
 
 async function verifyAccessCodeFromSheet(rawCode) {
@@ -3412,7 +3353,7 @@ async function verifyAccessCodeFromSheet(rawCode) {
   }
 
   try {
-    const res = await fetch(LOGIN_CODES_API_URL, { cache: "no-store" });
+    const res = await fetch(`${LOGIN_CODES_API_URL}&t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error("Failed");
     const rows = parseRobustCSV(await res.text());
     const validCodes = new Set();
@@ -3456,7 +3397,7 @@ $("loginForm").addEventListener("submit", async e => {
   const alertEl = $("loginAlert");
   if (!code) {
     alertEl.textContent = "Please enter the access code provided by your dealer or admin.";
-    alertEl.className = "text-xs font-semibold p-3 rounded-xl bg-red-500/10 text-red-500";
+    alertEl.className = "text-xs font-medium p-3 rounded-xl bg-[#b3261e]/10 text-[#b3261e]";
     return;
   }
 
@@ -3464,20 +3405,19 @@ $("loginForm").addEventListener("submit", async e => {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> <span>VERIFYING ACCESS CODE...</span>';
   alertEl.textContent = "Verifying access code with official portal records...";
-  alertEl.className = "text-xs font-semibold p-3 rounded-xl bg-blue-500/10 text-blue-500";
+  alertEl.className = "text-xs font-medium p-3 rounded-xl bg-[#d3e3fd] text-[#041e49]";
 
   const result = await verifyAccessCodeFromSheet(code);
   btn.disabled = false;
-  btn.innerHTML = "<span>VERIFY CODE &amp; OPEN PORTAL →</span>";
+  btn.innerHTML = "<span>Login</span>";
 
   if (result.valid) {
     alertEl.textContent = result.isPrime ? "👑 Admin Prime Code Verified! Unlocking Gold VIP Offers..." : "Access Code Verified! Opening order portal...";
-    alertEl.className = "text-xs font-semibold p-3 rounded-xl bg-emerald-500/10 text-emerald-500";
-    playAppTone("success");
+    alertEl.className = "text-xs font-medium p-3 rounded-xl bg-[#146c2e]/15 text-[#146c2e]";
     setTimeout(() => unlockPortal(result.code), 240);
   } else {
     alertEl.textContent = result.reason;
-    alertEl.className = "text-xs font-semibold p-3 rounded-xl bg-red-500/10 text-red-500";
+    alertEl.className = "text-xs font-medium p-3 rounded-xl bg-[#b3261e]/10 text-[#b3261e]";
     $("loginCard").classList.remove("shake");
     void $("loginCard").offsetWidth;
     $("loginCard").classList.add("shake");
@@ -3496,9 +3436,6 @@ $("loginForm").addEventListener("submit", async e => {
   sessionStorage.removeItem("bgmi_uc_verified_code");
 })();
 
-/* =========================================================
-   DJ AI CONCIERGE (EMBEDDED TAB + FULL-SCREEN OVERLAY)
-   ========================================================= */
 let aiChatHistory = [];
 
 function getLivePortalState() {
@@ -3546,14 +3483,14 @@ function appendAiMessageToContainer(containerId, wrapId, text, sender = "bot", a
   group.className = `flex flex-col gap-1 max-w-[88%] ${sender === "user" ? "self-end items-end ml-auto" : "self-start items-start"}`;
 
   const lbl = document.createElement("span");
-  lbl.className = "text-[9px] font-extrabold text-appMuted px-1";
+  lbl.className = "text-[9px] font-bold text-appMuted px-1";
   lbl.textContent = sender === "bot" ? "DJ AI CONCIERGE" : "YOU";
   group.appendChild(lbl);
 
   const bubble = document.createElement("div");
   bubble.className = sender === "user"
-    ? "px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-blue-600 text-white text-xs leading-relaxed whitespace-pre-line shadow-sm"
-    : "px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-appSurface border border-appBorder text-appText text-xs leading-relaxed whitespace-pre-line shadow-sm";
+    ? "px-4 py-2.5 rounded-3xl rounded-br-md bg-[#0b57d0] dark:bg-[#a8c7fa] text-white dark:text-[#041e49] text-xs leading-relaxed whitespace-pre-line shadow-sm"
+    : "px-4 py-2.5 rounded-3xl rounded-bl-md bg-appSurface border border-appBorder text-appText text-xs leading-relaxed whitespace-pre-line shadow-sm";
   bubble.textContent = text;
   group.appendChild(bubble);
 
@@ -3563,7 +3500,7 @@ function appendAiMessageToContainer(containerId, wrapId, text, sender = "bot", a
     actions.forEach(act => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "tap-scale px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-700 dark:text-amber-300 text-[10.5px] font-extrabold";
+      btn.className = "tap-scale px-3 py-1.5 rounded-full bg-[#d3e3fd] dark:bg-[#0842a0] text-[#041e49] dark:text-[#d3e3fd] text-[10.5px] font-medium";
       btn.textContent = act.label;
       btn.addEventListener("click", () => executeAiAction(act));
       row.appendChild(btn);
